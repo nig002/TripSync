@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-6mv!9p0chetrk8&$ljk-y1s9ld37i536$i)0(h$1tw2xeuqbfo'
+SECRET_KEY = 'django-insecure--_8(bo_6y-frvf9k54gg$13inn+3f)w(h$_=@7_#1#qapb5pua'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -120,7 +120,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'frontend', 'frontend', 'public'),
-    os.path.join(BASE_DIR, 'frontend', 'frontend', 'dist')
+    os.path.join(BASE_DIR, 'frontend', 'frontend', 'dist'),
 ]
 
 # Default primary key field type
