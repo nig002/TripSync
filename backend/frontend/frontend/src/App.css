@@ -45,3 +45,7 @@
   max-width: 100px; /* Adjust this value to scale the image */
   height: auto; /* This ensures the image's height scales proportionally */
 }
+
+.hue-rotate-example {
+  filter: hue-rotate(90deg); /* Rotates the hue by 90 degrees */
+}

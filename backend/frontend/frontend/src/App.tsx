@@ -19,17 +19,27 @@ function App() {
   ]; 
 
 
-    // Generate hamburger images with different colors based on count
-  const renderHamburgers = () => {
-    let hamburgers = [];
-    for (let i = 0; i < count; i++) {
-      let filter = colorFilters[i % colorFilters.length]; // Cycle through the filters
-      hamburgers.push(
-        <img key={i} src={hamburgerImg} className="hamburger" style={{ filter: filter }} alt="Hamburger" />
-      );
-    }
-    return hamburgers;
-  };
+  // Generate hamburger images with different colors based on count
+// Generate hamburger images with hue rotation
+const renderHamburgers = () => {
+  let hamburgers = [];
+  for (let i = 0; i < count; i++) {
+    // Calculate hue rotation (e.g., increase by 30 degrees for each subsequent image)
+    let hueRotation = i * 30; // Adjust the multiplier to control the color variation
+    hamburgers.push(
+      <a href={'https://exomonkey.github.io/'} target="_blank" key={i} className="hamburger-link">
+        <img
+        key={i}
+        src={hamburgerImg}
+        className="hamburger"
+        style={{ filter: `hue-rotate(${hueRotation}deg)` }}
+        alt="Hamburger"
+        />
+      </a> 
+    );
+  }
+  return hamburgers;
+};
 
   return (
     <>
