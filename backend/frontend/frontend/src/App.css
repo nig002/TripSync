@@ -40,3 +40,8 @@
 .read-the-docs {
   color: #888;
 }
+
+.hamburger {
+  max-width: 100px; /* Adjust this value to scale the image */
+  height: auto; /* This ensures the image's height scales proportionally */
+}
