@@ -8,18 +8,6 @@ function App() {
   const viteLogo = '/static/vite.svg'
   const hamburgerImg = '/static/bkburger.png'; // Path to your hamburger image
 
-   // Define CSS filters for different colors
-   const colorFilters = [
-    'none', // Original color
-    'invert(0.5) sepia(1) saturate(5) hue-rotate(30deg)', // Yellowish
-    'invert(0.5) sepia(1) saturate(5) hue-rotate(90deg)', // Greenish
-    'invert(0.5) sepia(1) saturate(5) hue-rotate(180deg)', // Blueish
-    'invert(0.5) sepia(1) saturate(5) hue-rotate(270deg)', // Purpleish
-    // Add more filters as needed
-  ]; 
-
-
-  // Generate hamburger images with different colors based on count
 // Generate hamburger images with hue rotation
 const renderHamburgers = () => {
   let hamburgers = [];
@@ -29,7 +17,6 @@ const renderHamburgers = () => {
     hamburgers.push(
       <a href={'https://exomonkey.github.io/'} target="_blank" key={i} className="hamburger-link">
         <img
-        key={i}
         src={hamburgerImg}
         className="hamburger"
         style={{ filter: `hue-rotate(${hueRotation}deg)` }}
