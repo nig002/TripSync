@@ -42,7 +42,7 @@ To run the project, you will need to run the following commands in your terminal
     ```
 3. To start the React server, in the same folder run the command:
     ```bash
-    npm start
+    npm run dev
     ```
 4. Open your browser and navigate to `http://localhost:8000/` (where the Django server is being hosted) to view the project.
 
