@@ -6,6 +6,7 @@ function App() {
   const [count, setCount] = useState(0)
   const reactLogo = '/static/react.svg'
   const viteLogo = '/static/vite.svg'
+  const djangoLogo = '/static/django.svg'
 
   return (
     <>
@@ -15,6 +16,9 @@ function App() {
         </a>
         <a href="https://react.dev" target="_blank">
           <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
+        <a href="https://www.djangoproject.com" target="_blank">
+          <img src={djangoLogo} className="logo django" alt="Django logo" />
         </a>
       </div>
       <h1>Vite + React + Django</h1>
