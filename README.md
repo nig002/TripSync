@@ -46,7 +46,45 @@ To run the project, you will need to run the following commands in your terminal
     ```
 4. Open your browser and navigate to `http://localhost:8000/` (where the Django server is being hosted) to view the project.
 
+## Push to main from branch 
+To push changes from your branch to the main branch, you'll need to follow these steps using Git:
 
+Ensure you are in your branch:
+```bash
+ git checkout your-branch-name
+```
+
+
+Commit your changes:
+```bash
+git add "what you are adding"
+git commit -m "Your commit message"
+```
+
+Push changes to your remote branch:
+```bash
+git push origin your-branch-name
+```
+
+Switch to the "main" branch:
+```bash
+git checkout main
+```
+
+Pull the latest changes from the remote "main" branch:
+```bash
+git pull origin main
+```
+
+Merge your branch into "main":
+```bash
+git merge your-branch-name
+```
+
+Push the changes to the remote 'main' branch:
+```bash
+git push origin main
+```
 
 
 
