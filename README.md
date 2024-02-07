@@ -46,45 +46,47 @@ To run the project, you will need to run the following commands in your terminal
     ```
 4. Open your browser and navigate to `http://localhost:8000/` (where the Django server is being hosted) to view the project.
 
-## Push to main from branch 
+
+## Git Workflow
+
+### Push to main from branch 
 To push changes from your branch to the main branch, you'll need to follow these steps using Git:
 
-Ensure you are in your branch:
-```bash
- git checkout your-branch-name
-```
+1. Ensure you are in your branch:
+    ```bash
+    git checkout <your-branch-name>
+    ```
 
+2. Commit your changes:
+    ```bash
+    git add <what-you-are-adding>
+    git commit -m "Your commit message"
+    ```
 
-Commit your changes:
-```bash
-git add "what you are adding"
-git commit -m "Your commit message"
-```
+3. Push changes to your remote branch:
+    ```bash
+    git push origin <your-branch-name>
+    ```
 
-Push changes to your remote branch:
-```bash
-git push origin your-branch-name
-```
+4. Switch to the "main" branch:
+    ```bash
+    git checkout main
+    ```
 
-Switch to the "main" branch:
-```bash
-git checkout main
-```
+5. Pull the latest changes from the remote "main" branch:
+    ```bash
+    git pull origin main
+    ```
 
-Pull the latest changes from the remote "main" branch:
-```bash
-git pull origin main
-```
+6. Merge your branch into "main":
+    ```bash
+    git merge <your-branch-name>
+    ```
 
-Merge your branch into "main":
-```bash
-git merge your-branch-name
-```
-
-Push the changes to the remote 'main' branch:
-```bash
-git push origin main
-```
+7. Push the changes to the remote 'main' branch:
+    ```bash
+    git push origin main
+    ```
 
 
 
