@@ -14,10 +14,16 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
+from frontend.views import UserRegister, UserLogin, UserLogout, UserView  # Import your views from frontend
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('frontend/', include('frontend.urls')),
+    path('register', UserRegister.as_view(), name='register'),  # Use views directly from frontend
+    path('login', UserLogin.as_view(), name='login'),
+    path('logout', UserLogout.as_view(), name='logout'),
+    path('user', UserView.as_view(), name='user'),
 ]
