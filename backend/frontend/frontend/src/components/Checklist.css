@@ -1,0 +1,8 @@
+/* Checklist.css */
+.checklist {
+    float: left; /* Positions the checklist to the left */
+    width: 300px; /* Sets a fixed width for the checklist */
+    margin-right: 20px; /* Adds space between the checklist and other content */
+    /* Keep the rest of your styles unchanged */
+  }
+  
