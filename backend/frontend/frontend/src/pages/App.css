@@ -1,45 +1,42 @@
-/* src/Home.css */
-.home {
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
   text-align: center;
-  padding: 20px;
 }
 
-.home h1, .home h2 {
-  color: #333;
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-.home p {
-  color: #666;
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.home ul {
-  list-style-type: none; /* Removes default list styling */
-  padding: 0;
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
 }
 
-.home li {
-  margin: 10px 0; /* Adds some space between list items */
+.card {
+  padding: 2em;
 }
 
-.cta-buttons button {
-  margin: 10px;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.cta-buttons button:hover {
-  background-color: #0056b3; /* Darker shade on hover */
-}
-
-.home a {
-  color: #007bff; /* Link color */
-  text-decoration: none; /* Removes underline */
-}
-
-.home a:hover {
-  text-decoration: underline; /* Adds underline on hover */
+.read-the-docs {
+  color: #888;
 }
