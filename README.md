@@ -11,6 +11,8 @@ To run this project, you will need to have the following installed:
 You will also need to install the following python packages:
 - Django (v5.0.1)
 - WhiteNoise (v6.6.0)
+- Django Rest Framework (v3.14.0)
+- Django Cors Headers (v4.3.1)
 
 ### Python Virtual Environment
 
