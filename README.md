@@ -64,14 +64,21 @@ To push changes from your branch to the main branch, you'll need to follow these
    git branch <your-branch-name>
    ```
 
-2. Commit your changes:
+2. Add the desired changes to be committed:
+
+   > To add all changes, use `git add .` or to add specific files, use `git add <file-name>`
 
    ```bash
-   git add <what-you-are-adding>       # or git add . to add all changes
+   git add <what-you-are-adding>
+   ```
+
+3. Commit your changes:
+
+   ```bash
    git commit -m "Your commit message"
    ```
 
-3. Push changes to your remote branch:
+4. Push changes to your remote branch:
    ```bash
    git push origin <your-branch-name>
    ```
