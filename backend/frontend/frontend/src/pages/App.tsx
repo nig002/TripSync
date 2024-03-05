@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import Home from './Home/Home'; // Make sure the import path is correct
+import Home from './Home/Home';
+import Signup from './Signup/Signup'; // Adjust the import path accordingly
 
 function App() {
   const [count, setCount] = useState(0);
@@ -42,11 +43,12 @@ function App() {
     <Router>
       <nav>
         {/* Navigation Links */}
-        <Link to="/">Home</Link> | <Link to="/content">Content</Link>
+        <Link to="/">Home</Link> | <Link to="/content">Content</Link> | <Link to="/signup">Sign Up</Link>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/content" element={<Content />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
     </Router>
   );

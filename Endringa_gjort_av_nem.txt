@@ -1,0 +1,18 @@
+La til serializerz.py, models.py, validations.py, views.py
+        kode for håndtering og display av login
+
+Signup under pages
+        Login sia, treng å faktisk lag en side der man er logga inn no på /home, typ
+        if currentuser - signed in, har no lignendes i Signup.tsx
+
+Endra litt i app.tsx og home.tsx for å få satt inn koden min
+
+Kode i singup.tsx
+        linke frontend med /user, /register, /etc.... bed requests
+        får så satt opp brukera.
+
+/backend/frontend/frontend
+        npm install axios
+        npm intall react-bootstrap
+        npm install bootstrap
+        npm install react-router-dom
