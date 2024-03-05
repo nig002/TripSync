@@ -21,9 +21,5 @@ from frontend.views import UserRegister, UserLogin, UserLogout, UserView  # Impo
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('frontend/', include('frontend.urls')),
-    path('register', UserRegister.as_view(), name='register'),  # Use views directly from frontend
-    path('login', UserLogin.as_view(), name='login'),
-    path('logout', UserLogout.as_view(), name='logout'),
-    path('user', UserView.as_view(), name='user'),
+    path('', include('frontend.urls')),
 ]

@@ -1,5 +1,5 @@
 #root {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
@@ -41,22 +41,9 @@
   color: #888;
 }
 
-.hamburger {
-  max-width: 100px; /* Adjust this value to scale the image */
-  height: auto; /* This ensures the image's height scales proportionally */
-  animation: spin 10s linear infinite;
-}
-
-.hue-rotate-example {
-  filter: hue-rotate(90deg); /* Rotates the hue by 90 degrees */
-}
-
-/* Add at the end of your App.css */
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+#root,
+.App {
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
