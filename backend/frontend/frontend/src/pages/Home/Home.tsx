@@ -1,6 +1,9 @@
 // src/Home.tsx
 import React from 'react';
 import './Home.css'; // Make sure the CSS file is updated as needed for new styles
+import { Link } from 'react-router-dom';
+
+
 
 const Home: React.FC = () => {
   return (
@@ -29,7 +32,7 @@ const Home: React.FC = () => {
       <section>
         <h2>Get Started</h2>
         <p>Join thousands of groups who have simplified their travel planning with us.</p>
-        <a href="/signup">Sign Up Now</a> | <a href="/learn-more">Learn More</a>
+        <Link to="/signup">Sign Up Now</Link> | <a href="/learn-more">Learn More</a>
       </section>
     </div>
   );
