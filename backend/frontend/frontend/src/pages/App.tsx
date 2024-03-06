@@ -5,6 +5,7 @@ import Home from './Home/Home';
 import Signup, { submitLogout } from './Signup/Signup'; // Import client and submitLogout
 import { useUser } from '../user_context';
 import axios from 'axios';
+import Header from '../components/Header/Header';
 
 const client = axios.create({
   baseURL: "http://127.0.0.1:8000"
@@ -59,14 +60,7 @@ function App() {
 
   return (
     <Router>
-      <nav>
-        {/* Navigation Links */}
-        <Link to="/">Home</Link> | <Link to="/content">Content</Link> | {isAuthenticated ? (
-          <button className="button2" onClick={handleLogout}>Sign Out</button>
-        ) : (
-          <Link to="/signup">Sign Up</Link>
-        )}
-      </nav>
+      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/content" element={<Content />} />
