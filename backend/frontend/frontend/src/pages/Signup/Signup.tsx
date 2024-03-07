@@ -1,5 +1,5 @@
 import './Signup.css'
-import { useUser } from '../../user_context'
+import { useUser } from "../../utils/user_context";
 import 'vite/modulepreload-polyfill'
 import React from 'react'
 import { useState, useEffect } from 'react'
@@ -141,7 +141,7 @@ function App() {
                 <Form.Control type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
               </Form.Group>
               <Button variant="primary" type="submit">
-                Submit
+                Register
               </Button>
             </Form>
           </div>
@@ -157,7 +157,7 @@ function App() {
                 <Form.Control type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
               </Form.Group>
               <Button variant="primary" type="submit">
-                Submit
+                Log in
               </Button>
             </Form>
           </div>
