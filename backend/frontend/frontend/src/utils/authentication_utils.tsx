@@ -1,9 +1,8 @@
 import { useUser } from "./user_context";
 import 'vite/modulepreload-polyfill'
-import React from 'react'
-import { useState, useEffect } from 'react'
-import axios, { AxiosError } from 'axios'
-import { AxiosResponse } from 'axios';
+import React, { useEffect } from 'react';
+import axios from 'axios'
+import { AxiosResponse , AxiosError } from 'axios';
 
 axios.defaults.xsrfCookieName = 'csrftoken';
 axios.defaults.xsrfHeaderName = 'X-CSRFToken';
@@ -19,6 +18,17 @@ export const useAuthFunctions = () => {
   const [email, setEmail] = React.useState('');
   const [username, setUsername] = React.useState('');
   const [password, setPassword] = React.useState('');
+
+ 
+  useEffect(() => {
+    client.get("/user")
+      .then(function (res: AxiosResponse) {
+        setAuthenticated(true);
+      })
+      .catch(function (error: AxiosError) {
+        setAuthenticated(false);
+      });
+  }, [setAuthenticated]);
 
   const submitLogout = async (setAuthenticated: React.Dispatch<React.SetStateAction<boolean>>) => {
     try {
