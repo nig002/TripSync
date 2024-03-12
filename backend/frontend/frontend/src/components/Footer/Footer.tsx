@@ -17,7 +17,7 @@ const Footer: React.FC = () => {
           <h4>Quick Links</h4>
           <ul>
             <li>
-              <Link to="/about">About Us</Link>
+              <Link to="/about">About Us</Link> 
             </li>
             <li>
               <Link to="/contact">Contact</Link>

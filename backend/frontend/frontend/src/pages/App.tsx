@@ -3,6 +3,7 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './Home/Home';
 import Signup from './Signup/Signup'; // Import client and submitLogout
+import Planner from './Planner/planner';
 import Header from '../components/Header/Header';
 import Footer from "../components/Footer/Footer";
 
@@ -48,6 +49,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/content" element={<Content />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/planner" element={<Planner />} />
       </Routes>
       <Footer />
     </Router>
