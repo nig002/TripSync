@@ -121,14 +121,14 @@ const Header: React.FC = () => {
               </IconButton>
               {isProfileMenuOpen && (
                 <div className="profile-menu" onClick={toggleProfileMenu}>
-                  <button onClick={() => submitLogout(setAuthenticated)}>
-                    <Link to="/">Log Out</Link>
-                  </button>
                   <button>
                     <Link to="/profile">Your profile</Link>
                   </button>
                   <button>
                     <Link to="/settings">Settings</Link>
+                  </button>
+                  <button onClick={() => submitLogout(setAuthenticated)}>
+                    <Link to="/">Log Out</Link>
                   </button>
                 </div>
               )}
