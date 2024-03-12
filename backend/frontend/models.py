@@ -1,51 +1,39 @@
 from django.db import models
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
+from django.contrib.auth.management.commands import createsuperuser
+
 
 class AppUserManager(BaseUserManager):
-	def create_user(self, email, password=None):
-		if not email:
-			raise ValueError('An email is required.')
-		if not password:
-			raise ValueError('A password is required.')
-		email = self.normalize_email(email)
-		user = self.model(email=email)
-		user.set_password(password)
-		user.save()
-		return user
-	def create_superuser(self, email, password=None):
-		if not email:
-			raise ValueError('An email is required.')
-		if not password:
-			raise ValueError('A password is required.')
-		user = self.create_user(email, password)
-		user.is_superuser = True
-		user.save()
-		return user
+    def create_user(self, email, password=None, **extra_fields):
+        if not email:
+            raise ValueError('An email is required.')
+        if not password:
+            raise ValueError('A password is required.')
+        email = self.normalize_email(email)
+        user = self.model(email=email, **extra_fields)
+        user.set_password(password)
+        user.save()
+        return user
 
+    def create_superuser(self, email, password=None, **extra_fields):
+        if not email:
+            raise ValueError('An email is required.')
+        if not password:
+            raise ValueError('A password is required.')
+        user = self.create_user(email, password=password, **extra_fields)
+        user.is_superuser = True
+        user.is_staff = True  # Set is_staff to True for superuser
+        user.save()
+        return user
 
 class AppUser(AbstractBaseUser, PermissionsMixin):
     user_id = models.AutoField(primary_key=True)
     email = models.EmailField(max_length=50, unique=True)
     username = models.CharField(max_length=50)
-    
-    # Fix for clashes with auth.User.groups
-    groups = models.ManyToManyField(
-        'auth.Group',
-        related_name='appuser_groups',  # Choose a unique related_name
-        blank=True,
-        verbose_name='groups',
-        help_text='The groups this user belongs to.',
-    )
-
-    # Fix for clashes with auth.User.user_permissions
-    user_permissions = models.ManyToManyField(
-        'auth.Permission',
-        related_name='appuser_permissions',  # Choose a unique related_name
-        blank=True,
-        verbose_name='user permissions',
-        help_text='Specific permissions for this user.',
-    )
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)  # Add this line for is_staff
+    # ... (other fields and methods)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
