@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './Home/Home';
 import Signup from './Signup/Signup'; // Import client and submitLogout
 import Header from '../components/Header/Header';
+import Footer from "../components/Footer/Footer";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -48,6 +49,7 @@ function App() {
         <Route path="/content" element={<Content />} />
         <Route path="/signup" element={<Signup />} />
       </Routes>
+      <Footer />
     </Router>
   );
 }
