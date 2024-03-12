@@ -27,7 +27,6 @@ const Home: React.FC = () => {
         <Link to="/planner">
           <button>Start Planning</button>
         </Link>
-        <button onClick={() => console.log('Open travel guides')}>Explore Destinations</button>
       </section>
 
       {/* Additional Information or Links */}

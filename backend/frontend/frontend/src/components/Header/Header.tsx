@@ -4,7 +4,6 @@ import Badge from "@mui/material/Badge";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import Avatar from "@mui/material/Avatar";
 import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { useUser } from "../../utils/user_context";
 import "./Header.css";
