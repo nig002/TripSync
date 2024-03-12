@@ -5,8 +5,24 @@ body {
   background-color: #212020; /* Your custom background color */
 }
 
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 
+.header {
+  height: 70px;
+  width: 100%;
+}
 
+.main-content {
+  min-height: calc(100vh - 70px);
+}
+
+.footer {
+  width: 100%;
+}
 
 /* CSS */
 button{

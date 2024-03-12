@@ -42,15 +42,23 @@ function App() {
   );
 
   return (
-    <Router>
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/content" element={<Content />} />
-        <Route path="/signup" element={<Signup />} />
-      </Routes>
-      <Footer />
-    </Router>
+    <div className="app">
+      <Router>
+        <div className="header">
+          <Header />
+        </div>
+        <div className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/content" element={<Content />} />
+            <Route path="/signup" element={<Signup />} />
+          </Routes>
+        </div>
+        <div className="footer">
+          <Footer />
+        </div>
+      </Router>
+    </div>
   );
 }
 
