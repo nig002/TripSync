@@ -1,15 +1,18 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Badge from "@mui/material/Badge";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import Avatar from "@mui/material/Avatar";
 import IconButton from "@mui/material/IconButton";
+import Avatar from "@mui/material/Avatar";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import AccountBoxIcon from "@mui/icons-material/AccountBox";
+import SettingsIcon from "@mui/icons-material/Settings";
+import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { useUser } from "../../utils/user_context";
 import "./Header.css";
 
 const Header: React.FC = () => {
-  const { submitLogout, } = useAuthFunctions();
+  const { submitLogout } = useAuthFunctions();
   const { isAuthenticated, setAuthenticated } = useUser();
   // const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   // const isMediumUp = window.matchMedia("(min-width: 900px)").matches;
@@ -93,7 +96,7 @@ const Header: React.FC = () => {
                 onClick={toggleNotificationMenu}
                 className="notification-icon"
               >
-                <Badge badgeContent={5} color="error">
+                <Badge badgeContent={3} color="error">
                   <NotificationsIcon />
                 </Badge>
               </IconButton>
@@ -103,11 +106,18 @@ const Header: React.FC = () => {
                   onClick={toggleNotificationMenu}
                 >
                   <h1>Notifications</h1>
-                  <p>Notification 1</p>
-                  <p>Notification 2</p>
-                  <p>Notification 3</p>
-                  <p>Notification 4</p>
-                  <p>Notification 5</p>
+                  <div className="notification">
+                    <h3>Limited offer!</h3>
+                    <p>By TripSync Pro now and get 50% off!</p>
+                  </div>
+                  <div className="notification">
+                    <h3>Reminder!</h3>
+                    <p>It is only 10 days left before your trip to Gaza!</p>
+                  </div>
+                  <div className="notification">
+                    <h3>Activity recomendations</h3>
+                    <p>Check out our recomendations for your trip to Paris.</p>
+                  </div>
                 </div>
               )}
             </div>
@@ -122,13 +132,20 @@ const Header: React.FC = () => {
               {isProfileMenuOpen && (
                 <div className="profile-menu" onClick={toggleProfileMenu}>
                   <button>
-                    <Link to="/profile">Your profile</Link>
+                    <Link to="/profile">
+                      <AccountBoxIcon className="profile-menu-icon" /> Your
+                      profile
+                    </Link>
                   </button>
                   <button>
-                    <Link to="/settings">Settings</Link>
+                    <Link to="/settings">
+                      <SettingsIcon className="profile-menu-icon" /> Settings
+                    </Link>
                   </button>
                   <button onClick={() => submitLogout(setAuthenticated)}>
-                    <Link to="/">Log Out</Link>
+                    <Link to="/">
+                      <LogoutIcon className="profile-menu-icon" /> Log Out
+                    </Link>
                   </button>
                 </div>
               )}
