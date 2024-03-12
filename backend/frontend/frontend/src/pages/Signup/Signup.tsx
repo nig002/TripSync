@@ -1,11 +1,9 @@
 import './Signup.css';
-import { useUser } from '../../utils/user_context'
-import { useState, useEffect } from 'react'
 import Container from 'react-bootstrap/Container';
 import Navbar from 'react-bootstrap/Navbar';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import { useAuthFunctions, client } from "../../utils/authentication_utils";
+import { useAuthFunctions } from "../../utils/authentication_utils";
 
 function App() {
   const {
