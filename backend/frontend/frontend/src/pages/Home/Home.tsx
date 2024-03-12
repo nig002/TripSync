@@ -24,7 +24,9 @@ const Home: React.FC = () => {
 
       {/* Call to Action Buttons */}
       <section className="cta-buttons">
-        <button onClick={() => console.log('Navigate to planner')}>Start Planning</button>
+        <Link to="/planner">
+          <button>Start Planning</button>
+        </Link>
         <button onClick={() => console.log('Open travel guides')}>Explore Destinations</button>
       </section>
 
@@ -32,7 +34,7 @@ const Home: React.FC = () => {
       <section>
         <h2>Get Started</h2>
         <p>Join thousands of groups who have simplified their travel planning with us.</p>
-        <Link to="/signup">Sign Up Now</Link> 
+        <Link to="/signup">Sign Up Now</Link>
       </section>
     </div>
   );
