@@ -7,6 +7,14 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+@media (min-width: 768px) {
+  .header {
+    padding: 0 90px;
+  }
+}
+
+/* Logo and site name */
+
 .logo-container,
 .login-button,
 .signup-button {
@@ -30,7 +38,7 @@
   margin: 0;
 }
 
-
+/* Nav bar */
 
 .mobile-menu {
   display: none;
