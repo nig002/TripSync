@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from django.core.exceptions import ValidationError
+from .models import Plan, Task, PlannerGroup
 
 UserModel = get_user_model()
 
@@ -28,3 +29,20 @@ class UserSerializer(serializers.ModelSerializer):
 	class Meta:
 		model = UserModel
 		fields = ('email', 'username')
+
+
+
+class PlanSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Plan
+        fields = ['id', 'name', 'owner', 'created_at']
+
+class TaskSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Task
+        fields = ['id', 'plan', 'description', 'completed']
+
+class PlannerGroupSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PlannerGroup
+        fields = ['id', 'planner', 'member']

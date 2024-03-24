@@ -4,8 +4,11 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerializer
-from rest_framework import permissions, status
+from rest_framework import permissions, status, generics
 from .validations  import custom_validation, validate_email, validate_password
+from .models import Plan, Task, PlannerGroup
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer
+
 
 # Create your views here.
 def front (request, *args, **kwargs):
@@ -53,3 +56,16 @@ class UserView(APIView):
 	def get(self, request):
 		serializer = UserSerializer(request.user)
 		return Response({'user': serializer.data}, status=status.HTTP_200_OK)
+	
+
+class PlanCreateView(generics.CreateAPIView):
+    queryset = Plan.objects.all()
+    serializer_class = PlanSerializer
+
+class TaskCreateView(generics.CreateAPIView):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+
+class PlannerGroupCreateView(generics.CreateAPIView):
+    queryset = PlannerGroup.objects.all()
+    serializer_class = PlannerGroupSerializer

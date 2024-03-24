@@ -13,5 +13,8 @@ urlpatterns = [
 	path('login', views.UserLogin.as_view(), name='login'),
 	path('logout', views.UserLogout.as_view(), name='logout'),
 	path('user', views.UserView.as_view(), name='user'),
+    path('plan', views.PlanCreateView.as_view(), name='plan-create'),
+    path('task', views.TaskCreateView.as_view(), name='task-create'),
+    path('group', views.PlannerGroupCreateView.as_view(), name='planner-group-create'),
     
 ]
