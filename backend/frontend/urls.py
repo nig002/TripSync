@@ -15,6 +15,8 @@ urlpatterns = [
 	path('user', views.UserView.as_view(), name='user'),
     path('plan', views.PlanCreateView.as_view(), name='plan-create'),
     path('task', views.TaskCreateView.as_view(), name='task-create'),
-    path('group', views.PlannerGroupCreateView.as_view(), name='planner-group-create'),
-    
+    path('group', views.PlannerGroupCreateView.as_view(), name='planner-group'),
+    path('user-plans', views.UserPlansListView.as_view(), name='user-plans-list'),
+    path('list', views.TaskListView.as_view(), name='task-list'),
+    path('plans', views.PlanListView.as_view(), name='plan-list'),
 ]

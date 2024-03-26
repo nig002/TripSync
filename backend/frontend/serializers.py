@@ -37,6 +37,14 @@ class PlanSerializer(serializers.ModelSerializer):
         model = Plan
         fields = ['id', 'name', 'owner', 'created_at']
 
+class CustomPlanSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField()
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        return data
+
 class TaskSerializer(serializers.ModelSerializer):
     class Meta:
         model = Task
@@ -46,3 +54,6 @@ class PlannerGroupSerializer(serializers.ModelSerializer):
     class Meta:
         model = PlannerGroup
         fields = ['id', 'planner', 'member']
+
+
+

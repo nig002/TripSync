@@ -1,0 +1,12 @@
+.custom {
+    align-items: center;
+}
+
+.custom-item {
+    color: rgb(5, 0, 0);
+    background-color: #007bff;
+    padding: 0.1rem 1rem; 
+    width: 19rem;
+    text-align: center; 
+
+}

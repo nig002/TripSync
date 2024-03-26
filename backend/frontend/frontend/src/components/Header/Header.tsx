@@ -108,11 +108,11 @@ const Header: React.FC = () => {
                   <h1>Notifications</h1>
                   <div className="notification">
                     <h3>Limited offer!</h3>
-                    <p>By TripSync Pro now and get 50% off!</p>
+                    <p>Buy TripSync Pro now and get 50% off!</p>
                   </div>
                   <div className="notification">
                     <h3>Reminder!</h3>
-                    <p>It is only 10 days left before your trip to Gaza!</p>
+                    <p>There are only 10 days left before your trip to Gaza!</p>
                   </div>
                   <div className="notification">
                     <h3>Activity recomendations</h3>

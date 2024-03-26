@@ -5,9 +5,10 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerializer
 from rest_framework import permissions, status, generics
+from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
 from .models import Plan, Task, PlannerGroup
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer
 
 
 # Create your views here.
@@ -57,15 +58,48 @@ class UserView(APIView):
 		serializer = UserSerializer(request.user)
 		return Response({'user': serializer.data}, status=status.HTTP_200_OK)
 	
-
+#creates a plan and adds the owner to the group
 class PlanCreateView(generics.CreateAPIView):
     queryset = Plan.objects.all()
     serializer_class = PlanSerializer
 
+    def perform_create(self, serializer):
+        # Add owner to the planner group
+        plan = serializer.save(owner=self.request.user)
+        PlannerGroup.objects.create(planner=plan, member=self.request.user)
+
+# adds task to a plan
 class TaskCreateView(generics.CreateAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
+
+# Site for adding users to a plans group
 class PlannerGroupCreateView(generics.CreateAPIView):
     queryset = PlannerGroup.objects.all()
     serializer_class = PlannerGroupSerializer
+
+class UserPlansListView(generics.ListAPIView):
+    serializer_class = PlanSerializer
+    
+
+    def get_queryset(self):
+        # Retrieve plans associated with the current user's planner groups
+        user_email = self.request.user.email
+        return Plan.objects.filter(plannergroup__member__email=user_email)
+	
+class TaskListView(generics.ListAPIView):
+    serializer_class = TaskSerializer
+
+    def get_queryset(self):
+        plan_id = self.request.query_params.get('plan_id')
+        if plan_id:
+            return Task.objects.filter(plan_id=plan_id)
+        else:
+            return Task.objects.all()
+
+class PlanListView(APIView):
+    def get(self, request):
+        plans = Plan.objects.all()
+        serializer = CustomPlanSerializer(plans, many=True)
+        return Response(serializer.data)
