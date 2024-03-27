@@ -154,13 +154,13 @@ const Header: React.FC = () => {
         ) : (
           <>
             <button>
-              <Link to="/signup" className="login-button">
+              <Link to="/signup/" className="login-button">
                 Log in
               </Link>
             </button>
             <button>
               {/* <button onClick={handleLogin}>Log In</button> */}
-              <Link to="/signup" className="signup-button">
+              <Link to="/signup/" className="signup-button">
                 Sign up
               </Link>
             </button>

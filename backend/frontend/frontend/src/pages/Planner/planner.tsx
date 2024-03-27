@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useAuthFunctions } from "../../utils/authentication_utils";
+import { useAuthFunctions, client } from "../../utils/authentication_utils";
 import { Link } from 'react-router-dom';
-import { client } from '../../utils/authentication_utils';
 import axios from 'axios';
 import './planner.css'
 
@@ -30,7 +29,7 @@ const App: React.FC = () => {
 
     const fetchPlans = async () => {
         try {
-            const response = await client.get('/plans');
+            const response = await client.get('/plans/');
             if (response.status !== 200) {
                 throw new Error('Failed to fetch plans');
             }
@@ -45,10 +44,9 @@ const App: React.FC = () => {
             const response = await axios.get(`/list?plan_id=${planId}`, {
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Token ${localStorage.getItem('token')}`,  //kan fjernes Tror æ, ikke testa enda
                 },
             });
-
+            // Verdt å merke at status 200-299 indikere ok respons
             if (response.status >= 200 && response.status < 300) {
                 const data = response.data;
                 setTasks(data);
@@ -71,7 +69,7 @@ const App: React.FC = () => {
     const addTask = async () => {
         if (taskInput.trim() !== '') {
             try {
-                const response = await axios.post('/task', {
+                const response = await axios.post('/task/', {
                     description: taskInput.trim(),
                     plan: selectedPlanId,
                     completed: false,
@@ -94,6 +92,43 @@ const App: React.FC = () => {
             }
         }
     };
+    // må endre slik at æ kan slett tasks, e feil med måten æ velge spesifikk task, sjekke serializer/views //
+    const deleteTask = async (taskId: number) => {
+        try {
+            const response = await axios.delete(`/delete/${selectedPlanId}/${taskId}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            if (response.status >= 200 && response.status < 300) {
+                if (selectedPlanId) { fetchTasks(selectedPlanId); }
+            } else {
+                throw new Error('Failed to delete task');
+            }
+        } catch (error) {
+            console.error('Error delete task:', error);
+        }
+    };
+
+    const deletePlan = async () => {
+        try {
+            const response = await axios.delete(`/delete/${selectedPlanId}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            if (response.status >= 200 && response.status < 300) {
+               // Refresh the plans list after deleting the plan
+            fetchPlans(); 
+            } else {
+                throw new Error('Failed to delete task');
+            }
+        } catch (error) {
+            console.error('Error delete task:', error);
+        }
+    };
+
+   
 
     if (isAuthenticated) {
         return (
@@ -108,6 +143,7 @@ const App: React.FC = () => {
                                 <option key={plan.id} value={plan.id}>{plan.name}</option>
                             ))}
                         </select>
+                        <button onClick={deletePlan}>Delete plan</button>
                     </div>
                     <div>
                         <input
@@ -121,7 +157,7 @@ const App: React.FC = () => {
 
                     <ul className="list-group custom">
                         {tasks.map((task) => (
-                            <li key={task.id} className="list-group-item custom-item">{task.description}</li>
+                            <li key={task.id} className="list-group-item custom-item">{task.description}<button onClick={() => deleteTask(task.id)} className="btn btn-danger">Delete</button></li>
                         ))}
                     </ul>
                 </>
@@ -130,7 +166,7 @@ const App: React.FC = () => {
     }
     return (
         <div>
-            <Link to="/signup">
+            <Link to="/signup/">
                 <button>Create user for access</button>
             </Link>
         </div>

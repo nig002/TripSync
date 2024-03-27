@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.contrib.auth import get_user_model, login, logout
+from django.shortcuts import get_object_or_404
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -103,3 +104,22 @@ class PlanListView(APIView):
         plans = Plan.objects.all()
         serializer = CustomPlanSerializer(plans, many=True)
         return Response(serializer.data)
+    
+class TaskDeleteView(generics.DestroyAPIView):
+    serializer_class = TaskSerializer  # Assuming you're deleting tasks
+    queryset = Task.objects.all()  # By default, queryset is for tasks
+
+    def get_object(self):
+        plan_id = self.kwargs.get('plan_id')
+        task_id = self.kwargs.get('task_id')
+        
+        # Check if task_id is provided. If not, delete the plan itself
+        if task_id:
+            # If task_id is provided, delete the task within the specified plan
+            queryset = self.get_queryset().filter(plan_id=plan_id)
+            obj = get_object_or_404(queryset, pk=task_id)
+        else:
+            # If task_id is not provided, delete the entire plan
+            obj = get_object_or_404(Plan, pk=plan_id)
+
+        return obj
