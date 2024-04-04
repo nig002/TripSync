@@ -9,6 +9,7 @@ urlpatterns = [
     path('content/', front, name='front-content'),
     path('planner/', front, name='front-planner'),
     path('signup/', front, name='front-signup'),
+    path('create/', front, name='front-create'),
     path('register/', views.UserRegister.as_view(), name='register'),
 	path('login/', views.UserLogin.as_view(), name='login'),
 	path('logout/', views.UserLogout.as_view(), name='logout'),

@@ -128,13 +128,17 @@ const App: React.FC = () => {
         }
     };
 
-   
+
 
     if (isAuthenticated) {
         return (
             <div>
-                <h1>Planner</h1>
-
+                <h1>Your Plans  </h1>
+                <Link to="/create/">
+                    {/* Knappen her linke til nettsia for å lag ny plan, tenke
+                    vi har laging og adding av folk der? */}
+                <button className="plancreator" onClick={addTask}>Create Plan</button>
+            </Link>
                 <>
                     <div>
                         <select onChange={handlePlanChange}>
@@ -143,7 +147,7 @@ const App: React.FC = () => {
                                 <option key={plan.id} value={plan.id}>{plan.name}</option>
                             ))}
                         </select>
-                        <button onClick={deletePlan}>Delete plan</button>
+                        <button className='deleteplan' onClick={deletePlan}>Delete plan</button>
                     </div>
                     <div>
                         <input
@@ -152,9 +156,8 @@ const App: React.FC = () => {
                             onChange={(e) => setTaskInput(e.target.value)}
                             placeholder="Enter your task"
                         />
-                        <button onClick={addTask}>Add Task</button>
                     </div>
-
+                    <button className='taskadder' onClick={addTask}>Add Task</button>            
                     <ul className="list-group custom">
                         {tasks.map((task) => (
                             <li key={task.id} className="list-group-item custom-item">{task.description}<button onClick={() => deleteTask(task.id)} className="btn btn-danger">Delete</button></li>

@@ -10,6 +10,7 @@ from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
 from .models import Plan, Task, PlannerGroup
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer
+from rest_framework.permissions import IsAuthenticated
 
 
 # Create your views here.
@@ -52,12 +53,19 @@ class UserLogout(APIView):
 
 
 class UserView(APIView):
-	permission_classes = (permissions.IsAuthenticated,)
-	authentication_classes = (SessionAuthentication,)
-	##
-	def get(self, request):
-		serializer = UserSerializer(request.user)
-		return Response({'user': serializer.data}, status=status.HTTP_200_OK)
+    permission_classes = (permissions.IsAuthenticated,)
+    authentication_classes = (SessionAuthentication,)
+    
+    def get(self, request):
+        user = request.user
+        user_data = {
+            'user_id': user.user_id,
+            'email': user.email,
+            'username': user.username,
+            'is_superuser': user.is_superuser,
+            'is_staff': user.is_staff
+        }
+        return Response({'user': user_data}, status=status.HTTP_200_OK)
 	
 #creates a plan and adds the owner to the group
 class PlanCreateView(generics.CreateAPIView):
@@ -100,9 +108,12 @@ class TaskListView(generics.ListAPIView):
             return Task.objects.all()
 
 class PlanListView(APIView):
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
-        plans = Plan.objects.all()
-        serializer = CustomPlanSerializer(plans, many=True)
+        user_email = request.user.email
+        user_plans = Plan.objects.filter(plannergroup__member__email=user_email)
+        serializer = CustomPlanSerializer(user_plans, many=True)
         return Response(serializer.data)
     
 class TaskDeleteView(generics.DestroyAPIView):
