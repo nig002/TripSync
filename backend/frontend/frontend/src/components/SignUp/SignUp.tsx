@@ -33,7 +33,7 @@ export default function SignUp() {
 
   return (
     <div>
-      <Button onClick={handleOpen}>Sign in</Button>
+      <Button onClick={handleOpen}>Sign up</Button>
       <Modal
         aria-labelledby="transition-modal-title"
         aria-describedby="transition-modal-description"

@@ -9,6 +9,7 @@ import SettingsIcon from "@mui/icons-material/Settings";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { useUser } from "../../utils/user_context";
+import SignIn from "../SignIn/SignIn";
 import "./Header.css";
 
 const Header: React.FC = () => {
@@ -153,13 +154,13 @@ const Header: React.FC = () => {
           </>
         ) : (
           <>
-            <button>
+            {/* <button>
               <Link to="/signup" className="login-button">
                 Log in
               </Link>
-            </button>
+            </button> */}
+            <SignIn />
             <button>
-              {/* <button onClick={handleLogin}>Log In</button> */}
               <Link to="/signup" className="signup-button">
                 Sign up
               </Link>
