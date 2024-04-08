@@ -6,6 +6,7 @@ import Signup from './Signup/Signup'; // Import client and submitLogout
 import Planner from './Planner/planner';
 import Header from '../components/Header/Header';
 import Footer from "../components/Footer/Footer";
+import Create from './Plancreator/create';
 
 function App() {
   const [count, setCount] = useState(0);
@@ -54,6 +55,7 @@ function App() {
             <Route path="/content" element={<Content />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/planner" element={<Planner />} />
+            <Route path="/create" element={<Create />} />
       </Routes>
         </div>
         <div className="footer">

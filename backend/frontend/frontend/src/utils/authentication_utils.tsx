@@ -21,7 +21,7 @@ export const useAuthFunctions = () => {
 
  
   useEffect(() => {
-    client.get("/user")
+    client.get("/user/")
       .then(function (res: AxiosResponse) {
         setAuthenticated(true);
       })
@@ -32,7 +32,7 @@ export const useAuthFunctions = () => {
 
   const submitLogout = async (setAuthenticated: React.Dispatch<React.SetStateAction<boolean>>) => {
     try {
-      await client.post("/logout", { withCredentials: true });
+      await client.post("/logout/", { withCredentials: true });
       setAuthenticated(false);
     } catch (error) {
       console.error('Logout error:', error);
@@ -48,7 +48,7 @@ export const useAuthFunctions = () => {
   const submitRegistration = (e: React.FormEvent) => {
     e.preventDefault();
     client.post(
-      "/register",
+      "/register/",
       {
         email: email,
         username: username,
@@ -56,7 +56,7 @@ export const useAuthFunctions = () => {
       }
     ).then(function (res: AxiosResponse) {
       client.post(
-        "/login",
+        "/login/",
         {
           email: email,
           password: password
@@ -70,7 +70,7 @@ export const useAuthFunctions = () => {
   const submitLogin = (e: React.FormEvent) => {
     e.preventDefault();
     client.post(
-      "/login",
+      "/login/",
       {
         email: email,
         password: password

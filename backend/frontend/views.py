@@ -1,11 +1,17 @@
 from django.shortcuts import render
 from django.contrib.auth import get_user_model, login, logout
+from django.shortcuts import get_object_or_404
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerializer
-from rest_framework import permissions, status
+from rest_framework import permissions, status, generics
+from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
+from .models import Plan, Task, PlannerGroup
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer
+from rest_framework.permissions import IsAuthenticated
+
 
 # Create your views here.
 def front (request, *args, **kwargs):
@@ -47,9 +53,84 @@ class UserLogout(APIView):
 
 
 class UserView(APIView):
-	permission_classes = (permissions.IsAuthenticated,)
-	authentication_classes = (SessionAuthentication,)
-	##
-	def get(self, request):
-		serializer = UserSerializer(request.user)
-		return Response({'user': serializer.data}, status=status.HTTP_200_OK)
+    permission_classes = (permissions.IsAuthenticated,)
+    authentication_classes = (SessionAuthentication,)
+    
+    def get(self, request):
+        user = request.user
+        user_data = {
+            'user_id': user.user_id,
+            'email': user.email,
+            'username': user.username,
+            'is_superuser': user.is_superuser,
+            'is_staff': user.is_staff
+        }
+        return Response({'user': user_data}, status=status.HTTP_200_OK)
+	
+#creates a plan and adds the owner to the group
+class PlanCreateView(generics.CreateAPIView):
+    queryset = Plan.objects.all()
+    serializer_class = PlanSerializer
+
+    def perform_create(self, serializer):
+        # Add owner to the planner group
+        plan = serializer.save(owner=self.request.user)
+        PlannerGroup.objects.create(planner=plan, member=self.request.user)
+
+# adds task to a plan
+class TaskCreateView(generics.CreateAPIView):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+
+
+# Site for adding users to a plans group
+class PlannerGroupCreateView(generics.CreateAPIView):
+    queryset = PlannerGroup.objects.all()
+    serializer_class = PlannerGroupSerializer
+
+class UserPlansListView(generics.ListAPIView):
+    serializer_class = PlanSerializer
+    
+
+    def get_queryset(self):
+        # Retrieve plans associated with the current user's planner groups
+        user_email = self.request.user.email
+        return Plan.objects.filter(plannergroup__member__email=user_email)
+	
+class TaskListView(generics.ListAPIView):
+    serializer_class = TaskSerializer
+
+    def get_queryset(self):
+        plan_id = self.request.query_params.get('plan_id')
+        if plan_id:
+            return Task.objects.filter(plan_id=plan_id)
+        else:
+            return Task.objects.all()
+
+class PlanListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user_email = request.user.email
+        user_plans = Plan.objects.filter(plannergroup__member__email=user_email)
+        serializer = CustomPlanSerializer(user_plans, many=True)
+        return Response(serializer.data)
+    
+class TaskDeleteView(generics.DestroyAPIView):
+    serializer_class = TaskSerializer  # Assuming you're deleting tasks
+    queryset = Task.objects.all()  # By default, queryset is for tasks
+
+    def get_object(self):
+        plan_id = self.kwargs.get('plan_id')
+        task_id = self.kwargs.get('task_id')
+        
+        # Check if task_id is provided. If not, delete the plan itself
+        if task_id:
+            # If task_id is provided, delete the task within the specified plan
+            queryset = self.get_queryset().filter(plan_id=plan_id)
+            obj = get_object_or_404(queryset, pk=task_id)
+        else:
+            # If task_id is not provided, delete the entire plan
+            obj = get_object_or_404(Plan, pk=plan_id)
+
+        return obj
