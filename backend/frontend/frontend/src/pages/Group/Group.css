@@ -1,0 +1,13 @@
+body {
+    /* You can reuse or modify the styles from Signup.css or add new styles specific to the group page */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+/* Add additional styles specific to your group creation form */
+.group-form {
+    /* Example style */
+    padding: 20px;
+    margin-top: 20px;
+}

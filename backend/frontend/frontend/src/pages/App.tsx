@@ -7,6 +7,7 @@ import Planner from './Planner/planner';
 import Header from '../components/Header/Header';
 import Footer from "../components/Footer/Footer";
 import Create from './Plancreator/create';
+import PlanViewer from '../components/PlanViewer/PlanViewer'; // Importing the PlanViewer component
 
 function App() {
   const [count, setCount] = useState(0);
@@ -56,6 +57,7 @@ function App() {
             <Route path="/signup" element={<Signup />} />
             <Route path="/planner" element={<Planner />} />
             <Route path="/create" element={<Create />} />
+            <Route path="/plan-viewer" element={<PlanViewer />} />
       </Routes>
         </div>
         <div className="footer">

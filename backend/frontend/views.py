@@ -17,6 +17,8 @@ from rest_framework.permissions import IsAuthenticated
 def front (request, *args, **kwargs):
     return render(request, 'new.html')
 
+
+
 class UserRegister(APIView):
 	permission_classes = (permissions.AllowAny,)
 	def post(self, request):
