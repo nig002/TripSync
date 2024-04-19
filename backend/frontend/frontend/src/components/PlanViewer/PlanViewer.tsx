@@ -2,72 +2,75 @@ import React, { useEffect, useState } from "react";
 import { useAuthFunctions, client } from "../../utils/authentication_utils";
 import "./PlanViewer.css";
 
-interface Group {
+interface Plan {
   id: number;
   name: string;
 }
 
-interface Plan {
+interface Member {
   id: number;
   name: string;
 }
 
 const PlanViewer: React.FC = () => {
   const { isAuthenticated } = useAuthFunctions();
-  const [groups, setGroups] = useState<Group[]>([]);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+  const [members, setMembers] = useState<Member[]>([]);
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchGroups();
-      fetchPlans();
-    }
-  }, [isAuthenticated]);
-
-  const fetchGroups = async () => {
-    try {
-      const response = await client.get("/groups/");
-      if (response.status !== 200) {
-        throw new Error("Failed to fetch groups");
-      }
-      setGroups(response.data);
-    } catch (error) {
-      console.error("Error fetching groups:", error);
+  const fetchMembers = async (planId: number) => {
+    const response = await client.get(`/plans/${planId}/members`);
+    if (response.status === 200) {
+      setMembers(response.data);
     }
   };
 
   const fetchPlans = async () => {
-    try {
-      const response = await client.get("/plans/");
-      if (response.status !== 200) {
-        throw new Error("Failed to fetch plans");
-      }
+    const response = await client.get("/plans/");
+    if (response.status === 200) {
       setPlans(response.data);
-    } catch (error) {
-      console.error("Error fetching plans:", error);
     }
   };
 
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchPlans();
+    }
+  }, [isAuthenticated]);
+
   return (
     <div>
-      <div style={{ display: "flex" }}>
-        <div className="sidebar-style">
-          <h2 className="your-plans-sidebar">Your plans:</h2>{" "}
-          {plans.map((plan) => (
-            <div key={plan.id} onClick={() => setSelectedPlan(plan)}>
-              <h3>{plan.name}</h3>
-            </div>
-          ))}
-        </div>
-        {selectedPlan && (
-          <div>
-            <h3>{selectedPlan.name}</h3>
-            <h1>Selected Plan info here...</h1>
-            {/* Display other selected plan information here */}
+      {!isAuthenticated ? (
+        <h2>Log in to manage your plans</h2>
+      ) : (
+        <div style={{ display: "flex" }}>
+          <div className="sidebar-style">
+            <h2 className="your-plans-sidebar">Your plans:</h2>{" "}
+            {plans.map((plan) => (
+              <div
+                key={plan.id}
+                onClick={() => {
+                  setSelectedPlan(plan);
+                  fetchMembers(plan.id);
+                }}
+              >
+                <h3 className="plan-sidebar-item">{plan.name}</h3>
+              </div>
+            ))}
           </div>
-        )}
-      </div>
+          {selectedPlan && (
+            <div>
+              <h3>{selectedPlan.name}</h3>
+              <h4>Members:</h4>
+              <ul>
+                {members.map((member) => (
+                  <li key={member.id}>{member.name}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

@@ -8,6 +8,7 @@ urlpatterns = [
     path('', front, name='front'),
     path('content/', front, name='front-content'),
     path('planner/', front, name='front-planner'),
+    path('plan-viewer/', front, name='front-plan-viewer'),
     path('signup/', front, name='front-signup'),
     path('create/', front, name='front-create'),
     path('register/', views.UserRegister.as_view(), name='register'),
