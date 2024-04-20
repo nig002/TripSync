@@ -1,9 +1,22 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from django.core.exceptions import ValidationError
-from .models import Plan, Task, PlannerGroup
+from .models import Plan, Task, PlannerGroup, AppUser
 
 UserModel = get_user_model()
+
+# serializers.py
+from rest_framework import serializers
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+# Used to serialize the user object
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserModel
+        fields = ['id', 'username']  
+
 
 class UserRegisterSerializer(serializers.ModelSerializer):
 	class Meta:
@@ -14,6 +27,7 @@ class UserRegisterSerializer(serializers.ModelSerializer):
 		user_obj.username = clean_data['username']
 		user_obj.save()
 		return user_obj
+
 
 class UserLoginSerializer(serializers.Serializer):
 	email = serializers.EmailField()

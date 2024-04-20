@@ -12,12 +12,19 @@ from .models import Plan, Task, PlannerGroup
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer
 from rest_framework.permissions import IsAuthenticated
 
-
 # Create your views here.
 def front (request, *args, **kwargs):
     return render(request, 'new.html')
 
 
+class PlanMembersView(APIView):
+    def get(self, request, plan_id):
+        print("get memebers in views for plan_id", plan_id)
+        members = PlannerGroup.objects.filter(planner_id=plan_id).select_related('member')
+        if not members.exists():
+            return Response({'error': 'No members found for this plan'}, status=404)
+        serializer = UserSerializer([member.member for member in members], many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
 class UserRegister(APIView):
 	permission_classes = (permissions.AllowAny,)

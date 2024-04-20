@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import front
+from .views import front , PlanMembersView
 
 app_name = 'frontend'
 
@@ -23,6 +23,8 @@ urlpatterns = [
     path('plans/', views.PlanListView.as_view(), name='plan-list'),
     path('delete/<int:plan_id>/<int:task_id>/', views.TaskDeleteView.as_view(), name='task-delete'),
     path('delete/<int:plan_id>/', views.TaskDeleteView.as_view(), name='plan-delete'),
+    path('plans/<int:plan_id>/members/', PlanMembersView.as_view(), name='plan-members'),
+
     
     
 ]

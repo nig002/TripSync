@@ -11,16 +11,16 @@
 .plan-sidebar-item {
     background-color: rgb(78, 78, 78);
     color: white;
-    padding: 0.5rem;
-    margin: 0.5rem;
-    border-radius: 4px;
-    transition: background-color 0.3s ease; /* Add this line to animate the color change */
-  }
+padding: 0.5rem;
+margin: 0.5rem;
+border-radius: 4px;
+transition: background-color 0.3s ease; /* Add this line to animate the color change */
+}
   
-  .plan-sidebar-item:hover {
-    background-color: rgb(58, 58, 58); /* Darker color when hovered */
-  }
+.plan-sidebar-item:hover {
+  background-color: rgb(58, 58, 58); /* Darker color when hovered */
+}
   
-  .plan-sidebar-item:active {
-    background-color: rgb(38, 38, 38); /* Even darker color when clicked */
-  }
+.plan-sidebar-item:active {
+  background-color: rgb(38, 38, 38); /* Even darker color when clicked */
+}
