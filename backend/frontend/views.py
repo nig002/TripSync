@@ -12,8 +12,9 @@ from .models import Plan, Task, PlannerGroup, PackingList
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, PackingListSerializer
 from rest_framework.permissions import IsAuthenticated
 from django.views.decorators.http import require_http_methods
-from django.core.exceptions import ValidationError
 from django.http import JsonResponse
+from .models import PackingListItem
+from .serializers import PackingListItemSerializer
 
 # Create your views here.
 def front (request, *args, **kwargs):
@@ -131,6 +132,18 @@ class GetPackingListsByPlan(APIView):
         packing_lists = PackingList.objects.filter(plan_id=plan_id)
         serializer = PackingListSerializer(packing_lists, many=True)
         return Response(serializer.data)
+
+class get_packing_list_items(APIView):
+    def get(self, request, packing_list_id):
+        try:
+            items = PackingListItem.objects.filter(packing_list_id=packing_list_id)
+            serializer = PackingListItemSerializer(items, many=True)
+            return Response(serializer.data)
+        except PackingList.DoesNotExist:
+            return Response({"error": "Packing List not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+
 
 
 

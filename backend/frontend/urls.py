@@ -26,6 +26,8 @@ urlpatterns = [
     path('plans/<int:plan_id>/members/', views.PlanMembersView.as_view(), name='plan-members'),
     # path('plans/<int:plan_id>/tasks', views.TaskList2View.as_view(), name='task-list'),
     path('api/packingLists/<int:plan_id>/', views.GetPackingListsByPlan.as_view(), name='packing-lists-by-plan'),
+    path('api/packingLists/<int:packing_list_id>/items/', views.get_packing_list_items.as_view(), name='packing-list-items'),
+
 
 
 

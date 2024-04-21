@@ -5,6 +5,7 @@ interface PackingListItem {
   id: number;
   name: string;
   quantity: number;
+  description?: string;
 }
 
 interface PackingList {
@@ -19,38 +20,49 @@ interface PackingListViewerProps {
 
 const PackingListViewer: React.FC<PackingListViewerProps> = ({ planId }) => {
   const [packingLists, setPackingLists] = useState<PackingList[]>([]);
-  const [selectedPackingList, setSelectedPackingList] =
-    useState<PackingList | null>(null);
-  const [isLoading, setIsLoading] = useState(false); // State to handle loading status
-  const [error, setError] = useState<string | null>(null); // State to handle error message
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Fetch packing lists associated with the provided planId
-  const fetchPackingLists = async () => {
-    setIsLoading(true); // Set loading to true when fetch starts
+  // Fetch packing lists and their items associated with the provided planId
+  const fetchPackingListsAndItems = async () => {
+    setIsLoading(true);
     try {
       const response = await axios.get(`/api/packingLists/${planId}`, {
         headers: {
           "Content-Type": "application/json",
         },
       });
-      setIsLoading(false); // Set loading to false when fetch completes
       if (response.status >= 200 && response.status < 300) {
-        setPackingLists(response.data);
+        const lists = response.data;
+        for (let list of lists) {
+          const itemsResponse = await axios.get(
+            `/api/packingLists/${list.id}/items`,
+            {
+              headers: {
+                "Content-Type": "application/json",
+              },
+            }
+          );
+          if (itemsResponse.status >= 200 && itemsResponse.status < 300) {
+            list.items = itemsResponse.data;
+          }
+        }
+        setPackingLists(lists);
       } else {
         throw new Error("Failed to fetch packing lists");
       }
     } catch (error: any) {
-      setIsLoading(false); // Ensure loading is set to false on error
-      setError("Failed to load packing lists: " + error.message); // Set error message
-      console.error("Error fetching packing lists:", error);
+      setError("Failed to load packing lists and items: " + error.message);
+      console.error("Error fetching packing lists and items:", error);
     }
+    setIsLoading(false);
   };
 
   useEffect(() => {
     if (planId) {
-      fetchPackingLists(); // Removed the argument since it's no longer necessary
+      fetchPackingListsAndItems();
     }
-  }, [planId]); // useEffect dependency on planId
+  }, [planId]);
 
   return (
     <div>
@@ -63,29 +75,23 @@ const PackingListViewer: React.FC<PackingListViewerProps> = ({ planId }) => {
         packingLists.map((list) => (
           <div
             key={list.id}
-            onClick={() => setSelectedPackingList(list)}
             style={{
-              cursor: "pointer",
               padding: "10px",
               border: "1px solid gray",
               marginBottom: "5px",
             }}
           >
             <h3>{list.title}</h3>
+            <ul>
+              {list.items.map((item) => (
+                <li key={item.id}>
+                  {item.name} - Quantity: {item.quantity}{" "}
+                  {item.description && `(${item.description})`}
+                </li>
+              ))}
+            </ul>
           </div>
         ))
-      )}
-      {selectedPackingList && (
-        <div>
-          <h3>Selected Packing List: {selectedPackingList.title}</h3>
-          <ul>
-            {selectedPackingList.items.map((item) => (
-              <li key={item.id}>
-                {item.name} - Quantity: {item.quantity}
-              </li>
-            ))}
-          </ul>
-        </div>
       )}
     </div>
   );
