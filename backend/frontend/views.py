@@ -8,9 +8,12 @@ from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerial
 from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
-from .models import Plan, Task, PlannerGroup
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer
+from .models import Plan, Task, PlannerGroup, PackingList
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, PackingListSerializer
 from rest_framework.permissions import IsAuthenticated
+from django.views.decorators.http import require_http_methods
+from django.core.exceptions import ValidationError
+from django.http import JsonResponse
 
 # Create your views here.
 def front (request, *args, **kwargs):
@@ -19,12 +22,17 @@ def front (request, *args, **kwargs):
 
 class PlanMembersView(APIView):
     def get(self, request, plan_id):
-        print("get memebers in views for plan_id", plan_id)
         members = PlannerGroup.objects.filter(planner_id=plan_id).select_related('member')
         if not members.exists():
             return Response({'error': 'No members found for this plan'}, status=404)
         serializer = UserSerializer([member.member for member in members], many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+# class TaskList2View(APIView):
+#     def get(self, request, plan_id):
+#         tasks = Task.objects.filter(plan_id=plan_id)
+#         serializer = TaskSerializer(tasks, many=True)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
 
 class UserRegister(APIView):
 	permission_classes = (permissions.AllowAny,)
@@ -115,6 +123,16 @@ class TaskListView(generics.ListAPIView):
             return Task.objects.filter(plan_id=plan_id)
         else:
             return Task.objects.all()
+
+
+
+class GetPackingListsByPlan(APIView):
+    def get(self, request, plan_id):
+        packing_lists = PackingList.objects.filter(plan_id=plan_id)
+        serializer = PackingListSerializer(packing_lists, many=True)
+        return Response(serializer.data)
+
+
 
 class PlanListView(APIView):
     permission_classes = [IsAuthenticated]

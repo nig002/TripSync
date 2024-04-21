@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import front , PlanMembersView
+from .views import front
 
 app_name = 'frontend'
 
@@ -17,13 +17,18 @@ urlpatterns = [
 	path('user/', views.UserView.as_view(), name='user'),
     path('plan/', views.PlanCreateView.as_view(), name='plan-create'),
     path('task/', views.TaskCreateView.as_view(), name='task-create'),
-    path('group/', views.PlannerGroupCreateView.as_view(), name='planner-group'),
+    path('group/', views.PlannerGroupCreateView.as_view(), name='planner-group'), 
     path('user-plans/', views.UserPlansListView.as_view(), name='user-plans-list'),
     path('list/', views.TaskListView.as_view(), name='task-list'),
     path('plans/', views.PlanListView.as_view(), name='plan-list'),
     path('delete/<int:plan_id>/<int:task_id>/', views.TaskDeleteView.as_view(), name='task-delete'),
     path('delete/<int:plan_id>/', views.TaskDeleteView.as_view(), name='plan-delete'),
-    path('plans/<int:plan_id>/members/', PlanMembersView.as_view(), name='plan-members'),
+    path('plans/<int:plan_id>/members/', views.PlanMembersView.as_view(), name='plan-members'),
+    # path('plans/<int:plan_id>/tasks', views.TaskList2View.as_view(), name='task-list'),
+    path('api/packingLists/<int:plan_id>/', views.GetPackingListsByPlan.as_view(), name='packing-lists-by-plan'),
+
+
+
 
     
     

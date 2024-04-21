@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from django.core.exceptions import ValidationError
-from .models import Plan, Task, PlannerGroup, AppUser
+from .models import Plan, Task, PlannerGroup, AppUser, PackingList
 
 UserModel = get_user_model()
 
@@ -9,13 +9,27 @@ UserModel = get_user_model()
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
 
+from .models import PackingList, PackingListItem
+
+class PackingListItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PackingListItem
+        fields = ['id', 'name', 'quantity']
+
+class PackingListSerializer(serializers.ModelSerializer):
+    items = PackingListItemSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = PackingList
+        fields = ['id', 'title', 'items']
+
 User = get_user_model()
 
 # Used to serialize the user object
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserModel
-        fields = ['id', 'username']  
+        fields = ['id', 'username']
 
 
 class UserRegisterSerializer(serializers.ModelSerializer):
@@ -63,6 +77,8 @@ class TaskSerializer(serializers.ModelSerializer):
     class Meta:
         model = Task
         fields = ['id', 'plan', 'description', 'completed']
+        
+
 
 class PlannerGroupSerializer(serializers.ModelSerializer):
     class Meta:
