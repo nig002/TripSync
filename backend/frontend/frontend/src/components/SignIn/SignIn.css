@@ -1,0 +1,45 @@
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;    
+    gap: 0.5rem;      /* Space between form elements */
+  }
+  
+  .modal-form input {
+    width: 100%;        /* Full width of the form */
+    padding: 0.5rem;    /* Padding for the input */
+    margin-bottom: 0.5rem;      /* Space between inputs */
+    border: 1px solid #ccc;   /* Border for the input */
+    border-radius: 4px; /* Rounded corners for the input */
+  }
+  
+  .modal-form button {
+    padding: 0.5rem;
+    margin-top: 0.5rem; /* Space above the button */
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff; /* Button color */
+    color: white;
+    cursor: pointer;
+  }
+  
+  .modal-form button:hover {
+    background-color: #0056b3; /* Darker background on hover */
+  }
+
+.modal-signup-prompt {
+    cursor: pointer;    /* Changes the cursor to indicate the text is clickable */
+    color: #ffffff;   /* Default text color */
+  }
+  
+  .modal-signup-prompt:hover {
+    color: #007bff; /* Text color changes to blue on hover */
+  }
+  
+  .modal-signup-prompt strong {
+    font-weight: bold;
+  }
+  
+  .modal-signup-prompt strong {
+    color: inherit;
+  }
