@@ -5,6 +5,7 @@ import Modal from "@mui/material/Modal";
 import Fade from "@mui/material/Fade";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import { useAuthFunctions } from "../../utils/authentication_utils";
 
 const style = {
   position: "absolute" as "absolute",
@@ -23,13 +24,15 @@ export default function SignUp() {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    // onSignIn(username, password);
-  };
+  const {
+    submitRegistration,
+    email,
+    username,
+    password,
+    setEmail,
+    setUsername,
+    setPassword,
+  } = useAuthFunctions();
 
   return (
     <div>
@@ -52,7 +55,14 @@ export default function SignUp() {
             <Typography id="transition-modal-title" variant="h6" component="h2">
               Sign up to TripSync
             </Typography>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={submitRegistration}>
+              <input
+                type="text"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                required
+              />
               <input
                 type="text"
                 value={username}
