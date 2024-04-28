@@ -1,0 +1,37 @@
+.custom {
+    align-items: center;
+}
+
+.custom-item {
+    color: rgb(5, 0, 0);
+    background-color: #007bff;
+    padding: 0.1rem 1rem; 
+    width: 19rem;
+    text-align: center; 
+
+}
+
+button.plancreator{
+    
+    /* eneste måte å endre farge på? Kan altså smell bilde eller linear gradient 
+    for å sett farge i knappan */
+    background-image: url('/static/testworlds.jpg');
+    /* Contain i backgroun size, sett hele bildet i knappen men blir wonky. */
+    background-size: cover ;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 10px 20px;
+    
+}
+.plancreator {
+    color: rgb(1, 10, 6);
+    font-size: 3rem;
+    text-align: center; 
+}
+
+.plancreator:hover {
+    color: rgb(18, 114, 55);
+}
+
+
+

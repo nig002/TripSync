@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.contrib.auth.management.commands import createsuperuser
-
+from django.contrib.auth import get_user_model
 
 class AppUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
@@ -22,8 +22,8 @@ class AppUserManager(BaseUserManager):
         if not password:
             raise ValueError('A password is required.')
         user = self.create_user(email, password=password, **extra_fields)
-        user.is_superuser = True
-        user.is_staff = True  # Set is_staff to True for superuser
+        user.is_superuser = True #admin rights
+        user.is_staff = True  
         user.save()
         return user
 
@@ -33,7 +33,7 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
     username = models.CharField(max_length=50)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)  # Add this line for is_staff
-    # ... (other fields and methods)
+    
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
@@ -41,3 +41,31 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.username
+    
+User = get_user_model()
+
+#Holds the plans associated with a user
+class Plan(models.Model):
+    name = models.CharField(max_length=255)
+    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+#Holds the actual task within the plans, this table currently holds each task for every table but separates them on the plan name.
+#Can consider changing to a table per plan?  Better with one table for all as it reduces storage needed.
+class Task(models.Model):
+    plan = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    description = models.CharField(max_length=255)
+    completed = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.description
+    
+class PlannerGroup(models.Model):
+    planner = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    member = models.ForeignKey(User, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'{self.member.email} - Planner ID: {self.planner.id}'
