@@ -72,6 +72,7 @@ export default function SignIn() {
                 id="transition-modal-title"
                 variant="h6"
                 component="h2"
+                marginBottom={2}
               >
                 Log into TripSync
               </Typography>
@@ -123,6 +124,7 @@ export default function SignIn() {
                 id="transition-modal-title"
                 variant="h6"
                 component="h2"
+                marginBottom={2}
               >
                 Sign up to TripSync
               </Typography>
