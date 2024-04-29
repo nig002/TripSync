@@ -12,9 +12,11 @@ import { useUser } from "../../utils/user_context";
 import SignIn from "../SignIn/SignIn";
 import "./Header.css";
 
+
 const Header: React.FC = () => {
   const { submitLogout } = useAuthFunctions();
   const { isAuthenticated, setAuthenticated } = useUser();
+  const { username } = useAuthFunctions();
   // const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   // const isMediumUp = window.matchMedia("(min-width: 900px)").matches;
 
@@ -126,8 +128,8 @@ const Header: React.FC = () => {
               <IconButton onClick={toggleProfileMenu} className="profile-icon">
                 {/* Icon component or image */}
                 <Avatar
-                  alt="Jørgen Pettersen"
-                  src="/static/images/avatar/2.jpg"
+                  alt={username}
+                  // src="/static/images/avatar/2.jpg"
                 />
               </IconButton>
               {isProfileMenuOpen && (
