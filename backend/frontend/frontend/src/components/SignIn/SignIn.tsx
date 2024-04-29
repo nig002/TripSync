@@ -2,6 +2,7 @@ import { useState } from "react";
 import Backdrop from "@mui/material/Backdrop";
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
+import ModalClose from "@mui/joy/ModalClose";
 import Fade from "@mui/material/Fade";
 import Typography from "@mui/material/Typography";
 import { useAuthFunctions } from "../../utils/authentication_utils";
@@ -52,7 +53,9 @@ export default function SignIn() {
   return (
     <>
       <div>
-        <button onClick={handleOpenLogin}>Log in</button>
+        <button className="header-button header-login-button" onClick={handleOpenLogin}>
+          Log in
+        </button>
         <Modal
           aria-labelledby="transition-modal-title"
           aria-describedby="transition-modal-description"
@@ -65,9 +68,19 @@ export default function SignIn() {
               timeout: 500,
             },
           }}
+          // sx={{
+          //   display: "flex",
+          //   justifyContent: "center",
+          //   alignItems: "center",
+          // }}
         >
           <Fade in={loginOpen}>
             <Box sx={style}>
+              <ModalClose
+                onClick={handleCloseLogin}
+                variant="plain"
+                sx={{ m: 1, background: "transparent" }}
+              />
               <Typography
                 id="transition-modal-title"
                 variant="h6"
@@ -104,7 +117,9 @@ export default function SignIn() {
         </Modal>
       </div>
       <div>
-        <button onClick={handleOpenRegistration}>Sign up</button>
+        <button className="header-button header-login-button" onClick={handleOpenRegistration}>
+          Sign up
+        </button>
         <Modal
           aria-labelledby="transition-modal-title"
           aria-describedby="transition-modal-description"
@@ -117,9 +132,19 @@ export default function SignIn() {
               timeout: 500,
             },
           }}
+          // sx={{
+          //   display: "flex",
+          //   justifyContent: "center",
+          //   alignItems: "center",
+          // }}
         >
           <Fade in={registrationOpen}>
             <Box sx={style}>
+              <ModalClose
+                onClick={handleCloseRegistration}
+                variant="plain"
+                sx={{ m: 1, background: "transparent" }}
+              />
               <Typography
                 id="transition-modal-title"
                 variant="h6"

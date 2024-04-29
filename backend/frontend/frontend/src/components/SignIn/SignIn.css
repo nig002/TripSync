@@ -1,3 +1,32 @@
+.header-button {
+  padding: 10px 20px;
+  border: none; 
+  border-radius: 20px; /* This creates the oval shape */
+  cursor: pointer; 
+  outline: none; 
+  transition: background-color 0.3s ease; 
+  font-size: 1rem;
+}
+
+.header-login-button {
+  background-color: transparent; 
+  color: white; 
+  margin-right: 10px; 
+}
+
+.header-login-button:hover {
+  background-color: #0056b3; 
+}
+
+.header-signup-button {
+  background-color: #28a745; 
+  color: white; 
+}
+
+.header-signup-button:hover {
+  background-color: #218838; 
+}
+
 .modal-form {
     display: flex;
     flex-direction: column;
