@@ -29,3 +29,37 @@ transition: background-color 0.3s ease;
 .display1-style{
   display: flex;
 }
+
+
+.members{
+  width: 150px;
+  background-color: rgba(245, 245, 245, 0.075);
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.packingLists{
+  width: 250px;
+  background-color: rgba(245, 245, 245, 0.075);
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.tasks{
+  width: 250px;
+  background-color: rgba(245, 245, 245, 0.075);
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.mini-title{
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.plan-title{
+  margin: 20px;
+  background-color: rgba(245, 245, 245, 0.13);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  padding: 4px;
+}

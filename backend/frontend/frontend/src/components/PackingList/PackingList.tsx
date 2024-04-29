@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import "./PackingList.css";
 
 interface PackingListItem {
   id: number;
@@ -66,30 +67,25 @@ const PackingListViewer: React.FC<PackingListViewerProps> = ({ planId }) => {
 
   return (
     <div>
-      <h2>Packing Lists:</h2>
       {isLoading ? (
         <p>Loading...</p>
       ) : error ? (
         <p className="error">{error}</p>
       ) : (
         packingLists.map((list) => (
-          <div
-            key={list.id}
-            style={{
-              padding: "10px",
-              border: "1px solid gray",
-              marginBottom: "5px",
-            }}
-          >
+          <div key={list.id} className="packing-list">
             <h3>{list.title}</h3>
             <ul>
               {list.items.map((item) => (
-                <li key={item.id}>
-                  {item.name} - Quantity: {item.quantity}{" "}
-                  {item.description && `(${item.description})`}
+                <li key={item.id} className="packing-list-item">
+                  {item.name} - x{item.quantity}{" "}
+                  {item.description && `(${item.description})`}{" "}
+                  <button className="add-pack-item-button">+</button>{" "}
+                  <button className="add-pack-item-button">-</button>
                 </li>
               ))}
             </ul>
+            <button className="add-pack-item-button">+</button>
           </div>
         ))
       )}

@@ -3,6 +3,7 @@ import { useAuthFunctions, client } from "../../utils/authentication_utils";
 import "./PlanViewer.css";
 import axios from "axios";
 import PackingListViewer from "../PackingList/PackingList.tsx";
+import PopupForm from "../PopupForm/PopupForm.tsx";
 
 interface Plan {
   id: number;
@@ -102,38 +103,48 @@ const PlanViewer: React.FC = () => {
                 }}
                 className="plan-sidebar-item"
               >
-                <h3>{plan.name}</h3>
+                <h2>{plan.name}</h2>
               </div>
             ))}
           </div>
           {selectedPlan && (
             <div>
-              <h3>{selectedPlan.name}</h3>
-              <h4>Members:</h4>
-              <ul>
-                {members.length > 0 ? (
-                  members.map((member) => (
-                    <li key={member.user_id}>{member.username}</li>
-                  ))
-                ) : (
-                  <li>No members found.</li>
-                )}
-              </ul>
-              <h4>Tasks:</h4>
-              <ul>
-                {tasks.length > 0 ? (
-                  tasks.map((task) => (
-                    <li key={task.description}>
-                      {task.description} -{" "}
-                      {task.completed ? "Completed" : "Not completed"}
-                    </li>
-                  ))
-                ) : (
-                  <li>No tasks found.</li>
-                )}
-              </ul>
-              <h4>Packing List</h4>
-              <PackingListViewer planId={selectedPlan.id} />
+              <h3 className="plan-title">{selectedPlan.name}</h3>
+              <div className="plan-viewer-container">
+                <div className="members">
+                  <h4 className="mini-title">Members:</h4>
+                  <ul>
+                    {members.length > 0 ? (
+                      members.map((member) => (
+                        <li key={member.user_id}>{member.username}</li>
+                      ))
+                    ) : (
+                      <li>No members found.</li>
+                    )}
+                  </ul>
+                  <button className="add-pack-item-button">+</button>
+                </div>
+                <div className="packingLists">
+                  <h4 className="mini-title">Packing Lists:</h4>
+                  <PackingListViewer planId={selectedPlan.id} />
+                </div>
+                <div className="tasks">
+                  <h4 className="mini-title">Tasks:</h4>
+                  <ul>
+                    {tasks.length > 0 ? (
+                      tasks.map((task) => (
+                        <li key={task.description}>
+                          {task.description} -{" "}
+                          {task.completed ? "Completed" : "Not completed"}
+                        </li>
+                      ))
+                    ) : (
+                      <li>No tasks found.</li>
+                    )}
+                  </ul>
+                  <button className="add-pack-item-button">+</button>
+                </div>
+              </div>
             </div>
           )}
           {error && <p className="error">{error}</p>}
