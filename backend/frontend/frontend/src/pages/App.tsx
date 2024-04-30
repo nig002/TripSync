@@ -7,12 +7,15 @@ import Planner from './Planner/planner';
 import Header from '../components/Header/Header';
 import Footer from "../components/Footer/Footer";
 import Create from './Plancreator/create';
+import Profile from "./Profile/Profile";
+import About from './About/About';
+import Contact from "./Contact/Contact";
 
 function App() {
   const [count, setCount] = useState(0);
-  const reactLogo = '/static/react.svg';
-  const viteLogo = '/static/vite.svg';
-  const djangoLogo = '/static/django.svg';
+  const reactLogo = "/static/react.svg";
+  const viteLogo = "/static/vite.svg";
+  const djangoLogo = "/static/django.svg";
 
   // Content component for your existing content
   const Content = () => (
@@ -30,7 +33,7 @@ function App() {
       </div>
       <h1>Vite + React + Django</h1>
       <div className="card">
-        <button onClick={() => setCount(count => count + 1)}>
+        <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
         </button>
         <p>
@@ -56,7 +59,10 @@ function App() {
             <Route path="/signup" element={<Signup />} />
             <Route path="/planner" element={<Planner />} />
             <Route path="/create" element={<Create />} />
-      </Routes>
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
         </div>
         <div className="footer">
           <Footer />
