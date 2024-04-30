@@ -1,0 +1,58 @@
+.contact-page {
+    max-width: 800px;
+    margin: auto;
+    padding: 2rem;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .contact-page h1 {
+    text-align: center;
+    color: #00458b;
+  }
+  
+  .contact-page p {
+    text-align: center;
+    color: #deae68;
+    margin-bottom: 2rem;
+  }
+  
+  .creators-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+  }
+  
+  .creator-card {
+    background-color: #deae68;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: calc(50% - 1rem); 
+  }
+  
+  .creator-card h2 {
+    color: #00458b;
+    margin-bottom: 0.5rem;
+  }
+  
+  .creator-card p {
+    color: #fcfaef;
+    margin-bottom: 0.5rem;
+  }
+  
+  .creator-card a {
+    color: #00458b;
+    text-decoration: none;
+  }
+  
+  .creator-card a:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .creator-card {
+      width: 100%; 
+    }
+  }

@@ -5,15 +5,23 @@ from .views import front
 app_name = 'frontend'
 
 urlpatterns = [
+    # Pages
     path('', front, name='front'),
     path('content/', front, name='front-content'),
     path('planner/', front, name='front-planner'),
     path('signup/', front, name='front-signup'),
     path('create/', front, name='front-create'),
+    path('profile/', front, name='front-profile'),
+    path('about/', front, name='front-about'),
+    path('contact/', front, name='front-contact'),
+    
+    # Auth API
     path('register/', views.UserRegister.as_view(), name='register'),
 	path('login/', views.UserLogin.as_view(), name='login'),
 	path('logout/', views.UserLogout.as_view(), name='logout'),
 	path('user/', views.UserView.as_view(), name='user'),
+ 
+    # Planner API
     path('plan/', views.PlanCreateView.as_view(), name='plan-create'),
     path('task/', views.TaskCreateView.as_view(), name='task-create'),
     path('group/', views.PlannerGroupCreateView.as_view(), name='planner-group'),
@@ -22,6 +30,4 @@ urlpatterns = [
     path('plans/', views.PlanListView.as_view(), name='plan-list'),
     path('delete/<int:plan_id>/<int:task_id>/', views.TaskDeleteView.as_view(), name='task-delete'),
     path('delete/<int:plan_id>/', views.TaskDeleteView.as_view(), name='plan-delete'),
-    
-    
 ]

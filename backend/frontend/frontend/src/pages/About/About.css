@@ -1,0 +1,39 @@
+.about-page {
+    max-width: 800px;
+    margin: auto;
+    padding: 2rem;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .about-hero {
+    text-align: center;
+    padding: 3rem 0;
+    background-color: #00458b;
+    margin-bottom: 2rem;
+  }
+  
+  .about-hero h1 {
+    font-size: 2.5rem;
+    color: #deae68;
+    margin-bottom: 1rem;
+  }
+  
+  .about-hero p {
+    font-size: 1.2rem;
+    color: #fcfaef;
+  }
+  
+  .about-content h2 {
+    color: #00458b;
+    margin-top: 2rem;
+  }
+  
+  .about-content p {
+    text-align: justify;
+    line-height: 1.6;
+    color: #deae68;
+  }
+
+  .about-contibutors p {
+    text-align: center;
+  }

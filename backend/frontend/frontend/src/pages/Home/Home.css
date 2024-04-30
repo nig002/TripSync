@@ -5,11 +5,11 @@
 
 .home h1,
 .home h2 {
-  color: #f0e8e8;
+  color: #00458b;
 }
 
 .home p {
-  color: #a6a5a5;
+  color: #deae68;
 }
 
 .home ul {
@@ -24,7 +24,7 @@
 .cta-buttons button {
   margin: 10px;
   padding: 10px 20px;
-  background-color: #087cf8;
+  background-color: #00458b;
   color: rgb(244, 239, 239);
   border: none;
   border-radius: 5px;
@@ -37,7 +37,7 @@
 }
 
 .home a {
-  color: #007bff;
+  color: #00458b;
   /* Link color */
   text-decoration: none;
   /* Removes underline */
@@ -49,7 +49,7 @@
 }
 
 .features-section {
-  color: #fdfeff;
+  color: #deae68;
   padding: 20px;
   list-style-type: square;
   width: fit-content;
@@ -58,7 +58,7 @@
 }
 
 .features-section h2 {
-  color: #ffffff;
+  color: #00458b;
 }
 
 .features-section .Featurelist {
@@ -66,5 +66,5 @@
 }
 
 .Featurelist li {
-  color: #fdfeff;
+  color: #deae68;
 }
