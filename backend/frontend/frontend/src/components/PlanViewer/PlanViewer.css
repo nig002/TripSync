@@ -32,21 +32,21 @@ transition: background-color 0.3s ease;
 
 
 .members{
-  width: 150px;
+  width: 350px;
   background-color: rgba(245, 245, 245, 0.075);
   border-radius: 5px;
   margin-right: 10px;
 }
 
 .packingLists{
-  width: 250px;
+  width: 550px;
   background-color: rgba(245, 245, 245, 0.075);
   border-radius: 5px;
   margin-right: 10px;
 }
 
 .tasks{
-  width: 250px;
+  width: 450px;
   background-color: rgba(245, 245, 245, 0.075);
   border-radius: 5px;
   margin-right: 10px;

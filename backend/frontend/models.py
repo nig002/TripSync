@@ -51,6 +51,7 @@ class Plan(models.Model):
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
+    plan_image = models.ImageField(upload_to='plan_images/', blank=True, null=True)
 
     def __str__(self):
         return self.name

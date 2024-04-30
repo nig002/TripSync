@@ -22,12 +22,19 @@ interface Task {
 }
 
 const PlanViewer: React.FC = () => {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const { isAuthenticated } = useAuthFunctions();
   const [plans, setPlans] = useState<Plan[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [members, setMembers] = useState<AppUser[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files[0]) {
+      setSelectedFile(event.target.files[0]);
+    }
+  };
 
   // Fetch all plans
   const fetchPlans = async () => {
@@ -110,6 +117,11 @@ const PlanViewer: React.FC = () => {
           {selectedPlan && (
             <div>
               <h3 className="plan-title">{selectedPlan.name}</h3>
+              <input type="file" accept="image/*" onChange={handleFileChange} />
+              {selectedFile && (
+                <img src={URL.createObjectURL(selectedFile)} alt="Preview" />
+              )}
+
               <div className="plan-viewer-container">
                 <div className="members">
                   <h4 className="mini-title">Members:</h4>
