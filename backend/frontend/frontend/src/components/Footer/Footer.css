@@ -1,7 +1,7 @@
 .footer {
-    background-color: #383838;
+    background-color: #00458b;
     padding: 2rem 0;
-    color: #cccccc;
+    color: #ffffff;
     font-size: 0.9rem;
   }
   
@@ -18,7 +18,7 @@
   
   .footer-section h4 {
     margin-bottom: 0.5rem;
-    color: #ffffff;
+    color: #deae68;
   }
   
   .footer-section ul {
@@ -27,7 +27,7 @@
   }
   
   .footer-section ul li a {
-    color: #007bff;
+    color: #ffffff;
     text-decoration: none;
   }
   
@@ -37,6 +37,6 @@
   
   .footer-bottom {
     text-align: center;
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid #ffffff;
     padding-top: 1rem;
   }

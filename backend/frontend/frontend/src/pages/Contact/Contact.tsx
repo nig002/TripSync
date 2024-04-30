@@ -5,7 +5,7 @@ const creators = [
   {
     name: "Daniel Alexander Efe Kilic Sordal",
     role: "Software Engineer & Lead Designer",
-    email: "alice@tripsync.com",
+    email: "dso037@post.uit.no",
     phone: "+47 123 45 670",
   },
   {
@@ -17,7 +17,7 @@ const creators = [
   {
     name: "Sivert Bottolfsen",
     role: "Software Engineer & Designer",
-    email: "charlie@tripsync.com",
+    email: "sbo101@post.uit.no",
     phone: "+47 123 45 672",
   },
   {
