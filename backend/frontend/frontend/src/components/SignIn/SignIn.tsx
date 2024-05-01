@@ -14,7 +14,8 @@ const style = {
   left: "50%",
   transform: "translate(-50%, -50%)",
   width: 400,
-  bgcolor: "grey",
+  bgcolor: "#ffffff",
+  color: "#00458b",
   border: "2px solid #000",
   boxShadow: 24,
   p: 4,
@@ -117,7 +118,7 @@ export default function SignIn() {
         </Modal>
       </div>
       <div>
-        <button className="header-button header-login-button" onClick={handleOpenRegistration}>
+        <button className="header-button header-signup-button" onClick={handleOpenRegistration}>
           Sign up
         </button>
         <Modal
