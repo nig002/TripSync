@@ -24,7 +24,7 @@
   }
   
   .creator-card {
-    background-color: #deae68;
+    background-color: #00458b;
     padding: 1rem;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -33,7 +33,7 @@
   }
   
   .creator-card h2 {
-    color: #00458b;
+    color: #deae68;
     margin-bottom: 0.5rem;
   }
   
@@ -43,7 +43,7 @@
   }
   
   .creator-card a {
-    color: #00458b;
+    color: #deae68;
     text-decoration: none;
   }
   
