@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useAuthFunctions, client } from "../../utils/authentication_utils";
+import { useAuthFunctions } from "../../utils/authentication_utils";
+import { client } from "../../utils/constants";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import './planner.css'

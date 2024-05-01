@@ -1,16 +1,8 @@
 import { useUser } from "./user_context";
 import 'vite/modulepreload-polyfill'
-import React, { useEffect } from 'react';
-import axios from 'axios'
+import React, { useEffect } from "react";
 import { AxiosResponse , AxiosError } from 'axios';
-
-axios.defaults.xsrfCookieName = 'csrftoken';
-axios.defaults.xsrfHeaderName = 'X-CSRFToken';
-axios.defaults.withCredentials = true;
-
-export const client = axios.create({
-  baseURL: "http://127.0.0.1:8000"
-});
+import { client } from "./constants";
 
 export const useAuthFunctions = () => {
   const { isAuthenticated, setAuthenticated } = useUser();
