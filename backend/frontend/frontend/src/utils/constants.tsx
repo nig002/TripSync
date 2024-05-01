@@ -12,6 +12,11 @@ export const client = axios.create({
 // Profile pictures for the user to choose from
 export const profilePictures = [
   {
+    id: 0,
+    path: "",
+    href: "",
+  },
+  {
     id: 1,
     path: "/static/astronaut.png",
     href: "https://www.flaticon.com/free-icons/helmet",
@@ -70,5 +75,30 @@ export const profilePictures = [
     id: 12,
     path: "/static/snowboarder.png",
     href: "https://www.flaticon.com/free-icons/caucasian",
+  },
+  {
+    id: 13,
+    path: "/static/hiker.png",
+    href: "https://www.flaticon.com/free-icons/hitchhiker",
+  },
+  {
+    id: 14,
+    path: "/static/eskimo.png",
+    href: "https://www.flaticon.com/free-icons/north-pole",
+  },
+  {
+    id: 15,
+    path: "/static/irish.png",
+    href: "https://www.flaticon.com/free-icons/woman",
+  },
+  {
+    id: 16,
+    path: "/static/traveller.png",
+    href: "https://www.flaticon.com/free-icons/caucasian",
+  },
+  {
+    id: 17,
+    path: "/static/arab-woman.png",
+    href: "https://www.flaticon.com/free-icons/arab-woman",
   },
 ];
