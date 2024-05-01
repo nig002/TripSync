@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useAuthFunctions } from "../../utils/authentication_utils";
-import { client } from "../../utils/constants";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import './planner.css'
@@ -30,7 +29,7 @@ const App: React.FC = () => {
 
     const fetchPlans = async () => {
         try {
-            const response = await client.get('/plans/');
+            const response = await axios.get('/plans/');
             if (response.status !== 200) {
                 throw new Error('Failed to fetch plans');
             }
