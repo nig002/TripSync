@@ -1,14 +1,15 @@
-import { useState } from 'react';
-import './App.css';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './Home/Home';
-import Signup from './Signup/Signup'; // Import client and submitLogout
-import Planner from './Planner/planner';
-import Header from '../components/Header/Header';
+import { useState } from "react";
+import "./App.css";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./Home/Home";
+import Signup from "./Signup/Signup"; // Import client and submitLogout
+import Planner from "./Planner/planner";
+import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
-import Create from './Plancreator/create';
-import Profile from "./Profile/Profile";
-import About from './About/About';
+import Create from "./Plancreator/create";
+import Calendar from "./Calendar/Calendar";
+// import Profile from "./Profile/Profile";
+import About from "./About/About";
 import Contact from "./Contact/Contact";
 
 function App() {
@@ -59,7 +60,9 @@ function App() {
             <Route path="/signup" element={<Signup />} />
             <Route path="/planner" element={<Planner />} />
             <Route path="/create" element={<Create />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/calendar" element={<Calendar />} />
+            {/* <Route path="/profile" element={<Profile />} /> */}
+
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>

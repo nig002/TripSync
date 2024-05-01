@@ -1,0 +1,68 @@
+h1, h2, h3, h4, p {
+    color: #00458b;
+  }
+
+.Calendar-info-container{
+    /* display: flex; */
+    
+    /* justify-content: space-between; */
+    /* margin: 0 1rem; */
+    width: 40rem;
+    height: 45rem;
+    margin-top: 2rem;
+    /* border: 1px solid #00458b; */
+    /* border-left: 1px solid #deae68; */
+    background-color: #ffffff;
+    overflow-y: auto;
+    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+    
+    
+}
+
+
+
+
+.day-title {
+  margin-top: 10rem;
+  position: relative;
+}
+
+.day-title::after {
+  content: "";
+  position: absolute;
+  left: 25%; /* Adjust to position the line */
+  right: 25%; /* Adjust to position the line */
+  bottom: 0;
+  border-bottom: 2px solid #deae68;
+}
+
+.calendar-entry {
+    padding: 0.9rem;
+    position: relative;
+  }
+  
+  .calendar-entry::after {
+    content: "";
+    position: absolute;
+    left: 30%; /* Adjust to position the line */
+    right: 30%; /* Adjust to position the line */
+    bottom: 0;
+    border-bottom: 1px solid #deae68;
+  }
+
+/* Style the scrollbar */
+.Calendar-info-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.Calendar-info-container::-webkit-scrollbar-track {
+    background: #ffffff;
+}
+
+.Calendar-info-container::-webkit-scrollbar-thumb {
+    background: #00458b;
+}
+
+.calendar-entries::-webkit-scrollbar-thumb:hover {
+    background: #00458b;
+}
