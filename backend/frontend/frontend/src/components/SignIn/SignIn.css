@@ -10,12 +10,12 @@
 
 .header-login-button {
   background-color: transparent; 
-  color: white; 
+  color: #ffffff; 
   margin-right: 10px; 
 }
 
 .header-login-button:hover {
-  background-color: #0056b3; 
+  background-color: #00458b; 
 }
 
 .header-signup-button {
@@ -48,22 +48,22 @@
     margin-bottom: 2rem; /* Space below the button */
     border: none;
     border-radius: 4px;
-    background-color: #007bff; /* Button color */
-    color: white;
+    background-color: #00458b; /* Button color */
+    color: #ffffff;
     cursor: pointer;
   }
   
   .modal-form button:hover {
-    background-color: #0056b3; /* Darker background on hover */
+    background-color: rgb(0, 54, 112); /* Darker background on hover */
   }
 
 .modal-signup-prompt {
     cursor: pointer;    /* Changes the cursor to indicate the text is clickable */
-    color: #ffffff;   /* Default text color */
+    color: #00458b;   /* Default text color */
   }
   
   .modal-signup-prompt:hover {
-    color: #007bff; /* Text color changes to blue on hover */
+    color: #deae68; /* Text color changes to blue on hover */
   }
   
   .modal-signup-prompt strong {
