@@ -31,8 +31,6 @@ urlpatterns = [
     path('plans/', views.PlanListView.as_view(), name='plan-list'),
     path('delete/<int:plan_id>/<int:task_id>/', views.TaskDeleteView.as_view(), name='task-delete'),
     path('delete/<int:plan_id>/', views.TaskDeleteView.as_view(), name='plan-delete'),
-    # calendar date list from plan id
-    # path('calendar/<int:plan_id>/', views.CalendarDateListView.as_view(), name='calendar-date-list'),
-    path('api/calendar-items/<int:plan_id>/', views.CalendarDateListView.as_view(), name='calendar-date-list')
+    path('api-calendar-items/<int:plan_id>/', views.CalendarDateListView.as_view(), name='calendar-date-list')
 
 ]

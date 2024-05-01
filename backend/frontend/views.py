@@ -8,7 +8,7 @@ from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerial
 from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
-from .models import Plan, Task, PlannerGroup, CalendarDate
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer
 from rest_framework.permissions import IsAuthenticated
 
@@ -144,5 +144,8 @@ class CalendarDateListView(generics.ListAPIView):
         This view should return a list of all CalendarDates
         for the plan as determined by the plan_id passed in the URL
         """
-        plan_id = self.kwargs['plan_id']
-        return CalendarDate.objects.filter(plan__id=plan_id).prefetch_related('calendardateitem_set')
+        plan_id = self.kwargs.get('plan_id')
+        objects_list = CalendarDate.objects.filter(plan__id=plan_id)
+        for i in range(len(objects_list)):
+            objects_list[i].items = CalendarDateItem.objects.filter(calendar_date=objects_list[i].id)
+        return objects_list

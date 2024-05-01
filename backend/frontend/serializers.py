@@ -66,4 +66,4 @@ class CalendarDateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CalendarDate
-        fields = ['id', 'date', 'title', 'description', 'items']
+        fields = ['date', 'title', 'description', 'items']
