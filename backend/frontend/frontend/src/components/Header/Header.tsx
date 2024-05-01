@@ -69,7 +69,7 @@ const Header: React.FC = () => {
   return (
     <header className="header">
       <Link to="/" className="logo-container">
-        <img src="/static/react.svg" alt="TripSync" className="logo" />
+        <img src="/static/tripSyncIcon.png" alt="TripSync" className="logo" />
         <h1 className="site-name">TripSync</h1>
       </Link>
       {/* <IconButton

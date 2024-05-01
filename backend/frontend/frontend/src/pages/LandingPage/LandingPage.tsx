@@ -1,9 +1,9 @@
 // src/Home.tsx
 import React from 'react';
-import './Home.css'; // Make sure the CSS file is updated as needed for new styles
+import './LandingPage.css'; // Make sure the CSS file is updated as needed for new styles
 import { Link } from 'react-router-dom';
 
-const Home: React.FC = () => {
+const LandingPage: React.FC = () => {
   return (
     <div className="home">
       <h1>Welcome to the Group Travel Planner</h1>
@@ -37,4 +37,4 @@ const Home: React.FC = () => {
   );
 };
 
-export default Home;
+export default LandingPage;
