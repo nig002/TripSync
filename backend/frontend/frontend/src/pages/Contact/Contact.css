@@ -7,13 +7,15 @@
   
   .contact-page h1 {
     text-align: center;
-    color: #00458b;
+    color: #deae68;
   }
   
   .contact-page p {
     text-align: center;
-    color: #deae68;
+    color: #00458b;
     margin-bottom: 2rem;
+    /* Make the text a little larger */
+
   }
   
   .creators-list {
@@ -26,7 +28,7 @@
   .creator-card {
     background-color: #00458b;
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: 0px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     text-align: center;
     width: calc(50% - 1rem); 

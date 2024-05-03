@@ -1,7 +1,7 @@
 .header-button {
-  padding: 10px 20px;
+  padding: 5px 15px;
   border: none; 
-  border-radius: 20px; /* This creates the oval shape */
+  border-radius: 100px; /* This creates the oval shape */
   cursor: pointer; 
   outline: none; 
   transition: background-color 0.3s ease; 

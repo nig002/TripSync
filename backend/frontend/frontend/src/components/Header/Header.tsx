@@ -82,10 +82,10 @@ const Header: React.FC = () => {
         <MenuIcon />
       </IconButton> */}
       <nav className="nav-bar">
-        <Link to="/">Home</Link>
-        <Link to="/content">Content</Link>
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
+        <Link to="/">HOME</Link>
+        <Link to="/content">CONTENT</Link>
+        <Link to="/about">ABOUT</Link>
+        <Link to="/contact">CONTACT</Link>
         {/* Add more navigation links as needed */}
       </nav>
       <div className="right-menu">
