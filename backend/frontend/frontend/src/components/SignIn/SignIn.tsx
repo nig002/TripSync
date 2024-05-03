@@ -16,7 +16,7 @@ const style = {
   width: 400,
   bgcolor: "#ffffff",
   color: "#00458b",
-  border: "2px solid #000",
+  borderRadius: 5,
   boxShadow: 24,
   p: 4,
   display: "flex",
