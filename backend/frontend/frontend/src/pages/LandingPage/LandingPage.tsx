@@ -6,6 +6,8 @@ const LandingPage: React.FC = () => {
   return (
     <>
 
+      {/* is authenticated */}
+
     </>
   );
 };

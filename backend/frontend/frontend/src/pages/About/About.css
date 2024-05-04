@@ -24,14 +24,14 @@
   }
   
   .about-content h2 {
-    color: #00458b;
+    color: #deae68;
     margin-top: 2rem;
   }
   
   .about-content p {
     text-align: justify;
     line-height: 1.6;
-    color: #deae68;
+    color: #00458b;
   }
 
   .about-contibutors p {
