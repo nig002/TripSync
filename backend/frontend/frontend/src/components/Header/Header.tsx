@@ -1,9 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import Badge from "@mui/material/Badge";
+// import Badge from "@mui/material/Badge";
 import IconButton from "@mui/material/IconButton";
 import Avatar from "@mui/material/Avatar";
-import NotificationsIcon from "@mui/icons-material/Notifications";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import SettingsIcon from "@mui/icons-material/Settings";
 import LogoutIcon from "@mui/icons-material/Logout";
