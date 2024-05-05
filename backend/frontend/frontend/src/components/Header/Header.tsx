@@ -59,18 +59,19 @@ const Header: React.FC = () => {
     }
   };
 
-  const toggleNotificationMenu = () => {
-    setNotificationMenuOpen(!isNotificationMenuOpen);
-    if (isProfileMenuOpen) {
-      setProfileMenuOpen(false);
-    }
-  };
 
   return (
     <header className="header">
-      <Link to="/" className="logo-container">
-        <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo" />
-      </Link>
+        { isAuthenticated ? (
+          <Link to="/profile" className="logo-container">
+
+            <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-authenticated" />
+          </Link>
+        ) : (
+          <Link to="/" className="logo-container">
+            <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-non-authenticated" />
+          </Link>
+        ) }
       {/* <IconButton
         className="mobile-menu-button"
         onClick={handleMobileMenuToggle}
@@ -82,7 +83,6 @@ const Header: React.FC = () => {
       </IconButton> */}
       <nav className="nav-bar">
         <Link to="/">HOME</Link>
-        <Link to="/content">CONTENT</Link>
         <Link to="/about">ABOUT</Link>
         <Link to="/contact">CONTACT</Link>
         {/* Add more navigation links as needed */}
@@ -90,39 +90,6 @@ const Header: React.FC = () => {
       <div className="right-menu">
         {isAuthenticated ? (
           <>
-            <div
-              className="notification-menu-container"
-              ref={notificationMenuRef}
-            >
-              <IconButton
-                onClick={toggleNotificationMenu}
-                className="notification-icon"
-              >
-                <Badge badgeContent={3} color="error">
-                  <NotificationsIcon />
-                </Badge>
-              </IconButton>
-              {isNotificationMenuOpen && (
-                <div
-                  className="notification-menu"
-                  onClick={toggleNotificationMenu}
-                >
-                  <h1>Notifications</h1>
-                  <div className="notification">
-                    <h3>Limited offer!</h3>
-                    <p>Buy TripSync Pro now and get 50% off!</p>
-                  </div>
-                  <div className="notification">
-                    <h3>Reminder!</h3>
-                    <p>There are only 10 days left before your trip to Gaza!</p>
-                  </div>
-                  <div className="notification">
-                    <h3>Activity recomendations</h3>
-                    <p>Check out our recomendations for your trip to Paris.</p>
-                  </div>
-                </div>
-              )}
-            </div>
             <div className="profile-menu-container" ref={profileMenuRef}>
               <IconButton onClick={toggleProfileMenu} className="profile-icon">
                 {/* Icon component or image */}

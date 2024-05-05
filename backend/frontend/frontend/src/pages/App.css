@@ -5,7 +5,16 @@
   text-align: center;
 }
 
-.logo {
+.logo-authenticated {
+  transform: scale(2.0);
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo-non-authenticated {
+  transform: scale(0.9);
   height: 6em;
   padding: 1.5em;
   will-change: filter;

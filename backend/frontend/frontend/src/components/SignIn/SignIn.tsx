@@ -54,7 +54,7 @@ export default function SignIn() {
   return (
     <>
       <div>
-        <button className="header-button header-login-button" onClick={handleOpenLogin}>
+        <button className="header-login-button" onClick={handleOpenLogin}>
           Log in
         </button>
         <Modal
@@ -118,7 +118,7 @@ export default function SignIn() {
         </Modal>
       </div>
       <div>
-        <button className="header-button header-signup-button" onClick={handleOpenRegistration}>
+        <button className="header-signup-button" onClick={handleOpenRegistration}>
           Sign up
         </button>
         <Modal

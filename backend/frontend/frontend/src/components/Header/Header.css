@@ -12,13 +12,16 @@
 
 @media (min-width: 768px) {
   .header {
-    padding: 0 90px;
+    /* padding: 0 90px; */
   }
 }
 
 /* Logo and site name */
+.logo-container {
+  /* display: flex; */
+  /* align-items: left; */
+}
 
-.logo-container,
 .login-button {
   display: flex;
   align-items: center;
@@ -34,11 +37,18 @@
   justify-content: center;
 }
 
-.logo {
+.logo-authenticated {
   /* Make the logo a bit bigger */
   transform: scale(0.7); 
-  margin-right: 0.5rem;
-  margin-top: 0.3rem;
+  margin-right: 2.5rem;
+  margin-top: 0.4rem;
+} 
+
+.logo-non-authenticated {
+  /* Make the logo a bit bigger */
+  transform: scale(0.9); 
+  margin-right: 2.5rem;
+  margin-top: 2.3rem;
 }
 
 /* Nav bar */
@@ -80,65 +90,11 @@
   margin-top: 0.1rem;
 }
 
-.notification-icon,
 .profile-icon {
   background: none;
   border: none;
   cursor: pointer;
-}
-
-/* Notification menu */
-
-.notification-menu-container {
-  position: relative;
-  padding-right: 0.5rem; /* Adds space between notification and profile icon */
-}
-
-.notification-menu {
-  position: absolute;
-  right: 0;
-  background-color: #ffffff;
-  border: 1px solid #deae68;
-  border-radius: 4px;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-  width: 250px;
-}
-
-.notification-menu button,
-.notification-menu h1 {
-  display: block;
-  padding: 0.1rem;
-  text-decoration: none;
-  color: #00458b;
-  border: none;
-  background: none;
-  width: 100%;
-  text-align: left;
-  font-size: 1.2rem;
-}
-
-.notification-menu h3,
-.notification-menu p {
-  display: block;
-  text-decoration: none;
-  color: #deae68;
-  border: none;
-  background: none;
-  width: 100%;
-  text-align: left;
-  font-size: 1.9rem;
-}
-
-.notification-menu h3 {
-  text-decoration: underline;
-}
-
-.notification-menu button:hover,
-.notification:hover {
-  background-color: #ffffff;
+  margin-top: 2.0rem;
 }
 
 /* Profile menu */
@@ -157,6 +113,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 1000;
   vertical-align: middle; 
+  margin-top: 0.5rem;
 }
 
 .profile-menu button,
@@ -169,12 +126,14 @@
   background: none;
   width: 100%;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
 }
 
 .profile-menu-icon {
   margin-right: 1rem;
-  scale: 0.9;
+  margin-block: 0.5rem;
+  margin-left: 0.5rem;
+  scale: 1.4;
 }
 
 .profile-menu button:hover,
