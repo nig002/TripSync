@@ -20,11 +20,11 @@
   }
   
   .modal-form button {
-    padding: 0.5rem;
+    padding-inline: 1rem; /* Space inside the button */
     margin-top: 0.5rem; /* Space above the button */
     margin-bottom: 2rem; /* Space below the button */
     border: none;
-    border-radius: 4px;
+    border-radius: 20px;
     background-color: #00458b; /* Button color */
     color: white;
     cursor: pointer;
