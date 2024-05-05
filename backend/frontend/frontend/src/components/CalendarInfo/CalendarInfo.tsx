@@ -10,6 +10,7 @@ interface CalendarDateItem {
 }
 
 interface CalendarDate {
+  id: number;
   date: string;
   title: string;
   description: string;
