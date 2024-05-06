@@ -33,6 +33,7 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
     username = models.CharField(max_length=50)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)  # Add this line for is_staff
+    picture_index = models.IntegerField(default=0)
     
 
     USERNAME_FIELD = 'email'

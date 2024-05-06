@@ -63,9 +63,19 @@ class UserView(APIView):
             'email': user.email,
             'username': user.username,
             'is_superuser': user.is_superuser,
-            'is_staff': user.is_staff
+            'is_staff': user.is_staff,
+            'picture_index': user.picture_index,
         }
         return Response({'user': user_data}, status=status.HTTP_200_OK)
+    
+    def put(self, request, user_id=None):
+        user = request.user
+        data = request.data
+        serializer = UserSerializer(user, data=data, partial=True)
+        if serializer.is_valid(raise_exception=True):
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(status=status.HTTP_400_BAD_REQUEST)
 	
 #creates a plan and adds the owner to the group
 class PlanCreateView(generics.CreateAPIView):

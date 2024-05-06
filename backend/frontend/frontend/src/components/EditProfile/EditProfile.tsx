@@ -5,7 +5,8 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { Avatar } from "@mui/material";
 import ProfilePictureModal from "../ProfilePicture/ProfilePicture";
-import { profilePictures } from "../../utils/constants";
+import { userService } from "../../utils/userService";
+import { ProfilePicture, profilePictures } from "../../utils/constants";
 import "./EditProfile.css";
 
 const modalStyle = {
@@ -29,10 +30,10 @@ const EditProfileModal = ({
   onClose: () => void;
   userProfile: any;
 }) => {
+  const [isProfilePictureModalOpen, setProfilePictureModalOpen] = useState(false);
   const [profilePicture, setProfilePicture] = useState(userProfile.profilePicture);
   const [email, setEmail] = useState(userProfile.email);
   const [username, setUsername] = useState(userProfile.username);
-  const [isProfilePictureModalOpen, setProfilePictureModalOpen] = useState(false);
 
   useEffect(() => {
     setProfilePicture(userProfile.profilePicture);
@@ -40,13 +41,18 @@ const EditProfileModal = ({
     setUsername(userProfile.username);
   }, [userProfile]);
 
-  const handleSaveChanges = () => {
-    // Implement save logic here
-    console.log(
-      userProfile.profilePicture,
-      userProfile.email,
-      userProfile.username
-    );
+  const handleSaveChanges = async () => {
+    try {
+      const response = await userService.updateUserData({
+          username: username,
+          email: email,
+          picture_index: profilePicture,
+      });
+    } catch (error) {
+      console.error(error);
+      return;
+    }
+
     onClose();
   };
 
@@ -54,8 +60,8 @@ const EditProfileModal = ({
     setProfilePictureModalOpen(true);
   };
 
-  const handleProfilePictureSelect = (picture: string) => {
-    setProfilePicture(picture);
+  const handleProfilePictureSelect = (picture: ProfilePicture) => {
+    setProfilePicture(picture.id);
     setProfilePictureModalOpen(false);
   };
 
@@ -71,19 +77,11 @@ const EditProfileModal = ({
             Edit Profile
           </Typography>
           <form className="modal-form">
-            {/* <label htmlFor="profile-picture">Profile Picture:</label> */}
-            {/* <input
-            type="text"
-            id="profile-picture"
-            value={profilePicture}
-            onChange={(e) => setProfilePicture(e.target.value)}
-          /> */}
-            {/* <IconButton className="profile-icon"> */}
             <Avatar
               className="profile-icon"
               onClick={handleProfilePictureClick}
               alt={username}
-              src={profilePicture}
+              src={profilePictures[profilePicture].path}
               sx={{
                 width: 100,
                 height: 100,
@@ -91,7 +89,6 @@ const EditProfileModal = ({
                 alignSelf: "center",
               }}
             />
-            {/* </IconButton> */}
             <label htmlFor="email">Email:</label>
             <input
               type="email"
