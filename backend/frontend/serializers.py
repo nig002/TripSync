@@ -66,4 +66,16 @@ class CalendarDateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CalendarDate
-        fields = ['date', 'title', 'description', 'items']
+        fields = ['id','date', 'title', 'description', 'items']
+
+class CalendarDateItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CalendarDateItem
+        fields = ['id', 'calendar_date', 'title', 'description', 'time_from', 'time_to']
+
+
+# calendar_date = models.ForeignKey(CalendarDate, on_delete=models.CASCADE)
+#     title = models.CharField(max_length=255)
+#     description = models.TextField()
+#     time_from = models.TimeField()
+#     time_to = models.TimeField()

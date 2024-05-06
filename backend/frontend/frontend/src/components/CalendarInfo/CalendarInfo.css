@@ -1,68 +1,48 @@
-h1, h2, h3, h4, p {
-    color: #00458b;
-  }
+/* CalendarInfo.css */
 
-.Calendar-info-container{
-    /* display: flex; */
-    
-    /* justify-content: space-between; */
-    /* margin: 0 1rem; */
-    width: 40rem;
-    height: 45rem;
-    margin-top: 2rem;
-    /* border: 1px solid #00458b; */
-    /* border-left: 1px solid #deae68; */
-    background-color: #ffffff;
-    overflow-y: auto;
-    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
-    
-    
+.calendar-container {
+  display: flex;
+  flex-direction: row;
+}
+
+.days-list {
+  width: 400px;
+  border-right: 1px solid #ccc;
+  padding: 30px;
+
+}
+
+.day-item {
+  cursor: pointer;
+  padding: 20px;
+}
+
+.day-item:hover {
+  background-color: #00458b36;
+}
+
+.day-item:active {
+  background-color: #00458b64;
+}
+
+.day-item-selected {
+  background-color: #f0f0f0;
+}
+
+.details-panel {
+  width: 100%;
+  padding: 30px;
 }
 
 
-
-
-.day-title {
-  margin-top: 10rem;
-  position: relative;
-}
-
-.day-title::after {
-  content: "";
-  position: absolute;
-  left: 25%; /* Adjust to position the line */
-  right: 25%; /* Adjust to position the line */
-  bottom: 0;
-  border-bottom: 2px solid #deae68;
-}
-
-.calendar-entry {
-    padding: 0.9rem;
-    position: relative;
-  }
-  
-  .calendar-entry::after {
-    content: "";
-    position: absolute;
-    left: 30%; /* Adjust to position the line */
-    right: 30%; /* Adjust to position the line */
-    bottom: 0;
-    border-bottom: 1px solid #deae68;
-  }
-
-/* Style the scrollbar */
-.Calendar-info-container::-webkit-scrollbar {
-    width: 8px;
-}
-
-.Calendar-info-container::-webkit-scrollbar-track {
-    background: #ffffff;
-}
-
-.Calendar-info-container::-webkit-scrollbar-thumb {
-    background: #00458b;
-}
-
-.calendar-entries::-webkit-scrollbar-thumb:hover {
-    background: #00458b;
+.add_event_cal_button {
+  background: #00458b;
+  color: white;
+  border: none;
+  padding: 0px 0px;
+  text-align: center;
+  font-size: 16px;
+  cursor: pointer;
+  height: 25px;
+  width: 25px;
 }

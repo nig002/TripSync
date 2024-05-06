@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import "./CalendarInfo.css"; // Import the CSS file
 
 interface CalendarDateItem {
+  calendar_date: CalendarDate;
   id: number;
   title: string;
   description: string;
@@ -19,8 +21,10 @@ interface CalendarDate {
 
 const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   const [calendarDates, setCalendarDates] = useState<CalendarDate[]>([]);
+  const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
 
   const fetchCalendarItems = async () => {
+    const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
     console.log("Fetching calendar items for plan", planId);
     try {
       const response = await axios.get(`/api-calendar-items/${planId}/`, {
@@ -31,7 +35,20 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
 
       if (response.status >= 200 && response.status < 300) {
         console.log("data:", response.data);
-        setCalendarDates(response.data); // Assuming the API returns an array of CalendarDate objects
+        setCalendarDates(response.data);
+
+        // Find the previously selected date in the new data, if it exists
+        const newSelectedDate = response.data.find(
+          (date) => date.id === currentSelectedDateId
+        );
+
+        if (newSelectedDate) {
+          setSelectedDate(newSelectedDate);
+        } else if (response.data.length > 0) {
+          setSelectedDate(response.data[0]); // Fall back to the first item if the previous one isn't found
+        } else {
+          setSelectedDate(null); // Set to null if no data is available
+        }
       } else {
         throw new Error("Failed to fetch calendar items");
       }
@@ -40,36 +57,97 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
     }
   };
 
+  const addCalendarItem = async () => {
+    if (!selectedDate) {
+      console.error("No date selected.");
+      return; // Stop the function if no date is selected
+    }
+    console.log("Adding calendar item for day", selectedDate.id);
+    try {
+      const response = await axios.post(`/add-calendar-item/`, {
+        title: "New event",
+        description: "Description of new event",
+        time_from: "08:00",
+        time_to: "09:00",
+        calendar_date: selectedDate.id,
+      });
+
+      if (response.status >= 200 && response.status < 300) {
+        console.log("data:", response.data);
+        await fetchCalendarItems();
+      } else {
+        throw new Error("Failed to add calendar item");
+      }
+    } catch (error) {
+      console.error("Error adding calendar item:", error);
+    }
+  };
+
+  // const deleteCalendarItem = async (itemId: number) => {
+  //   console.log("Deleting calendar item", itemId);
+  //   try {
+  //     const response = await axios.delete(`/delete-calendar-item/${itemId}/`);
+
+  //     if (response.status >= 200 && response.status < 300) {
+  //       console.log("data:", response.data);
+  //       fetchCalendarItems();
+  //     } else {
+  //       throw new Error("Failed to delete calendar item");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error deleting calendar item:", error);
+  //   }
+  // }
+
   useEffect(() => {
     fetchCalendarItems();
   }, [planId]);
 
   const formatTime = (timeStr: string) => {
-    return timeStr.substr(0, 5); // Extracts and returns only the HH:mm part of the time string
+    return timeStr.substr(0, 5);
   };
 
   return (
-    <div>
-      {calendarDates.map((calendarDate, index) => (
-        <div key={index}>
-          <h3>
-            {calendarDate.title} - {calendarDate.date}
-          </h3>
-          <p>{calendarDate.description}</p>
-          <div>
-            {calendarDate.items.map((item) => (
-              <div key={item.id}>
-                <h4>{item.title}</h4>
-                <p>{item.description}</p>
-                <p>
-                  Time: {formatTime(item.time_from)} -{" "}
-                  {formatTime(item.time_to)}
-                </p>
-              </div>
-            ))}
+    <div className="calendar-container">
+      <div className="days-list">
+        {calendarDates.map((calendarDate, index) => (
+          <div
+            key={index}
+            onClick={() => setSelectedDate(calendarDate)}
+            className={`day-item ${
+              selectedDate?.id === calendarDate.id ? "day-item-selected" : ""
+            }`}
+          >
+            <h4>{calendarDate.title}</h4>
+            <h4>{calendarDate.date}</h4>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <div className="details-panel">
+        {selectedDate && (
+          <div>
+            <h3>
+              {selectedDate.title} - {selectedDate.date}
+            </h3>
+            <p>{selectedDate.description}</p>
+            <div>
+              {selectedDate.items.map((item) => (
+                <div key={item.id}>
+                  <h4>{item.title}</h4>
+                  <p>{item.description}</p>
+                  <p>
+                    Time: {formatTime(item.time_from)} -{" "}
+                    {formatTime(item.time_to)}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <button className="add_event_cal_button" onClick={addCalendarItem}>
+              +
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
