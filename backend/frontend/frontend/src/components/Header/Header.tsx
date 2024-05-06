@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-// import Badge from "@mui/material/Badge";
 import IconButton from "@mui/material/IconButton";
 import Avatar from "@mui/material/Avatar";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
@@ -10,24 +9,20 @@ import { useAuthFunctions } from "../../utils/authentication_utils";
 import { useUser } from "../../utils/user_context";
 import SignIn from "../SignIn/SignIn";
 import "./Header.css";
-
+import { userService } from "../../utils/userService";
+import { profilePictures } from "../../utils/constants";
 
 const Header: React.FC = () => {
   const { submitLogout } = useAuthFunctions();
   const { isAuthenticated, setAuthenticated } = useUser();
   const { username } = useAuthFunctions();
-  // const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // const isMediumUp = window.matchMedia("(min-width: 900px)").matches;
 
   const [isProfileMenuOpen, setProfileMenuOpen] = useState(false);
   const [isNotificationMenuOpen, setNotificationMenuOpen] = useState(false);
 
-  const profileMenuRef = useRef<HTMLDivElement>(null);
-  const notificationMenuRef = useRef<HTMLDivElement>(null);
+  const [profilePicture, setProfilePicture] = useState(0);
 
-  // const handleMobileMenuToggle = () => {
-  //   setMobileMenuOpen(!isMobileMenuOpen);
-  // };
+  const profileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -37,19 +32,23 @@ const Header: React.FC = () => {
       ) {
         setProfileMenuOpen(false);
       }
-      if (
-        notificationMenuRef.current &&
-        !notificationMenuRef.current.contains(event.target as Node)
-      ) {
-        setNotificationMenuOpen(false);
-      }
     }
 
+    const fetchUserData = async () => {
+      try {
+        const data = await userService.getUserData();
+        setProfilePicture(data.user.picture_index);
+      } catch (error) {
+        // Handle error
+      }
+    };
+
+    fetchUserData();
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [isAuthenticated]);
 
   const toggleProfileMenu = () => {
     setProfileMenuOpen(!isProfileMenuOpen);
@@ -58,63 +57,58 @@ const Header: React.FC = () => {
     }
   };
 
-
   return (
     <header className="header">
-        { isAuthenticated ? (
-          <Link to="/profile" className="logo-container">
-
-            <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-authenticated" />
-          </Link>
-        ) : (
-          <Link to="/" className="logo-container">
-            <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-non-authenticated" />
-          </Link>
-        ) }
-      {/* <IconButton
-        className="mobile-menu-button"
-        onClick={handleMobileMenuToggle}
-        size="large"
-        aria-label="open navigation menu"
-        style={{ display: isMediumUp ? "none" : "flex" }}
-      >
-        <MenuIcon />
-      </IconButton> */}
+      {isAuthenticated ? (
+        <Link to="/profile" className="logo-container">
+          <img
+            src="/static/tripsyncLogo.png"
+            alt="TripSync"
+            className="logo-authenticated"
+          />
+        </Link>
+      ) : (
+        <Link to="/" className="logo-container">
+          <img
+            src="/static/tripsyncLogo.png"
+            alt="TripSync"
+            className="logo-non-authenticated"
+          />
+        </Link>
+      )}
       <nav className="nav-bar">
         <Link to="/">HOME</Link>
         <Link to="/about">ABOUT</Link>
         <Link to="/contact">CONTACT</Link>
-        {/* Add more navigation links as needed */}
       </nav>
       <div className="right-menu">
         {isAuthenticated ? (
           <>
             <div className="profile-menu-container" ref={profileMenuRef}>
               <IconButton onClick={toggleProfileMenu} className="profile-icon">
-                {/* Icon component or image */}
                 <Avatar
                   alt={username}
-                  // src="/static/images/avatar/2.jpg"
+                  src={profilePictures[profilePicture].path}
                 />
               </IconButton>
               {isProfileMenuOpen && (
                 <div className="profile-menu" onClick={toggleProfileMenu}>
-                  <button>
-                    <Link to="/profile">
-                      <AccountBoxIcon className="profile-menu-icon" /> Your
-                      profile
-                    </Link>
-                  </button>
-                  <button>
-                    <Link to="/settings">
+                  <Link to="/profile">
+                    <button>
+                      <AccountBoxIcon className="profile-menu-icon" />
+                      Your profile
+                    </button>
+                  </Link>
+                  <Link to="/settings">
+                    <button>
                       <SettingsIcon className="profile-menu-icon" /> Settings
-                    </Link>
-                  </button>
-                  <button onClick={() => submitLogout(setAuthenticated)}>
-                    <Link to="/">
+                    </button>
+                  </Link>
+                  <Link to="/">
+                    <button onClick={() => submitLogout(setAuthenticated)}>
                       <LogoutIcon className="profile-menu-icon" /> Log Out
-                    </Link>
-                  </button>
+                    </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -122,16 +116,6 @@ const Header: React.FC = () => {
         ) : (
           <>
             <SignIn />
-            {/* <button>
-              <Link to="/signup/" className="login-button">
-                Log in
-              </Link>
-            </button>
-            <button>
-              <Link to="/signup/" className="signup-button">
-                Sign up
-              </Link>
-            </button> */}
           </>
         )}
       </div>

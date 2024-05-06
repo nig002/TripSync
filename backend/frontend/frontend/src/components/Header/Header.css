@@ -118,7 +118,7 @@
 
 .profile-menu button,
 .profile-menu a {
-  display: block;
+  display: internal;
   padding: 0.1rem;
   text-decoration: none;
   color: #00458b;
@@ -126,7 +126,7 @@
   background: none;
   width: 100%;
   text-align: left;
-  font-size: 1.2rem;
+  font-size: 1.0rem;
   margin-right: 0.3rem;
 }
 
@@ -134,10 +134,9 @@
   margin-right: 1rem;
   margin-block: 0.5rem;
   margin-left: 0.5rem;
-  scale: 1.4;
+  scale: 1.1;
 }
 
-.profile-menu button:hover,
-.profile-menu a:hover {
+.profile-menu button:hover {
   background-color: #f5f5f5;
 }
