@@ -1,5 +1,5 @@
 import { Modal, Box, Typography, Avatar } from "@mui/material";
-import { profilePictures } from "../../utils/constants";
+import { ProfilePicture, profilePictures } from "../../utils/constants";
 
 const profilePictureModalStyle = {
   position: "absolute",
@@ -24,7 +24,7 @@ const ProfilePictureModal = ({
 }: {
   open: boolean;
   onClose: () => void;
-  onSelect: (picture: string) => void;
+  onSelect: (picture: ProfilePicture) => void;
 }) => {
   return (
     <Modal open={open} onClose={onClose}>
@@ -37,9 +37,9 @@ const ProfilePictureModal = ({
             <Avatar
               key={index}
               src={picture.path}
-              alt={`Profile Picture ${index + 1}`}
+              alt={`Profile Picture ${picture.id}`}
               sx={{ width: 100, height: 100, cursor: "pointer" }}
-              onClick={() => onSelect(picture.path)}
+              onClick={() => onSelect(picture)}
             />
           ))}
         </Box>

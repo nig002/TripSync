@@ -14,9 +14,9 @@ const getUserData = async () => {
   };
   
   // Update user data
-  const updateUserData = async (userId: number, userData: {}) => {
+  const updateUserData = async (userData: {}) => {
     try {
-      const response = await axios.put(`${USER_ENDPOINT}/${userId}`, userData);
+      const response = await axios.put(`${USER_ENDPOINT}/`, userData);
       return response.data;
     } catch (error) {
       console.error('Error updating user data:', error);
