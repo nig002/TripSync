@@ -10,7 +10,9 @@ export const client = axios.create({
 });
 
 // Profile pictures for the user to choose from
-export const profilePictures = [
+export type ProfilePicture = { id: number; path: string; href: string; };
+
+export const profilePictures: ProfilePicture[] = [
   {
     id: 0,
     path: "",
