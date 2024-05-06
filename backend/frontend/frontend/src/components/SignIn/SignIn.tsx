@@ -2,9 +2,11 @@ import { useState } from "react";
 import Backdrop from "@mui/material/Backdrop";
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
-import ModalClose from "@mui/joy/ModalClose";
 import Fade from "@mui/material/Fade";
 import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import ModalClose from "@mui/joy/ModalClose";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import "./SignIn.css";
 
@@ -69,11 +71,6 @@ export default function SignIn() {
               timeout: 500,
             },
           }}
-          // sx={{
-          //   display: "flex",
-          //   justifyContent: "center",
-          //   alignItems: "center",
-          // }}
         >
           <Fade in={loginOpen}>
             <Box sx={style}>
@@ -90,23 +87,34 @@ export default function SignIn() {
               >
                 Log into TripSync
               </Typography>
-              <form onSubmit={submitLogin} className="modal-form">
-                <input
+              <Box
+                component="form"
+                onSubmit={submitLogin}
+                className="modal-form"
+                sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+              >
+                <TextField
                   type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  label="Email"
                   placeholder="Email"
                   required
+                  fullWidth
                 />
-                <input
+                <TextField
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  label="Password"
                   placeholder="Password"
                   required
+                  fullWidth
                 />
-                <button type="submit">Log in</button>
-              </form>
+                <Button type="submit" variant="contained" color="primary">
+                  Log in
+                </Button>
+              </Box>
               <p
                 className="modal-signup-prompt"
                 onClick={handleOpenRegistration}
@@ -117,6 +125,7 @@ export default function SignIn() {
           </Fade>
         </Modal>
       </div>
+
       <div>
         <button className="header-signup-button" onClick={handleOpenRegistration}>
           Sign up
@@ -133,11 +142,6 @@ export default function SignIn() {
               timeout: 500,
             },
           }}
-          // sx={{
-          //   display: "flex",
-          //   justifyContent: "center",
-          //   alignItems: "center",
-          // }}
         >
           <Fade in={registrationOpen}>
             <Box sx={style}>
@@ -154,30 +158,43 @@ export default function SignIn() {
               >
                 Sign up to TripSync
               </Typography>
-              <form className="modal-form" onSubmit={submitRegistration}>
-                <input
+              <Box
+                component="form"
+                className="modal-form"
+                onSubmit={submitRegistration}
+                sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+              >
+                <TextField
                   type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  label="Email"
                   placeholder="Email"
                   required
+                  fullWidth
                 />
-                <input
+                <TextField
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
+                  label="Username"
                   placeholder="Username"
                   required
+                  fullWidth
                 />
-                <input
+                <TextField
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  label="Password"
                   placeholder="Password"
                   required
+                  fullWidth
                 />
-                <button type="submit">Sign up</button>
-              </form>
+                <Button type="submit" variant="contained" color="primary">
+                  Sign up
+                </Button>
+              </Box>
               <p className="modal-signup-prompt" onClick={handleOpenLogin}>
                 Already have an account? <strong>Sign in</strong>
               </p>

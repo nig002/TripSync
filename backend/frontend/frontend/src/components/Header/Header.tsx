@@ -16,18 +16,10 @@ const Header: React.FC = () => {
   const { submitLogout } = useAuthFunctions();
   const { isAuthenticated, setAuthenticated } = useUser();
   const { username } = useAuthFunctions();
-  // const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // const isMediumUp = window.matchMedia("(min-width: 900px)").matches;
 
   const [isProfileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [isNotificationMenuOpen, setNotificationMenuOpen] = useState(false);
 
   const profileMenuRef = useRef<HTMLDivElement>(null);
-  const notificationMenuRef = useRef<HTMLDivElement>(null);
-
-  // const handleMobileMenuToggle = () => {
-  //   setMobileMenuOpen(!isMobileMenuOpen);
-  // };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -36,12 +28,6 @@ const Header: React.FC = () => {
         !profileMenuRef.current.contains(event.target as Node)
       ) {
         setProfileMenuOpen(false);
-      }
-      if (
-        notificationMenuRef.current &&
-        !notificationMenuRef.current.contains(event.target as Node)
-      ) {
-        setNotificationMenuOpen(false);
       }
     }
 
@@ -53,17 +39,13 @@ const Header: React.FC = () => {
 
   const toggleProfileMenu = () => {
     setProfileMenuOpen(!isProfileMenuOpen);
-    if (isNotificationMenuOpen) {
-      setNotificationMenuOpen(false);
-    }
   };
 
 
   return (
     <header className="header">
         { isAuthenticated ? (
-          <Link to="/profile" className="logo-container">
-
+          <Link to="/" className="logo-container">
             <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-authenticated" />
           </Link>
         ) : (
@@ -71,15 +53,6 @@ const Header: React.FC = () => {
             <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-non-authenticated" />
           </Link>
         ) }
-      {/* <IconButton
-        className="mobile-menu-button"
-        onClick={handleMobileMenuToggle}
-        size="large"
-        aria-label="open navigation menu"
-        style={{ display: isMediumUp ? "none" : "flex" }}
-      >
-        <MenuIcon />
-      </IconButton> */}
       <nav className="nav-bar">
         <Link to="/">HOME</Link>
         <Link to="/about">ABOUT</Link>
