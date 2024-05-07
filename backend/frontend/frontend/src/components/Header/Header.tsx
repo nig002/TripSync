@@ -78,6 +78,7 @@ const Header: React.FC = () => {
       )}
       <nav className="nav-bar">
         <Link to="/">HOME</Link>
+        <Link to="/calendar">CALENDAR</Link>
         <Link to="/about">ABOUT</Link>
         <Link to="/contact">CONTACT</Link>
       </nav>
@@ -124,4 +125,3 @@ const Header: React.FC = () => {
 };
 
 export default Header;
-

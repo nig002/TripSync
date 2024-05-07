@@ -8,8 +8,8 @@ from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerial
 from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
-from .models import Plan, Task, PlannerGroup
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer
 from rest_framework.permissions import IsAuthenticated
 
 
@@ -93,6 +93,11 @@ class TaskCreateView(generics.CreateAPIView):
     serializer_class = TaskSerializer
 
 
+class CalendarItemCreateView(generics.CreateAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
+
+
 # Site for adding users to a plans group
 class PlannerGroupCreateView(generics.CreateAPIView):
     queryset = PlannerGroup.objects.all()
@@ -144,3 +149,22 @@ class TaskDeleteView(generics.DestroyAPIView):
             obj = get_object_or_404(Plan, pk=plan_id)
 
         return obj
+    
+
+class CalendarDateListView(generics.ListAPIView):
+    serializer_class = CalendarDateSerializer
+
+    def get_queryset(self):
+        
+        """
+        This view should return a list of all CalendarDates
+        for the plan as determined by the plan_id passed in the URL
+        """
+        plan_id = self.kwargs.get('plan_id')
+        objects_list = CalendarDate.objects.filter(plan__id=plan_id)
+        for i in range(len(objects_list)):
+            objects_list[i].items = CalendarDateItem.objects.filter(calendar_date=objects_list[i].id)
+        return objects_list
+
+
+

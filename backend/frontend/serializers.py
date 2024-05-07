@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from django.core.exceptions import ValidationError
-from .models import Plan, Task, PlannerGroup
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem
 
 UserModel = get_user_model()
 
@@ -56,4 +56,26 @@ class PlannerGroupSerializer(serializers.ModelSerializer):
         fields = ['id', 'planner', 'member']
 
 
+class CalendarDateItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CalendarDateItem
+        fields = ['id', 'title', 'description', 'time_from', 'time_to']
 
+class CalendarDateSerializer(serializers.ModelSerializer):
+    items = CalendarDateItemSerializer(source='calendardateitem_set', many=True)
+
+    class Meta:
+        model = CalendarDate
+        fields = ['id','date', 'title', 'description', 'items']
+
+class CalendarDateItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CalendarDateItem
+        fields = ['id', 'calendar_date', 'title', 'description', 'time_from', 'time_to']
+
+
+# calendar_date = models.ForeignKey(CalendarDate, on_delete=models.CASCADE)
+#     title = models.CharField(max_length=255)
+#     description = models.TextField()
+#     time_from = models.TimeField()
+#     time_to = models.TimeField()

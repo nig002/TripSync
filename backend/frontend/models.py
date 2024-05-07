@@ -70,3 +70,23 @@ class PlannerGroup(models.Model):
 
     def __str__(self):
         return f'{self.member.email} - Planner ID: {self.planner.id}'
+
+
+class CalendarDate(models.Model):
+    plan = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    date = models.DateField()
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.title
+
+class CalendarDateItem(models.Model):
+    calendar_date = models.ForeignKey(CalendarDate, on_delete=models.CASCADE)
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    time_from = models.TimeField()
+    time_to = models.TimeField()
+
+    def __str__(self):
+        return self.title
