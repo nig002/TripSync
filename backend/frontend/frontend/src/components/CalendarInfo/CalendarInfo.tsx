@@ -39,7 +39,7 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
 
         // Find the previously selected date in the new data, if it exists
         const newSelectedDate = response.data.find(
-          (date) => date.id === currentSelectedDateId
+          (date: CalendarDate) => date.id === currentSelectedDateId
         );
 
         if (newSelectedDate) {
