@@ -104,12 +104,14 @@ const LandingPage: React.FC = () => {
           }}
         />
         <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1 }}>
-          <Typography variant={isSmallScreen ? 'h4' : 'h2'} gutterBottom>
+          <ThemeProvider theme={theme}>
+          <Typography variant={isSmallScreen ? 'h4' : 'h2'} color="secondary.main" gutterBottom>
             {headline}
           </Typography>
           <Typography variant={isSmallScreen ? 'h6' : 'h5'} gutterBottom>
             {subtitle}
           </Typography>
+          </ThemeProvider>
           <Button
             variant="contained"
             color="primary"
