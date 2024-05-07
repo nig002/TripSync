@@ -16,30 +16,6 @@ import { useUser } from "../utils/user_context";
 function App() {
   const { isAuthenticated } = useUser();
 
-  const features = [
-    {
-      title: 'Feature One',
-      description: 'This is a description of feature one.',
-      image: 'https://source.unsplash.com/random/300x200?feature1',
-    },
-    {
-      title: 'Feature Two',
-      description: 'This is a description of feature two.',
-      image: 'https://source.unsplash.com/random/300x200?feature2',
-    },
-    {
-      title: 'Feature Three',
-      description: 'This is a description of feature three.',
-      image: 'https://source.unsplash.com/random/300x200?feature3',
-    },
-  ];
-
-  const about = {
-    title: 'About Our Company',
-    description: 'We are a company that does things. We have a passion for doing things well.',
-    image: 'https://lps-images.moneysmart.co/content/14743/content_image/7ff9325bcb75d0f104d3f2982410d2eb.png',
-  };
-
   return (
     <>
     <div className="app">
@@ -49,23 +25,11 @@ function App() {
         </div>
         <div className="main-content">
           <Routes>
-          {!isAuthenticated && (
-            <Route
-              path="/"
-              element={
-                <LandingPage
-                  backgroundImage="https://source.unsplash.com/random/1920x1080?landing"
-                  headline="Welcome to Our Website"
-                  subtitle="We provide amazing services."
-                  ctaText="Get Started"
-                  ctaLink="/signup"
-                  features={features}
-                  about={about}
-                />
-              }
-            />
-            )
-          }
+          {!isAuthenticated ? (
+            <Route path="/" element={< LandingPage />} />
+            ) : (
+            <Route path="/" element={< Contact />} />
+            )}
             <Route path="/signup" element={<Signup />} />
             <Route path="/planner" element={<Planner />} />
             <Route path="/create" element={<Create />} />

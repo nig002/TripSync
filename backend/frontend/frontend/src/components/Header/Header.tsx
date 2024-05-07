@@ -45,7 +45,6 @@ const Header: React.FC = () => {
   return (
     <header className="header">
 
-
         { isAuthenticated ? (
           <Link to="/" className="logo-container">
             <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-authenticated" />

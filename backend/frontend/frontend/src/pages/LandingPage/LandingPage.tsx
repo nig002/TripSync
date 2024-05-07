@@ -3,26 +3,67 @@ import { Container, Typography, Button, Box, Grid, Card, CardContent, CardMedia,
 import { Link } from 'react-router-dom';
 import './LandingPage.css';
 
-interface LandingPageProps {
-  backgroundImage: string;
-  headline: string;
-  subtitle: string;
-  ctaText: string;
-  ctaLink: string;
-  features: Array<{ title: string; description: string; image: string }>;
-  about: { title: string; description: string; image: string };
-}
 
-const LandingPage: React.FC<LandingPageProps> = ({
-  backgroundImage,
-  headline,
-  subtitle,
-  ctaText,
-  ctaLink,
-  features,
-  about,
-}) => {
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#00458b',
+      // light: will be calculated from palette.primary.main,
+      // dark: will be calculated from palette.primary.main,
+      // contrastText: will be calculated to contrast with palette.primary.main
+    },
+    secondary: {
+      main: '#deae68',
+    },
+  },
+    components: {
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            borderRadius: 20,
+          },
+        },
+      },
+    },
+});
+
+
+
+const LandingPage: React.FC = () => {
   const isSmallScreen = useMediaQuery('(max-width:600px)');
+
+  // Hardcoded data
+  const backgroundImage = "https://source.unsplash.com/random/1920x1080?landing";
+  const headline = "Welcome to Our Website";
+  const subtitle = "We provide amazing services.";
+  const ctaText = "Get Started";
+  const ctaLink = "/signup";
+  
+  const features = [
+    {
+      title: 'Feature One',
+      description: 'This is a description of feature one.',
+      image: 'https://source.unsplash.com/random/300x200?feature1',
+    },
+    {
+      title: 'Feature Two',
+      description: 'This is a description of feature two.',
+      image: 'https://source.unsplash.com/random/300x200?feature2',
+    },
+    {
+      title: 'Feature Three',
+      description: 'This is a description of feature three.',
+      image: 'https://source.unsplash.com/random/300x200?feature3',
+    },
+  ];
+
+  const about = {
+    title: 'About Our Company',
+    description: 'We are a company that does things. We have a passion for doing things well.',
+    image: 'https://lps-images.moneysmart.co/content/14743/content_image/7ff9325bcb75d0f104d3f2982410d2eb.png',
+  };
 
   return (
     <>
@@ -83,9 +124,11 @@ const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* Features Section */}
       <Container maxWidth="md" sx={{ py: 5 }}>
-        <Typography variant="h4" align="center" gutterBottom>
+        <ThemeProvider theme={theme}>
+        <Typography variant="h4" color="secondary.main" align="center" gutterBottom>
           Features
         </Typography>
+        </ThemeProvider>
         <Grid container spacing={4}>
           {features.map((feature, index) => (
             <Grid item xs={12} sm={6} md={4} key={index}>
@@ -112,12 +155,14 @@ const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* About Section */}
       <Container maxWidth="md" sx={{ py: 5 }}>
-        <Typography variant="h4" align="center" gutterBottom>
-          About Us
-        </Typography>
+        <ThemeProvider theme={theme}>
+          <Typography variant="h4" color="secondary.main" align="center" gutterBottom>
+            About Us
+          </Typography>
+        </ThemeProvider>
         <Grid container spacing={4} alignItems="center">
           <Grid item xs={12} md={6}>
-            <Card>
+            <Card sx={{ boxShadow: 0, border: 'none' }}>
               <CardMedia
                 component="img"
                 height="300"
@@ -127,12 +172,14 @@ const LandingPage: React.FC<LandingPageProps> = ({
             </Card>
           </Grid>
           <Grid item xs={12} md={6}>
-            <Typography variant="h6" gutterBottom>
+        <ThemeProvider theme={theme}>
+            <Typography variant="h6" color="primary.main" gutterBottom>
               {about.title}
             </Typography>
-            <Typography variant="body1">
+            <Typography variant="body1" color="primary.main">
               {about.description}
             </Typography>
+        </ThemeProvider>
           </Grid>
         </Grid>
       </Container>
