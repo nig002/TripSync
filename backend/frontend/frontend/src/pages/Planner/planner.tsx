@@ -2,17 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { Task, Plan } from '../../utils/constants';
 import './planner.css'
-
-interface Task {
-    id: number;
-    description: string;
-}
-
-interface Plan {
-    id: number;
-    name: string;
-}
 
 const App: React.FC = () => {
     const { isAuthenticated } = useAuthFunctions();

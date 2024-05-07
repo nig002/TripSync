@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-// import Badge from "@mui/material/Badge";
 import IconButton from "@mui/material/IconButton";
 import Avatar from "@mui/material/Avatar";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
@@ -10,7 +9,8 @@ import { useAuthFunctions } from "../../utils/authentication_utils";
 import { useUser } from "../../utils/user_context";
 import SignIn from "../SignIn/SignIn";
 import "./Header.css";
-
+import { userService } from "../../utils/userService";
+import { profilePictures } from "../../utils/constants";
 
 const Header: React.FC = () => {
   const { submitLogout } = useAuthFunctions();
@@ -18,6 +18,8 @@ const Header: React.FC = () => {
   const { username } = useAuthFunctions();
 
   const [isProfileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  const [profilePicture, setProfilePicture] = useState(0);
 
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
@@ -31,16 +33,25 @@ const Header: React.FC = () => {
       }
     }
 
+    const fetchUserData = async () => {
+      try {
+        const data = await userService.getUserData();
+        setProfilePicture(data.user.picture_index);
+      } catch (error) {
+        // Handle error
+      }
+    };
+
+    fetchUserData();
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [isAuthenticated]);
 
   const toggleProfileMenu = () => {
     setProfileMenuOpen(!isProfileMenuOpen);
   };
-
 
   return (
     <header className="header">
@@ -58,6 +69,7 @@ const Header: React.FC = () => {
       {isAuthenticated && (
         <nav className="nav-bar">
           <Link to="/">HOME</Link>
+          <Link to="/calendar">CALENDAR</Link>
           <Link to="/about">ABOUT</Link>
           <Link to="/contact">CONTACT</Link>
           {/* Add more navigation links as needed */}
@@ -69,30 +81,29 @@ const Header: React.FC = () => {
           <>
             <div className="profile-menu-container" ref={profileMenuRef}>
               <IconButton onClick={toggleProfileMenu} className="profile-icon">
-                {/* Icon component or image */}
                 <Avatar
                   alt={username}
-                  // src="/static/images/avatar/2.jpg"
+                  src={profilePictures[profilePicture].path}
                 />
               </IconButton>
               {isProfileMenuOpen && (
                 <div className="profile-menu" onClick={toggleProfileMenu}>
-                  <button>
-                    <Link to="/profile">
-                      <AccountBoxIcon className="profile-menu-icon" /> Your
-                      profile
-                    </Link>
-                  </button>
-                  <button>
-                    <Link to="/settings">
+                  <Link to="/profile">
+                    <button>
+                      <AccountBoxIcon className="profile-menu-icon" />
+                      Your profile
+                    </button>
+                  </Link>
+                  <Link to="/settings">
+                    <button>
                       <SettingsIcon className="profile-menu-icon" /> Settings
-                    </Link>
-                  </button>
-                  <button onClick={() => submitLogout(setAuthenticated)}>
-                    <Link to="/">
+                    </button>
+                  </Link>
+                  <Link to="/">
+                    <button onClick={() => submitLogout(setAuthenticated)}>
                       <LogoutIcon className="profile-menu-icon" /> Log Out
-                    </Link>
-                  </button>
+                    </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -108,4 +119,3 @@ const Header: React.FC = () => {
 };
 
 export default Header;
-

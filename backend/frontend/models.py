@@ -3,6 +3,7 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.contrib.auth.management.commands import createsuperuser
 from django.contrib.auth import get_user_model
+from datetime import date
 
 class AppUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
@@ -33,6 +34,7 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
     username = models.CharField(max_length=50)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)  # Add this line for is_staff
+    picture_index = models.IntegerField(default=0)
     
 
     USERNAME_FIELD = 'email'
@@ -49,6 +51,8 @@ class Plan(models.Model):
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
+    date_from = models.DateField(default=date(2024, 5, 14))
+    date_to = models.DateField(default=date(2024, 5, 14))
 
     def __str__(self):
         return self.name
@@ -69,3 +73,23 @@ class PlannerGroup(models.Model):
 
     def __str__(self):
         return f'{self.member.email} - Planner ID: {self.planner.id}'
+
+
+class CalendarDate(models.Model):
+    plan = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    date = models.DateField()
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.title
+
+class CalendarDateItem(models.Model):
+    calendar_date = models.ForeignKey(CalendarDate, on_delete=models.CASCADE)
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    time_from = models.TimeField()
+    time_to = models.TimeField()
+
+    def __str__(self):
+        return self.title

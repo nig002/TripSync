@@ -3,20 +3,20 @@ import EditProfileModal from "../../components/EditProfile/EditProfile";
 import TripList from "../../components/TripList/TripList";
 import { Avatar } from "@mui/material";
 import { userService } from "../../utils/userService";
-import { profilePictures } from "../../utils/constants";
+import { ProfilePicture, profilePictures } from "../../utils/constants";
 import "./Profile.css";
 
 const ProfilePage: React.FC = () => {
   const [isEditModalOpen, setEditModalOpen] = useState(false);
-  const [profilePicture, setProfilePicture] = useState("");
-  const [username, setUsername] = useState("");
+  const [profilePicture, setProfilePicture] = useState(0);
+  const [username, setUsername] = useState(""); 
   const [email, setEmail] = useState("");
 
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const data = await userService.getUserData();
-        setProfilePicture(profilePictures[0].path);
+        setProfilePicture(data.user.picture_index);
         setUsername(data.user.username);
         setEmail(data.user.email);
       } catch (error) {
@@ -42,7 +42,7 @@ const ProfilePage: React.FC = () => {
         <Avatar
           className="profile-icon"
           alt={username}
-          src={profilePicture}
+          src={profilePictures[profilePicture].path}
           sx={{ width: 170, height: 170 }}
         />
         <p>{username}</p>

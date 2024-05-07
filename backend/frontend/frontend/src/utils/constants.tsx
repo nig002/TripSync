@@ -1,6 +1,6 @@
 import axios from "axios";
 
-// Axios for making requests to the backend
+// Axios setup
 axios.defaults.xsrfCookieName = 'csrftoken';
 axios.defaults.xsrfHeaderName = 'X-CSRFToken';
 axios.defaults.withCredentials = true;
@@ -9,8 +9,22 @@ export const client = axios.create({
   baseURL: "http://127.0.0.1:8000"
 });
 
-// Profile pictures for the user to choose from
-export const profilePictures = [
+// Interfaces
+
+export interface Task {
+  id: number;
+  description: string;
+}
+
+export interface Plan {
+  id: number;
+  name: string;
+}
+
+// Profile pictures
+export type ProfilePicture = { id: number; path: string; href: string; };
+
+export const profilePictures: ProfilePicture[] = [
   {
     id: 0,
     path: "",
