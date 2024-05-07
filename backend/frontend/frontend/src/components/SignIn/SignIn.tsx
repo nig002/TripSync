@@ -10,6 +10,29 @@ import ModalClose from "@mui/joy/ModalClose";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import "./SignIn.css";
 
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#00458b',
+      // light: will be calculated from palette.primary.main,
+      // dark: will be calculated from palette.primary.main,
+      // contrastText: will be calculated to contrast with palette.primary.main
+    },
+  },
+    components: {
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            borderRadius: 20,
+          },
+        },
+      },
+    },
+});
+
+
 const style = {
   position: "absolute" as "absolute",
   top: "50%",
@@ -56,9 +79,13 @@ export default function SignIn() {
   return (
     <>
       <div>
-        <button className="header-login-button" onClick={handleOpenLogin}>
+      <ThemeProvider theme={theme}>
+      <Box m={2}>
+        <Button variant="text" onClick={handleOpenLogin}>
           Log in
-        </button>
+        </Button>
+        </Box>
+      </ThemeProvider>
         <Modal
           aria-labelledby="transition-modal-title"
           aria-describedby="transition-modal-description"
@@ -127,9 +154,12 @@ export default function SignIn() {
       </div>
 
       <div>
-        <button className="header-signup-button" onClick={handleOpenRegistration}>
+ 
+        <ThemeProvider theme={theme}>
+        <Button variant="contained" onClick={handleOpenRegistration}>
           Sign up
-        </button>
+        </Button>
+        </ThemeProvider>
         <Modal
           aria-labelledby="transition-modal-title"
           aria-describedby="transition-modal-description"

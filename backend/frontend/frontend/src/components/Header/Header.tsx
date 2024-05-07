@@ -44,6 +44,8 @@ const Header: React.FC = () => {
 
   return (
     <header className="header">
+
+
         { isAuthenticated ? (
           <Link to="/" className="logo-container">
             <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-authenticated" />
@@ -53,12 +55,16 @@ const Header: React.FC = () => {
             <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-non-authenticated" />
           </Link>
         ) }
-      <nav className="nav-bar">
-        <Link to="/">HOME</Link>
-        <Link to="/about">ABOUT</Link>
-        <Link to="/contact">CONTACT</Link>
-        {/* Add more navigation links as needed */}
-      </nav>
+      {/* Hide navbar while not authenticated */}
+      {isAuthenticated && (
+        <nav className="nav-bar">
+          <Link to="/">HOME</Link>
+          <Link to="/about">ABOUT</Link>
+          <Link to="/contact">CONTACT</Link>
+          {/* Add more navigation links as needed */}
+        </nav>
+      )}
+
       <div className="right-menu">
         {isAuthenticated ? (
           <>
@@ -95,16 +101,6 @@ const Header: React.FC = () => {
         ) : (
           <>
             <SignIn />
-            {/* <button>
-              <Link to="/signup/" className="login-button">
-                Log in
-              </Link>
-            </button>
-            <button>
-              <Link to="/signup/" className="signup-button">
-                Sign up
-              </Link>
-            </button> */}
           </>
         )}
       </div>
