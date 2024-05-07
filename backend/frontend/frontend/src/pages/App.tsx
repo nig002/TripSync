@@ -11,6 +11,7 @@ import About from "./About/About";
 import Contact from "./Contact/Contact";
 import LandingPage from "./LandingPage/LandingPage";
 import { useUser } from "../utils/user_context";
+import TripList from "../components/TripList/TripList";
 
 function App() {
   const { isAuthenticated } = useUser();
@@ -25,9 +26,9 @@ function App() {
         <div className="main-content">
           <Routes>
           {!isAuthenticated ? (
-            <Route path="/" element={< LandingPage />} />
+            <Route path="/" element={<LandingPage />} />
             ) : (
-            <Route path="/" element={< Contact />} />
+            <Route path="/" element={<TripList />} />
             )}
             <Route path="/signup" element={<Signup />} />
             <Route path="/planner" element={<Planner />} />
