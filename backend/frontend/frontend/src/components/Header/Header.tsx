@@ -11,7 +11,6 @@ import { useUser } from "../../utils/user_context";
 import SignIn from "../SignIn/SignIn";
 import "./Header.css";
 
-
 const Header: React.FC = () => {
   const { submitLogout } = useAuthFunctions();
   const { isAuthenticated, setAuthenticated } = useUser();
@@ -82,6 +81,7 @@ const Header: React.FC = () => {
       </IconButton> */}
       <nav className="nav-bar">
         <Link to="/">HOME</Link>
+        <Link to="/calendar">CALENDAR</Link>
         <Link to="/about">ABOUT</Link>
         <Link to="/contact">CONTACT</Link>
         {/* Add more navigation links as needed */}
@@ -140,4 +140,3 @@ const Header: React.FC = () => {
 };
 
 export default Header;
-

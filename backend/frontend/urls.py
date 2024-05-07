@@ -13,6 +13,7 @@ urlpatterns = [
     path('profile/', front, name='front-profile'),
     path('about/', front, name='front-about'),
     path('contact/', front, name='front-contact'),
+    path('calendar/', front, name='front-calendar'),
     
     # Auth API
     path('register/', views.UserRegister.as_view(), name='register'),
@@ -29,4 +30,8 @@ urlpatterns = [
     path('plans/', views.PlanListView.as_view(), name='plan-list'),
     path('delete/<int:plan_id>/<int:task_id>/', views.TaskDeleteView.as_view(), name='task-delete'),
     path('delete/<int:plan_id>/', views.TaskDeleteView.as_view(), name='plan-delete'),
+    path('api-calendar-items/<int:plan_id>/', views.CalendarDateListView.as_view(), name='calendar-date-list'),
+    path('add-calendar-item/', views.CalendarItemCreateView.as_view(), name='calendar-item-create'),
+    
+
 ]
