@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./CalendarInfo.css"; // Import the CSS file
+import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
 
 interface CalendarDateItem {
   calendar_date: CalendarDate;
@@ -22,6 +23,7 @@ interface CalendarDate {
 const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   const [calendarDates, setCalendarDates] = useState<CalendarDate[]>([]);
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
+  const [isEditModalOpen, setEditModalOpen] = useState(false);
 
   const fetchCalendarItems = async () => {
     const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
@@ -103,6 +105,14 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
     fetchCalendarItems();
   }, [planId]);
 
+  const handleOpenEditModal = () => {
+    setEditModalOpen(true);
+  };
+
+  const handleCloseEditModal = () => {
+    setEditModalOpen(false);
+  };
+
   const formatTime = (timeStr: string) => {
     return timeStr.substr(0, 5);
   };
@@ -142,9 +152,23 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
                 </div>
               ))}
             </div>
-            <button className="add_event_cal_button" onClick={addCalendarItem}>
+            {/* <button className="add_event_cal_button" onClick={addCalendarItem}>
               +
-            </button>
+            </button> */}
+
+            <button onClick={handleOpenEditModal}>+</button>
+            <AddCalendarItemModal
+              open={isEditModalOpen}
+              onClose={handleCloseEditModal}
+              dateID={selectedDate?.id || -1}
+              fetchCalendarItems={fetchCalendarItems}
+              eventDetails={{
+                title: "",
+                time_from: "",
+                time_to: "",
+                description: "",
+              }}
+            />
           </div>
         )}
       </div>
