@@ -52,7 +52,7 @@ class Plan(models.Model):
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
     date_from = models.DateField(default=date(2024, 5, 14))
-    date_to = models.DateField(default=date(2024, 5, 14))
+    date_to = models.DateField(default=date(2024, 5, 16))
 
     def __str__(self):
         return self.name
@@ -86,7 +86,7 @@ class CalendarDate(models.Model):
 
 class CalendarDateItem(models.Model):
     calendar_date = models.ForeignKey(CalendarDate, on_delete=models.CASCADE)
-    title = models.CharField(max_length=255)
+    title = models.CharField(max_length=255, default='No title')
     description = models.TextField()
     time_from = models.TimeField()
     time_to = models.TimeField()

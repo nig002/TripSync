@@ -11,6 +11,7 @@ from .validations  import custom_validation, validate_email, validate_password
 from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer
 from rest_framework.permissions import IsAuthenticated
+from datetime import date, timedelta
 
 
 # Create your views here.
@@ -83,9 +84,19 @@ class PlanCreateView(generics.CreateAPIView):
     serializer_class = PlanSerializer
 
     def perform_create(self, serializer):
+        print("CREATED PLAN")
         # Add owner to the planner group
         plan = serializer.save(owner=self.request.user)
         PlannerGroup.objects.create(planner=plan, member=self.request.user)
+        print("date for denne planen er: ", plan.date_from)
+        self.addCalendarDates(plan.date_from, plan.date_to, plan)
+    
+    def addCalendarDates(self, date_from, date_to, plan):
+        print("Adding dates")
+        delta = date_to - date_from
+        for i in range(delta.days + 1):
+            current_date = date_from + timedelta(days=i)
+            CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
 
 # adds task to a plan
 class TaskCreateView(generics.CreateAPIView):
