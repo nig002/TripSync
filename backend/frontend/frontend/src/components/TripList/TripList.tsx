@@ -35,29 +35,40 @@ export default function TripList() {
     <Stack
       direction="row"
       alignItems="center"
-      justifyContent={"center"}
+      justifyContent="center"
       sx={{ flexWrap: "wrap" }}
     >
-      {plans.map((trip, index) => (
-        <Card
-          key={index}
-          onClick={() => handleCardClick(trip)}
-          variant="outlined"
-          sx={{ width: 300, cursor: "pointer", margin: "1rem" }}
-        >
-          <AspectRatio>
-            <img
-              src="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800" //TODO: Replace with actual image
-              srcSet="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800&dpr=2 2x"
-              alt={trip.name}
-            />
-          </AspectRatio>
-          <div>
-            <Typography level="title-md">{trip.name}</Typography>
-            <Typography level="body-sm">Display date here</Typography>
-          </div>
-        </Card>
-      ))}
+      {plans.length === 0 ? (
+        <Typography level="body-md" sx={{ marginTop: "0.5em" }}>
+          You have no plans yet.
+        </Typography>
+      ) : (
+        plans
+          .sort(
+            (a, b) =>
+              new Date(a.date_from).getTime() - new Date(b.date_from).getTime()
+          )
+          .map((trip, index) => (
+            <Card
+              key={index}
+              onClick={() => handleCardClick(trip)}
+              variant="outlined"
+              sx={{ width: 300, cursor: "pointer", margin: "1rem" }}
+            >
+              <AspectRatio>
+                <img
+                  src="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800" //TODO: Replace with actual image
+                  srcSet="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800&dpr=2 2x"
+                  alt={trip.name}
+                />
+              </AspectRatio>
+              <div>
+                <Typography level="title-md">{trip.name}</Typography>
+                <Typography level="body-sm">{trip.date_from} to {trip.date_to}</Typography>
+              </div>
+            </Card>
+          ))
+      )}
     </Stack>
   );
 }
