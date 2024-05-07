@@ -40,6 +40,8 @@ class PlanSerializer(serializers.ModelSerializer):
 class CustomPlanSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     name = serializers.CharField()
+    date_from = serializers.DateField()
+    date_to = serializers.DateField()
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
