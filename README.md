@@ -121,3 +121,9 @@ However, if you are unable to do so, you can merge the "main" branch with your b
    ```bash
    git push origin main
    ```
+
+
+## Developer instructions
+### Make database
+python3 manage.py makemigrations
+python3 manage.py migrate
