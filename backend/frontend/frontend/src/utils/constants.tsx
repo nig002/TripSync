@@ -19,6 +19,8 @@ export interface Task {
 export interface Plan {
   id: number;
   name: string;
+  date_from: string;
+  date_to: string;
 }
 
 // Profile pictures
