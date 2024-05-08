@@ -9,6 +9,7 @@ import TextField from "@mui/material/TextField";
 import ModalClose from "@mui/joy/ModalClose";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import "./SignIn.css";
+import Alert from '@mui/material/Alert';
 
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 
@@ -32,7 +33,6 @@ const theme = createTheme({
     },
 });
 
-
 const style = {
   position: "absolute" as "absolute",
   top: "50%",
@@ -52,6 +52,7 @@ const style = {
 export default function SignIn() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [registrationOpen, setRegistrationOpen] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
 
   const handleOpenLogin = () => {
     setLoginOpen(true);
@@ -76,15 +77,26 @@ export default function SignIn() {
     setPassword,
   } = useAuthFunctions();
 
+  const handleLoginSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoginError(null); // Reset previous errors
+    try {
+      await submitLogin(event); // Adjust to pass email and password if needed
+      // Handle successful login (e.g., redirect or close modal)
+    } catch (error) {
+      setLoginError(error.message); // Set error from the exception thrown
+    }
+  };
+
   return (
     <>
       <div>
       <ThemeProvider theme={theme}>
-      <Box m={2}>
-        <Button variant="text" onClick={handleOpenLogin}>
-          Log in
-        </Button>
-        </Box>
+        <Box m={2}>
+            <Button variant="text" onClick={handleOpenLogin}>
+              Log in
+            </Button>
+          </Box>
       </ThemeProvider>
         <Modal
           aria-labelledby="transition-modal-title"
@@ -116,7 +128,7 @@ export default function SignIn() {
               </Typography>
               <Box
                 component="form"
-                onSubmit={submitLogin}
+                onSubmit={handleLoginSubmit}
                 className="modal-form"
                 sx={{ display: "flex", flexDirection: "column", gap: 2 }}
               >
@@ -138,6 +150,14 @@ export default function SignIn() {
                   required
                   fullWidth
                 />
+
+                {loginError && (
+                  // <Typography color="error" sx={{ mt: 1 }}>
+                  //   {loginError}
+                  // </Typography>
+                  <Alert severity="error">Incorrect email or password. Try again.</Alert>
+                )}
+
                 <Button type="submit" variant="contained" color="primary">
                   Log in
                 </Button>

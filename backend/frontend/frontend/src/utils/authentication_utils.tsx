@@ -59,18 +59,46 @@ export const useAuthFunctions = () => {
     });
   };
 
-  const submitLogin = (e: React.FormEvent) => {
+  // const submitLogin = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   client.post(
+  //     "/login/",
+  //     {
+  //       email: email,
+  //       password: password
+  //     }
+  //   ).then(function (res: AxiosResponse) {
+  //     setAuthenticated(true);
+  //   });
+  // };
+
+  const submitLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    client.post(
-      "/login/",
-      {
+    try {
+      const response = await client.post("/login/", {
         email: email,
         password: password
+      });
+      if (response.status === 200) {
+        setAuthenticated(true);
+      } else {
+        throw new Error("Login failed with status code: " + response.status);
       }
-    ).then(function (res: AxiosResponse) {
-      setAuthenticated(true);
-    });
+    } catch (error) {
+      console.log('Login error:', error)
+      if (error.response && error.response.data) {
+        // Here we parse the error message received from the server
+        let errorMessage = "Login failed. Please try again.";
+        if (error.response.data.detail) {
+          errorMessage = error.response.data.detail;
+        }
+        throw new Error(errorMessage);
+      } else {
+        throw new Error("An unexpected error occurred.");
+      }
+    }
   };
+  
 
   return {
     isAuthenticated,

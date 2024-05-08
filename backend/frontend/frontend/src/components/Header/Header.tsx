@@ -68,8 +68,8 @@ const Header: React.FC = () => {
       {/* Hide navbar while not authenticated */}
       {isAuthenticated && (
         <nav className="nav-bar">
-          <Link to="/">HOME</Link>
-          <Link to="/calendar">CALENDAR</Link>
+          <Link to="/">YOUR TRIPS</Link>
+          <Link to="/calendar">OVERVIEW</Link>
           {/* Add more navigation links as needed */}
         </nav>
       )}

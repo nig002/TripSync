@@ -39,9 +39,11 @@ function App() {
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </div>
+        {!isAuthenticated && (
         <div className="footer">
           <Footer />
         </div>
+        )}
       </Router>
     </div>
   </>

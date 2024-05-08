@@ -29,8 +29,6 @@ const theme = createTheme({
     },
 });
 
-
-
 const LandingPage: React.FC = () => {
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
@@ -43,18 +41,18 @@ const LandingPage: React.FC = () => {
   
   const features = [
     {
-      title: 'Feature One',
-      description: 'This is a description of feature one.',
+      title: 'Group Trips',
+      description: 'Create Group Trips and Plan Your Itinerary Together.',
       image: 'https://source.unsplash.com/random/300x200?feature1',
     },
     {
-      title: 'Feature Two',
-      description: 'This is a description of feature two.',
+      title: 'Packing List',
+      description: 'Create a Packing List for Your Trip and Share it with Your Group.',
       image: 'https://source.unsplash.com/random/300x200?feature2',
     },
     {
-      title: 'Feature Three',
-      description: 'This is a description of feature three.',
+      title: 'Budget Tracker',
+      description: 'Track Your Expenses and Split Costs with Your Group Members.',
       image: 'https://source.unsplash.com/random/300x200?feature3',
     },
   ];
