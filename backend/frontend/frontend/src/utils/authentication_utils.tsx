@@ -85,7 +85,6 @@ export const useAuthFunctions = () => {
         throw new Error("Login failed with status code: " + response.status);
       }
     } catch (error) {
-      console.log('Login error:', error)
       if (error.response && error.response.data) {
         // Here we parse the error message received from the server
         let errorMessage = "Login failed. Please try again.";

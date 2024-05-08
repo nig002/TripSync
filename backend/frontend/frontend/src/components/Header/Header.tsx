@@ -69,7 +69,6 @@ const Header: React.FC = () => {
       {isAuthenticated && (
         <nav className="nav-bar">
           <Link to="/">YOUR TRIPS</Link>
-          <Link to="/calendar">OVERVIEW</Link>
           {/* Add more navigation links as needed */}
         </nav>
       )}

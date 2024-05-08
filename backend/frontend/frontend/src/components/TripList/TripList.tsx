@@ -6,10 +6,14 @@ import Card from "@mui/joy/Card";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { Plan } from "../../utils/constants";
 import axios from "axios";
+import { useNavigate } from 'react-router-dom';
+
+
 
 export default function TripList() {
   const { isAuthenticated } = useAuthFunctions();
   const [plans, setPlans] = useState<Plan[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -28,7 +32,9 @@ export default function TripList() {
 
   const handleCardClick = (trip: Plan) => {
     // Handle card click event here
-    trip.name; //navigate the user to /trip/<tripId>
+    // trip.name; //navigate the user to /trip/<tripId>
+    // navigate(`/trip/${trip.id}`);
+    navigate(`/calendar`)
   };
 
   return (
@@ -57,7 +63,6 @@ export default function TripList() {
             >
               <AspectRatio>
                 <img
-                  src="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800" //TODO: Replace with actual image
                   srcSet="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800&dpr=2 2x"
                   alt={trip.name}
                 />
