@@ -33,9 +33,9 @@ const LandingPage: React.FC = () => {
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
   // Hardcoded data
-  const backgroundImage = "https://source.unsplash.com/random/1920x1080?landing";
-  const headline = "Welcome to Our Website";
-  const subtitle = "We provide amazing services.";
+  const backgroundImage = "https://source.unsplash.com/random/1920x1080?travel";
+  const headline = "Your Journey Starts Here";
+  const subtitle = "Plan, Pack, and Track - Your Ultimate Travel Companion!";
   const ctaText = "Get Started";
   const ctaLink = "/signup";
   
