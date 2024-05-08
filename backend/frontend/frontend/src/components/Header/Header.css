@@ -2,24 +2,12 @@
   position: sticky;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 1rem;
-  background-color: rgba(255, 255, 255); 
+  /* justify-content: space-between; */
+  padding: 0.9rem 0rem;
+  /* background-color: rgba(255, 255, 255);  */
   z-index: 1000;
-  top: 0;
-  font-weight: 520; 
-}
-
-@media (min-width: 768px) {
-  .header {
-    /* padding: 0 90px; */
-  }
-}
-
-/* Logo and site name */
-.logo-container {
-  /* display: flex; */
-  /* align-items: left; */
+  /* top: 0; */
+  /* font-weight: 520;  */
 }
 
 .login-button {
@@ -31,63 +19,23 @@
   color: inherit; /* Inherits color from parent instead of the default blue */
 }
 
-.logo-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .logo-authenticated {
-  /* Make the logo a bit bigger */
   transform: scale(0.7); 
-  margin-right: 2.5rem;
-  margin-top: 0.4rem;
+  margin-top: 0.2rem;
+  margin-left: -1.5rem;
 } 
 
 .logo-non-authenticated {
-  /* Make the logo a bit bigger */
   transform: scale(0.9); 
-  margin-right: 2.5rem;
-  /* margin-top: 0.2rem; */
-}
-
-/* Nav bar */
-
-.mobile-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background-color: #ffffff;
-  width: 100%;
-  padding: 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-}
-
-.nav-bar {
-  display: flex;
-  flex: 1;
-  margin-left: 2rem;
-  position: relative;
   margin-top: 0.2rem;
-  text-indent: 30px;
-}
-
-.nav-bar a {
-  margin-right: 1rem;
-  text-decoration: none;
-  color: #00458b;
-}
-
-.nav-bar a:hover {
-  text-decoration: underline;
+  /* margin-left: 12.5rem; */
 }
 
 .right-menu {
   display: flex;
   align-items: center;
   margin-top: 0.1rem;
+  margin-right: 0.5rem;
 }
 
 .profile-icon {
@@ -98,9 +46,9 @@
 }
 
 /* Profile menu */
-
 .profile-menu-container {
   position: relative;
+  /* margin-top: -38px; */
 }
 
 .profile-menu {
