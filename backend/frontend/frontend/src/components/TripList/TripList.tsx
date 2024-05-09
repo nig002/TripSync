@@ -6,9 +6,7 @@ import Card from "@mui/joy/Card";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { Plan } from "../../utils/constants";
 import axios from "axios";
-import { useNavigate } from 'react-router-dom';
-
-
+import { useNavigate } from "react-router-dom";
 
 export default function TripList() {
   const { isAuthenticated } = useAuthFunctions();
@@ -30,11 +28,16 @@ export default function TripList() {
     }
   };
 
+  interface Plan {
+    id: number;
+    name: string;
+  }
+
   const handleCardClick = (trip: Plan) => {
-    // Handle card click event here
-    // trip.name; //navigate the user to /trip/<tripId>
-    // navigate(`/trip/${trip.id}`);
-    navigate(`/calendar`)
+    // Handle card click event
+    localStorage.setItem("plan_id", trip.id.toString()); // Set plan_id in localStorage
+
+    navigate(`/calendar`);
   };
 
   return (
@@ -69,7 +72,9 @@ export default function TripList() {
               </AspectRatio>
               <div>
                 <Typography level="title-md">{trip.name}</Typography>
-                <Typography level="body-sm">{trip.date_from} to {trip.date_to}</Typography>
+                <Typography level="body-sm">
+                  {trip.date_from} to {trip.date_to}
+                </Typography>
               </div>
             </Card>
           ))
