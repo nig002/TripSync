@@ -46,3 +46,17 @@
   height: 25px;
   width: 25px;
 }
+
+.calendarItemTile {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.calendarItemTile:hover {
+  background-color: #00458b36;
+  
+}
