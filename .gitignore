@@ -3,5 +3,8 @@
 venv
 *.pyc
 __pycache__/
+<<<<<<< HEAD
+=======
 db.sqlite3
-frontend/migrations/
+>>>>>>> main
+backend/db.sqlite3
