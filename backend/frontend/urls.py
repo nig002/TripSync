@@ -15,6 +15,7 @@ urlpatterns = [
     path('about/', front, name='front-about'),
     path('contact/', front, name='front-contact'),
     path('calendar/', front, name='front-calendar'),
+    # path('calendar/<int:plan_id>/', front, name='front-calendar-plan'),
     
     # Auth API
     path('register/', views.UserRegister.as_view(), name='register'),

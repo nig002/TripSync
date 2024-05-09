@@ -27,6 +27,12 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   const [currentItem, setCurrentItem] = useState<CalendarDateItem | null>(null);
   const [showResetOption, setShowResetOption] = useState(false);
 
+  if (!planId) {
+    return <p>Error: No plan ID provided.</p>;
+  }
+
+  // Rest of your component
+
   const resetCalendar = async () => {
     try {
       const response = await axios.post(
