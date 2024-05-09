@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 export default function TripList() {
   const { isAuthenticated } = useAuthFunctions();
   const [plans, setPlans] = useState<Plan[]>([]);
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -28,16 +29,11 @@ export default function TripList() {
     }
   };
 
-  interface Plan {
-    id: number;
-    name: string;
-  }
-
   const handleCardClick = (trip: Plan) => {
     // Handle card click event
     localStorage.setItem("plan_id", trip.id.toString()); // Set plan_id in localStorage
 
-    navigate(`/calendar`);
+    navigate("/calendar");
   };
 
   return (
