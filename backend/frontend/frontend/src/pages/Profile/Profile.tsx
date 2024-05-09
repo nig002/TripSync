@@ -4,12 +4,14 @@ import TripList from "../../components/TripList/TripList";
 import { Avatar } from "@mui/material";
 import { userService } from "../../utils/userService";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
+import { useAuthFunctions } from "../../utils/authentication_utils";
 import "./Profile.css";
 
 const ProfilePage: React.FC = () => {
+  const { isAuthenticated } = useAuthFunctions();
   const [isEditModalOpen, setEditModalOpen] = useState(false);
   const [profilePicture, setProfilePicture] = useState(0);
-  const [username, setUsername] = useState(""); 
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
@@ -35,35 +37,43 @@ const ProfilePage: React.FC = () => {
     setEditModalOpen(false);
   };
 
-  return (
-    <div className="profile-page">
-      <h1 className="profile-title">Profile</h1>
-      <div className="profile-header">
-        <Avatar
-          className="profile-icon"
-          alt={username}
-          src={profilePictures[profilePicture].path}
-          sx={{ width: 170, height: 170 }}
+  if (isAuthenticated) {
+    return (
+      <div className="profile-page">
+        <h1 className="profile-title">Profile</h1>
+        <div className="profile-header">
+          <Avatar
+            className="profile-icon"
+            alt={username}
+            src={profilePictures[profilePicture].path}
+            sx={{ width: 170, height: 170 }}
+          />
+          <p>{username}</p>
+          <p>{email}</p>
+        </div>
+        <button onClick={handleOpenEditModal}>Edit Profile</button>
+        <EditProfileModal
+          open={isEditModalOpen}
+          onClose={handleCloseEditModal}
+          userProfile={{
+            profilePicture: profilePicture,
+            username: username,
+            email: email,
+          }}
         />
-        <p>{username}</p>
-        <p>{email}</p>
+        <div className="trips-section">
+          <h2 className="profile-title">Your trips</h2>
+          <TripList />
+        </div>
       </div>
-      <button onClick={handleOpenEditModal}>Edit Profile</button>
-      <EditProfileModal
-        open={isEditModalOpen}
-        onClose={handleCloseEditModal}
-        userProfile={{
-          profilePicture: profilePicture,
-          username: username,
-          email: email,
-        }}
-      />
-      <div className="trips-section">
-        <h2 className="profile-title">Your trips</h2>
-        <TripList />
+    );
+  } else {
+    return (
+      <div>
+        <h4>You must be logged in to access this page</h4>
       </div>
-    </div>
-  );
+    );
+  }
 };
 
 export default ProfilePage;

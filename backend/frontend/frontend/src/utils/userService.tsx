@@ -24,26 +24,7 @@ const getUserData = async () => {
     }
   };
   
-  // Update user profile picture
-  const updateUserProfilePicture = async (userId: number, pictureFile: string) => {
-    try {
-      const formData = new FormData();
-      formData.append('profilePicture', pictureFile);
-  
-      const response = await axios.put(`${USER_ENDPOINT}/${userId}/profile-picture`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
-      return response.data;
-    } catch (error) {
-      console.error('Error updating profile picture:', error);
-      throw error;
-    }
-  };
-  
   export const userService = {
     getUserData,
     updateUserData,
-    updateUserProfilePicture,
   };

@@ -12,25 +12,26 @@ import "./SignIn.css";
 import Alert from '@mui/material/Alert';
 
 import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { FormHelperText } from "@mui/material";
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#00458b',
+      main: "#00458b",
       // light: will be calculated from palette.primary.main,
       // dark: will be calculated from palette.primary.main,
       // contrastText: will be calculated to contrast with palette.primary.main
     },
   },
-    components: {
-      MuiButton: {
-        styleOverrides: {
-          root: {
-            borderRadius: 20,
-          },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 20,
         },
       },
     },
+  },
 });
 
 const style = {
@@ -52,7 +53,9 @@ const style = {
 export default function SignIn() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [registrationOpen, setRegistrationOpen] = useState(false);
+
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [registrationError, setRegistrationError] = useState<string | null>(null);
 
   const handleOpenLogin = () => {
     setLoginOpen(true);
@@ -77,27 +80,38 @@ export default function SignIn() {
     setPassword,
   } = useAuthFunctions();
 
-  const handleLoginSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmitLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setLoginError(null); // Reset previous errors
     try {
-      await submitLogin(event); // Adjust to pass email and password if needed
-      // Handle successful login (e.g., redirect or close modal)
+      await submitLogin(event);
     } catch (error) {
-      setLoginError(error.message); // Set error from the exception thrown
+      setLoginError("Incorrect email or password. Try again.");
+    }
+  };
+
+  const handleSubmitRegistration = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+    setRegistrationError(null); // Reset previous errors
+    try {
+      await submitRegistration(event);
+    } catch (error) {
+      setRegistrationError("Failed to register. Try again.");
     }
   };
 
   return (
     <>
       <div>
-      <ThemeProvider theme={theme}>
-        <Box m={2}>
+        <ThemeProvider theme={theme}>
+          <Box m={2}>
             <Button variant="text" onClick={handleOpenLogin}>
               Log in
             </Button>
           </Box>
-      </ThemeProvider>
+        </ThemeProvider>
         <Modal
           aria-labelledby="transition-modal-title"
           aria-describedby="transition-modal-description"
@@ -128,7 +142,7 @@ export default function SignIn() {
               </Typography>
               <Box
                 component="form"
-                onSubmit={handleLoginSubmit}
+                onSubmit={handleSubmitLogin}
                 className="modal-form"
                 sx={{ display: "flex", flexDirection: "column", gap: 2 }}
               >
@@ -151,12 +165,7 @@ export default function SignIn() {
                   fullWidth
                 />
 
-                {loginError && (
-                  // <Typography color="error" sx={{ mt: 1 }}>
-                  //   {loginError}
-                  // </Typography>
-                  <Alert severity="error">Incorrect email or password. Try again.</Alert>
-                )}
+                {loginError && <Alert severity="error">{loginError}</Alert>}
 
                 <Button type="submit" variant="contained" color="primary">
                   Log in
@@ -174,11 +183,10 @@ export default function SignIn() {
       </div>
 
       <div>
- 
         <ThemeProvider theme={theme}>
-        <Button variant="contained" onClick={handleOpenRegistration}>
-          Sign up
-        </Button>
+          <Button variant="contained" onClick={handleOpenRegistration}>
+            Sign up
+          </Button>
         </ThemeProvider>
         <Modal
           aria-labelledby="transition-modal-title"
@@ -211,7 +219,7 @@ export default function SignIn() {
               <Box
                 component="form"
                 className="modal-form"
-                onSubmit={submitRegistration}
+                onSubmit={handleSubmitRegistration}
                 sx={{ display: "flex", flexDirection: "column", gap: 2 }}
               >
                 <TextField
@@ -240,7 +248,18 @@ export default function SignIn() {
                   placeholder="Password"
                   required
                   fullWidth
+                  FormHelperTextProps={{
+                    component: "div",
+                  }}
+                  helperText={
+                    <FormHelperText>Minumum 8 characters</FormHelperText>
+                  }
                 />
+
+                {registrationError && (
+                  <Alert severity="error">{registrationError}</Alert>
+                )}
+
                 <Button type="submit" variant="contained" color="primary">
                   Sign up
                 </Button>
