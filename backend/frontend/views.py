@@ -104,10 +104,6 @@ class TaskCreateView(generics.CreateAPIView):
     serializer_class = TaskSerializer
 
 
-class CalendarItemCreateView(generics.CreateAPIView):
-    queryset = CalendarDateItem.objects.all()
-    serializer_class = CalendarDateItemSerializer
-
 
 # Site for adding users to a plans group
 class PlannerGroupCreateView(generics.CreateAPIView):
@@ -178,4 +174,23 @@ class CalendarDateListView(generics.ListAPIView):
         return objects_list
 
 
+class CalendarItemCreateView(generics.CreateAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
 
+
+class CalendarItemUpdateView(generics.UpdateAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'event_id'
+    
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+
+class CalendarItemDeleteView(generics.DestroyAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'event_id'

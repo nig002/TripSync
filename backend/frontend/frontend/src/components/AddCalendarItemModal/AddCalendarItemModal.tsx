@@ -43,42 +43,79 @@ const EditEventModal = ({
     setDescription(eventDetails.description);
   }, [eventDetails]);
 
+  const handleDelete = async () => {
+    if (eventDetails.id) {
+      try {
+        const response = await axios.delete(
+          `/delete-calendar-item/${eventDetails.id}/`
+        );
+
+        if (response.status >= 200 && response.status < 300) {
+          console.log("data:", response.data);
+          await fetchCalendarItems();
+        } else {
+          throw new Error("Failed to delete calendar item");
+        }
+      } catch (error) {
+        console.error("Error deleting calendar item:", error);
+      }
+    }
+
+    onClose(); // Close the modal after saving changes
+  };
+
   const handleSaveChanges = async () => {
     if (dateID === -1) {
       console.error("No date selected.");
       return; // Stop the function if no date is selected
     }
-    console.log("Adding calendar item for day", dateID);
-    try {
-      const response = await axios.post(`/add-calendar-item/`, {
-        title: title,
-        description: description,
-        time_from: timeFrom,
-        time_to: timeTo,
-        calendar_date: dateID,
-      });
 
-      if (response.status >= 200 && response.status < 300) {
-        console.log("data:", response.data);
-        await fetchCalendarItems();
-      } else {
-        throw new Error("Failed to add calendar item");
+    console.log("Adding calendar item for day", dateID);
+    console.log("eventDetails id:", eventDetails.id);
+    // if it has a id console log it
+    console.log("eventDetails id:", eventDetails.id);
+    if (eventDetails.id) {
+      try {
+        const response = await axios.put(
+          `/edit-calendar-item/${eventDetails.id}/`,
+          {
+            title: title,
+            description: description,
+            time_from: timeFrom,
+            time_to: timeTo,
+            calendar_date: dateID,
+          }
+        );
+
+        if (response.status >= 200 && response.status < 300) {
+          console.log("data:", response.data);
+          await fetchCalendarItems();
+        } else {
+          throw new Error("Failed to add calendar item");
+        }
+      } catch (error) {
+        console.error("Error adding calendar item:", error);
       }
-    } catch (error) {
-      console.error("Error adding calendar item:", error);
+    } else {
+      try {
+        const response = await axios.post(`/add-calendar-item/`, {
+          title: title,
+          description: description,
+          time_from: timeFrom,
+          time_to: timeTo,
+          calendar_date: dateID,
+        });
+
+        if (response.status >= 200 && response.status < 300) {
+          console.log("data:", response.data);
+          await fetchCalendarItems();
+        } else {
+          throw new Error("Failed to add calendar item");
+        }
+      } catch (error) {
+        console.error("Error adding calendar item:", error);
+      }
     }
-    // try {
-    //   // Assume `eventService` exists and can uptime event data
-    //   const response = await eventService.uptimeEventData({
-    //       title: title,
-    //       time_from: timeFrom,
-    //       time_to: timeTo,
-    //       description: description,
-    //   });
-    //   console.log('Event uptimed:', response); // Adjust based on your API response
-    // } catch (error) {
-    //   console.error('Failed to uptime event:', error);
-    // }
 
     onClose(); // Close the modal after saving changes
   };
@@ -124,6 +161,7 @@ const EditEventModal = ({
             onChange={(e) => setDescription(e.target.value)}
           />
           <Button onClick={handleSaveChanges}>Save Changes</Button>
+          {eventDetails.id && <Button onClick={handleDelete}>Delete</Button>}
         </form>
       </Box>
     </Modal>

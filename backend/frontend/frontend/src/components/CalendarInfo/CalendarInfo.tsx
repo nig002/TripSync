@@ -24,6 +24,7 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   const [calendarDates, setCalendarDates] = useState<CalendarDate[]>([]);
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
+  const [currentItem, setCurrentItem] = useState<CalendarDateItem | null>(null);
 
   const fetchCalendarItems = async () => {
     const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
@@ -142,7 +143,14 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
             <p>{selectedDate.description}</p>
             <div>
               {selectedDate.items.map((item) => (
-                <div key={item.id}>
+                <div
+                  key={item.id}
+                  className="calendarItemTile"
+                  onClick={() => {
+                    handleOpenEditModal();
+                    setCurrentItem(item);
+                  }}
+                >
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
                   <p>
@@ -152,22 +160,25 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
                 </div>
               ))}
             </div>
-            {/* <button className="add_event_cal_button" onClick={addCalendarItem}>
-              +
-            </button> */}
 
             <button onClick={handleOpenEditModal}>+</button>
             <AddCalendarItemModal
               open={isEditModalOpen}
-              onClose={handleCloseEditModal}
+              onClose={() => {
+                handleCloseEditModal();
+                setCurrentItem(null);
+              }}
               dateID={selectedDate?.id || -1}
               fetchCalendarItems={fetchCalendarItems}
-              eventDetails={{
-                title: "",
-                time_from: "",
-                time_to: "",
-                description: "",
-              }}
+              eventDetails={
+                currentItem || {
+                  title: "",
+                  time_from: "",
+                  time_to: "",
+                  description: "",
+                  id: null
+                }
+              }
             />
           </div>
         )}
