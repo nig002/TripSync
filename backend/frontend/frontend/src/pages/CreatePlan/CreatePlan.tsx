@@ -9,7 +9,6 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useAuthFunctions } from "../../utils/authentication_utils";
-import { Link } from "react-router-dom";
 import axios from "axios";
 
 const style = {
@@ -146,11 +145,7 @@ export default function CreateTripPage() {
       )}
       {!isAuthenticated && (
         <Paper elevation={24} square={false} sx={style}>
-          <Link to="/signup/">
-            <Button variant="contained" color="primary">
-              Log in to access this page
-            </Button>
-          </Link>
+          <h4>You must be logged in to access this page</h4>
         </Paper>
       )}
     </>
