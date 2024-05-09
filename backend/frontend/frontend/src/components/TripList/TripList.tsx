@@ -152,18 +152,31 @@ export default function TripList() {
           </Typography>
         </Button> */}
 
-<Box
-          sx={{ display: "flex", flexWrap: "wrap", minWidth: 300, width: 334, justifyContent: "center", alignItems: "center" }}
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            minWidth: 300,
+            width: 332,
+            justifyContent: "center",
+            alignItems: "center",
+          }}
         >
           <ImageButton
             focusRipple
             key="create-trip"
             style={{
               width: 300,
+              borderRadius: "4px", // Rounded corners for the image button
+              overflow: "hidden", // Ensures the background image respects the border radius
             }}
             onClick={() => navigate("/create")}
           >
-            <ImageSrc style={{ backgroundImage: `url('https://cdn1.vectorstock.com/i/1000x1000/22/60/travel-and-tour-seamless-pattern-background-vector-31882260.jpg')` }} />
+            <ImageSrc
+              style={{
+                backgroundImage: `url('https://cdn1.vectorstock.com/i/1000x1000/22/60/travel-and-tour-seamless-pattern-background-vector-31882260.jpg')`,
+              }}
+            />
             <ImageBackdrop className="MuiImageBackdrop-root" />
             <Image>
               <Typography
@@ -178,6 +191,7 @@ export default function TripList() {
                 }}
               >
                 Create Trip
+                {/* <AddRoundedIcon sx={{ fontSize: 30, color: "inherit", mr: 1 }} />  */}
                 <ImageMarked className="MuiImageMarked-root" />
               </Typography>
             </Image>
