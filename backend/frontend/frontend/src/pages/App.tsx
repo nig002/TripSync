@@ -12,41 +12,43 @@ import Contact from "./Contact/Contact";
 import LandingPage from "./LandingPage/LandingPage";
 import { useUser } from "../utils/user_context";
 import TripList from "../components/TripList/TripList";
+import CreatePlan from "./CreatePlan/CreatePlan";
 
 function App() {
   const { isAuthenticated } = useUser();
 
   return (
     <>
-    <div className="app">
-      <Router>
-        <div className="header">
-          <Header />
-        </div>
-        <div className="main-content">
-          <Routes>
-          {!isAuthenticated ? (
-            <Route path="/" element={<LandingPage />} />
-            ) : (
-            <Route path="/" element={<TripList />} />
-            )}
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/planner" element={<Planner />} />
-            <Route path="/create" element={<Create />} />
-            <Route path="/calendar" element={<Calendar />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </div>
-        {!isAuthenticated && (
-        <div className="footer">
-          <Footer />
-        </div>
-        )}
-      </Router>
-    </div>
-  </>
+      <div className="app">
+        <Router>
+          <div className="header">
+            <Header />
+          </div>
+          <div className="main-content">
+            <Routes>
+              {!isAuthenticated ? (
+                <Route path="/" element={<LandingPage />} />
+              ) : (
+                <Route path="/" element={<TripList />} />
+              )}
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/planner" element={<Planner />} />
+              <Route path="/create/plan" element={<CreatePlan />} />
+              <Route path="/create" element={<Create />} />
+              <Route path="/calendar" element={<Calendar />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </div>
+          {!isAuthenticated && (
+            <div className="footer">
+              <Footer />
+            </div>
+          )}
+        </Router>
+      </div>
+    </>
   );
 }
 
