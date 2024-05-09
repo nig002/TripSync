@@ -116,42 +116,6 @@ export default function TripList() {
         sx={{ flexWrap: "wrap" }}
       >
         {/* Create Plan Button */}
-        {/* <Button
-          onClick={() => navigate("/create")}
-          variant="outlined"
-          sx={{
-            width: 300,
-            height: "226.1px",
-            cursor: "pointer",
-            margin: "1rem",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "1rem",
-            color: "blue", // Changes the text and border color
-            borderColor: "blue", // Explicitly setting border color
-            "&:hover": {
-              backgroundColor: "rgba(0, 0, 255, 0.1)", // Custom hover background color (light blue)
-              borderColor: "rgba(0,0, 255, 0.1)", // Darker blue on hover for the border
-            },
-          }}
-        >
-          <AddRoundedIcon sx={{ fontSize: 70, color: "blue" }} />
-          <Typography
-            variant="h6"
-            sx={{
-              position: "absolute",
-              bottom: "17px",
-              width: "100%",
-              textAlign: "center",
-              color: "inherit", // Inherits color from parent which is set to blue
-            }}
-          >
-            Create Trip
-          </Typography>
-        </Button> */}
-
         <Box
           sx={{
             display: "flex",
@@ -197,7 +161,7 @@ export default function TripList() {
             </Image>
           </ImageButton>
         </Box>
-
+        
         {plans.length === 0 ? (
           <Typography variant="body1" sx={{ marginTop: "0.5em" }}>
             You have no plans yet.
