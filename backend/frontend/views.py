@@ -98,6 +98,30 @@ class PlanCreateView(generics.CreateAPIView):
             current_date = date_from + timedelta(days=i)
             CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
 
+
+
+class resetCalendarButtonView(APIView):
+    def post(self, request, plan_id):
+        # Retrieve the plan based on the plan_id passed in the URL
+        plan = get_object_or_404(Plan, pk=plan_id)
+
+        # Delete existing calendar dates for the plan
+        CalendarDate.objects.filter(plan=plan).delete()
+
+        # Call the function to add calendar dates
+        self.addCalendarDates(plan.date_from, plan.date_to, plan)
+
+        # Return a success response
+        return Response({"message": "Calendar updated successfully"}, status=status.HTTP_200_OK)
+
+    def addCalendarDates(self, date_from, date_to, plan):
+        print("Adding dates")
+        delta = date_to - date_from
+        for i in range(delta.days + 1):
+            current_date = date_from + timedelta(days=i)
+            CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
+    
+
 # adds task to a plan
 class TaskCreateView(generics.CreateAPIView):
     queryset = Task.objects.all()

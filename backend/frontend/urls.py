@@ -34,6 +34,7 @@ urlpatterns = [
     path('add-calendar-item/', views.CalendarItemCreateView.as_view(), name='calendar-item-create'),
     path('edit-calendar-item/<int:event_id>/', views.CalendarItemUpdateView.as_view(), name='calendar-item-update'),
     path('delete-calendar-item/<int:event_id>/', views.CalendarItemDeleteView.as_view(), name='calendar-item-delete'),
+    path('reset-calendar/<int:plan_id>/', views.resetCalendarButtonView.as_view(), name='reset-calendar'),
     
 
 ]
