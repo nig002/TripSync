@@ -10,6 +10,7 @@ urlpatterns = [
     path('planner/', front, name='front-planner'),
     path('signup/', front, name='front-signup'),
     path('create/', front, name='front-create'),
+    path('create/plan/', front, name='front-create-plan'),
     path('profile/', front, name='front-profile'),
     path('about/', front, name='front-about'),
     path('contact/', front, name='front-contact'),
