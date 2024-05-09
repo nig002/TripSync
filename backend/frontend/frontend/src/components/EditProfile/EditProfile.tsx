@@ -3,7 +3,7 @@ import Modal from "@mui/material/Modal";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import { Avatar, TextField } from "@mui/material";
+import { Alert, Avatar, TextField } from "@mui/material";
 import ProfilePictureModal from "../ProfilePicture/ProfilePicture";
 import { userService } from "../../utils/userService";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
@@ -35,21 +35,25 @@ const EditProfileModal = ({
   const [username, setUsername] = useState(userProfile.username);
   const [isProfilePictureModalOpen, setProfilePictureModalOpen] = useState(false);
 
+  const [saveError, setSaveError] = useState<string | null>(null);
+
   useEffect(() => {
     setProfilePicture(userProfile.profilePicture);
     setEmail(userProfile.email);
     setUsername(userProfile.username);
   }, [userProfile]);
 
-  const handleSaveChanges = async () => {
+  const handleSaveChanges = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSaveError(null);
     try {
       await userService.updateUserData({
-          username: username,
-          email: email,
-          picture_index: profilePicture,
+        username: username,
+        email: email,
+        picture_index: profilePicture,
       });
     } catch (error) {
-      console.error(error);
+      setSaveError("Failed to save profile. Try again.");
       return;
     }
     onClose();
@@ -64,9 +68,14 @@ const EditProfileModal = ({
     setProfilePictureModalOpen(false);
   };
 
+  const handleClose = () => {
+    onClose();
+    setSaveError(null);
+  };
+
   return (
     <>
-      <Modal open={open} onClose={onClose}>
+      <Modal open={open} onClose={handleClose}>
         <Box sx={modalStyle}>
           <Typography
             variant="h6"
@@ -75,7 +84,7 @@ const EditProfileModal = ({
           >
             Edit Profile
           </Typography>
-          <form className="modal-form">
+          <form className="modal-form" onSubmit={handleSaveChanges}>
             <Avatar
               className="profile-icon"
               onClick={handleProfilePictureClick}
@@ -108,7 +117,10 @@ const EditProfileModal = ({
               fullWidth
               margin="normal"
             />
-            <Button onClick={handleSaveChanges} variant="contained" color="primary">
+
+            {saveError && <Alert severity="error">{saveError}</Alert>}
+
+            <Button type="submit" variant="contained" color="primary">
               Save Changes
             </Button>
           </form>
