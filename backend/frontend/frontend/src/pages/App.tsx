@@ -11,7 +11,7 @@ import About from "./About/About";
 import Contact from "./Contact/Contact";
 import LandingPage from "./LandingPage/LandingPage";
 import { useUser } from "../utils/user_context";
-import TripList from "../components/TripList/TripList";
+import HomePage from "./HomePage/HomePage";
 import CreatePlan from "./CreatePlan/CreatePlan";
 
 function App() {
@@ -29,7 +29,7 @@ function App() {
               {!isAuthenticated ? (
                 <Route path="/" element={<LandingPage />} />
               ) : (
-                <Route path="/" element={<TripList />} />
+                <Route path="/" element={<HomePage />} />
               )}
               <Route path="/signup" element={<Signup />} />
               <Route path="/planner" element={<Planner />} />
