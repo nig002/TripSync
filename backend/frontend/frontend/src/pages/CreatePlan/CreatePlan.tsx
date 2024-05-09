@@ -127,6 +127,7 @@ export default function CreateTripPage() {
               }
             />
             <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <Box sx={{ display: 'flex', gap: 1 }}>
               <DatePicker
                 label="Start Date"
                 format="DD.MM.YYYY"
@@ -141,6 +142,7 @@ export default function CreateTripPage() {
                 onChange={(date) => setEndDate(date)}
                 sx={{ width: "100%" }}
               />
+            </Box>
             </LocalizationProvider>
             <Button type="submit" variant="contained" color="primary">
               Create Trip

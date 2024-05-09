@@ -1,0 +1,41 @@
+import React from "react";
+import TripList from "../../components/TripList/TripList";
+import { Box, Fab, Typography } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+
+
+const HomePage: React.FC = () => {
+  return (
+    <Box sx={{ margin: "auto", width: "80%" }}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Typography
+          variant="h4"
+          component="h1"
+          align="left"
+          style={{ marginTop: "1rem", marginLeft: "3rem" }}
+        >
+          <strong>Your upcomming trips</strong>
+        </Typography>
+        <Fab
+          variant="extended"
+          color="primary"
+          aria-label="add"
+          href="/create/plan"
+          sx={{ alignSelf: "right", zIndex: 999, backgroundColor: '#00458b' }}
+        >
+          <AddIcon sx={{ mr: 1 }} />
+          Plan new trip
+        </Fab>
+      </Box>
+      <TripList />
+    </Box>
+  );
+};
+
+export default HomePage;
