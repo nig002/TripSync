@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./CalendarInfo.css"; // Import the CSS file
+import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
 
 interface CalendarDateItem {
   calendar_date: CalendarDate;
@@ -22,6 +23,37 @@ interface CalendarDate {
 const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   const [calendarDates, setCalendarDates] = useState<CalendarDate[]>([]);
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
+  const [isEditModalOpen, setEditModalOpen] = useState(false);
+  const [currentItem, setCurrentItem] = useState<CalendarDateItem | null>(null);
+  const [showResetOption, setShowResetOption] = useState(false);
+
+  if (!planId) {
+    return <p>Error: No plan ID provided.</p>;
+  }
+
+  // Rest of your component
+
+  const resetCalendar = async () => {
+    try {
+      const response = await axios.post(
+        `/reset-calendar/${planId}/`,
+        {},
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.status >= 200 && response.status < 300) {
+        fetchCalendarItems();
+      } else {
+        throw new Error("Failed to reset calendar items");
+      }
+    } catch (error) {
+      console.error("Error resetting calendar items:", error);
+    }
+  };
 
   const fetchCalendarItems = async () => {
     const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
@@ -57,51 +89,32 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
     }
   };
 
-  const addCalendarItem = async () => {
-    if (!selectedDate) {
-      console.error("No date selected.");
-      return; // Stop the function if no date is selected
-    }
-    console.log("Adding calendar item for day", selectedDate.id);
-    try {
-      const response = await axios.post(`/add-calendar-item/`, {
-        title: "New event",
-        description: "Description of new event",
-        time_from: "08:00",
-        time_to: "09:00",
-        calendar_date: selectedDate.id,
-      });
-
-      if (response.status >= 200 && response.status < 300) {
-        console.log("data:", response.data);
-        await fetchCalendarItems();
-      } else {
-        throw new Error("Failed to add calendar item");
-      }
-    } catch (error) {
-      console.error("Error adding calendar item:", error);
-    }
-  };
-
-  // const deleteCalendarItem = async (itemId: number) => {
-  //   console.log("Deleting calendar item", itemId);
-  //   try {
-  //     const response = await axios.delete(`/delete-calendar-item/${itemId}/`);
-
-  //     if (response.status >= 200 && response.status < 300) {
-  //       console.log("data:", response.data);
-  //       fetchCalendarItems();
-  //     } else {
-  //       throw new Error("Failed to delete calendar item");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error deleting calendar item:", error);
-  //   }
-  // }
-
   useEffect(() => {
     fetchCalendarItems();
   }, [planId]);
+
+  useEffect(() => {
+    if (calendarDates.length === 0 && !showResetOption) {
+      const timer = setTimeout(() => {
+        setShowResetOption(true);
+      }, 500); // Delay of 500 milliseconds
+
+      return () => clearTimeout(timer); // Cleanup the timer
+    }
+
+    // Reset the visibility when calendarDates changes and is not empty
+    if (calendarDates.length > 0) {
+      setShowResetOption(false);
+    }
+  }, [calendarDates]);
+
+  const handleOpenEditModal = () => {
+    setEditModalOpen(true);
+  };
+
+  const handleCloseEditModal = () => {
+    setEditModalOpen(false);
+  };
 
   const formatTime = (timeStr: string) => {
     return timeStr.substr(0, 5);
@@ -110,18 +123,30 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   return (
     <div className="calendar-container">
       <div className="days-list">
-        {calendarDates.map((calendarDate, index) => (
-          <div
-            key={index}
-            onClick={() => setSelectedDate(calendarDate)}
-            className={`day-item ${
-              selectedDate?.id === calendarDate.id ? "day-item-selected" : ""
-            }`}
-          >
-            <h4>{calendarDate.title}</h4>
-            <h4>{calendarDate.date}</h4>
-          </div>
-        ))}
+        {calendarDates.length > 0
+          ? calendarDates.map((calendarDate, index) => (
+              <div
+                key={index}
+                onClick={() => setSelectedDate(calendarDate)}
+                className={`day-item ${
+                  selectedDate?.id === calendarDate.id
+                    ? "day-item-selected"
+                    : ""
+                }`}
+              >
+                <h4>{calendarDate.title}</h4>
+                <h4>{calendarDate.date}</h4>
+              </div>
+            ))
+          : showResetOption && (
+              <div>
+                <h4>
+                  No calendar not found in our database for this trip. Do you
+                  want to reset your calendar?
+                </h4>
+                <button onClick={resetCalendar}>Reset calendar</button>
+              </div>
+            )}
       </div>
       <div className="details-panel">
         {selectedDate && (
@@ -132,7 +157,14 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
             <p>{selectedDate.description}</p>
             <div>
               {selectedDate.items.map((item) => (
-                <div key={item.id}>
+                <div
+                  key={item.id}
+                  className="calendarItemTile"
+                  onClick={() => {
+                    handleOpenEditModal();
+                    setCurrentItem(item);
+                  }}
+                >
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
                   <p>
@@ -142,9 +174,26 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
                 </div>
               ))}
             </div>
-            <button className="add_event_cal_button" onClick={addCalendarItem}>
-              +
-            </button>
+
+            <button onClick={handleOpenEditModal}>+</button>
+            <AddCalendarItemModal
+              open={isEditModalOpen}
+              onClose={() => {
+                handleCloseEditModal();
+                setCurrentItem(null);
+              }}
+              dateID={selectedDate?.id || -1}
+              fetchCalendarItems={fetchCalendarItems}
+              eventDetails={
+                currentItem || {
+                  title: "",
+                  time_from: "",
+                  time_to: "",
+                  description: "",
+                  id: null,
+                }
+              }
+            />
           </div>
         )}
       </div>

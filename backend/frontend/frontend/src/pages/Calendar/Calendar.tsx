@@ -1,9 +1,11 @@
 import React from "react";
 import "./Calendar.css";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
+import { useParams } from "react-router-dom";
 
 const Calendar: React.FC = () => {
-  const planId = 10; //hardcoded for testing
+  const planId = Number(localStorage.getItem("plan_id"));
+
   return (
     <div>
       <div className="calendar-container">

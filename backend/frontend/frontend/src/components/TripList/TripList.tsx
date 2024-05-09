@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import AspectRatio from "@mui/joy/AspectRatio";
 import Typography from "@mui/material/Typography";
-import AddRoundedIcon from "@mui/icons-material/AddRounded";
+// import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import Stack from "@mui/joy/Stack";
-// import Card from "@mui/joy/Card";
 import Card from "@mui/material/Card";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { Plan } from "../../utils/constants";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import Button from "@mui/material/Button";
+// import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
@@ -83,6 +82,7 @@ const ImageMarked = styled("span")(({ theme }) => ({
 export default function TripList() {
   const { isAuthenticated } = useAuthFunctions();
   const [plans, setPlans] = useState<Plan[]>([]);
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -104,7 +104,8 @@ export default function TripList() {
     // Handle card click event here
     // trip.name; //navigate the user to /trip/<tripId>
     // navigate(`/trip/${trip.id}`);
-    navigate(`/calendar`);
+    localStorage.setItem("plan_id", trip.id.toString()); // Set plan_id in localStorage
+    navigate("/calendar");
   };
 
   return (

@@ -10,10 +10,12 @@ urlpatterns = [
     path('planner/', front, name='front-planner'),
     path('signup/', front, name='front-signup'),
     path('create/', front, name='front-create'),
+    path('create/plan/', front, name='front-create-plan'),
     path('profile/', front, name='front-profile'),
     path('about/', front, name='front-about'),
     path('contact/', front, name='front-contact'),
     path('calendar/', front, name='front-calendar'),
+    # path('calendar/<int:plan_id>/', front, name='front-calendar-plan'),
     
     # Auth API
     path('register/', views.UserRegister.as_view(), name='register'),
@@ -32,6 +34,9 @@ urlpatterns = [
     path('delete/<int:plan_id>/', views.TaskDeleteView.as_view(), name='plan-delete'),
     path('api-calendar-items/<int:plan_id>/', views.CalendarDateListView.as_view(), name='calendar-date-list'),
     path('add-calendar-item/', views.CalendarItemCreateView.as_view(), name='calendar-item-create'),
+    path('edit-calendar-item/<int:event_id>/', views.CalendarItemUpdateView.as_view(), name='calendar-item-update'),
+    path('delete-calendar-item/<int:event_id>/', views.CalendarItemDeleteView.as_view(), name='calendar-item-delete'),
+    path('reset-calendar/<int:plan_id>/', views.resetCalendarButtonView.as_view(), name='reset-calendar'),
     
 
 ]

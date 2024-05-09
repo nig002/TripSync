@@ -11,6 +11,7 @@ from .validations  import custom_validation, validate_email, validate_password
 from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer
 from rest_framework.permissions import IsAuthenticated
+from datetime import date, timedelta
 
 
 # Create your views here.
@@ -83,19 +84,49 @@ class PlanCreateView(generics.CreateAPIView):
     serializer_class = PlanSerializer
 
     def perform_create(self, serializer):
+        print("CREATED PLAN")
         # Add owner to the planner group
         plan = serializer.save(owner=self.request.user)
         PlannerGroup.objects.create(planner=plan, member=self.request.user)
+        print("date for denne planen er: ", plan.date_from)
+        self.addCalendarDates(plan.date_from, plan.date_to, plan)
+    
+    def addCalendarDates(self, date_from, date_to, plan):
+        print("Adding dates")
+        delta = date_to - date_from
+        for i in range(delta.days + 1):
+            current_date = date_from + timedelta(days=i)
+            CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
+
+
+
+class resetCalendarButtonView(APIView):
+    def post(self, request, plan_id):
+        # Retrieve the plan based on the plan_id passed in the URL
+        plan = get_object_or_404(Plan, pk=plan_id)
+
+        # Delete existing calendar dates for the plan
+        CalendarDate.objects.filter(plan=plan).delete()
+
+        # Call the function to add calendar dates
+        self.addCalendarDates(plan.date_from, plan.date_to, plan)
+
+        # Return a success response
+        return Response({"message": "Calendar updated successfully"}, status=status.HTTP_200_OK)
+
+    def addCalendarDates(self, date_from, date_to, plan):
+        print("Adding dates")
+        delta = date_to - date_from
+        for i in range(delta.days + 1):
+            current_date = date_from + timedelta(days=i)
+            CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
+    
 
 # adds task to a plan
 class TaskCreateView(generics.CreateAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
-
-class CalendarItemCreateView(generics.CreateAPIView):
-    queryset = CalendarDateItem.objects.all()
-    serializer_class = CalendarDateItemSerializer
 
 
 # Site for adding users to a plans group
@@ -167,4 +198,23 @@ class CalendarDateListView(generics.ListAPIView):
         return objects_list
 
 
+class CalendarItemCreateView(generics.CreateAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
 
+
+class CalendarItemUpdateView(generics.UpdateAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'event_id'
+    
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+
+class CalendarItemDeleteView(generics.DestroyAPIView):
+    queryset = CalendarDateItem.objects.all()
+    serializer_class = CalendarDateItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'event_id'
