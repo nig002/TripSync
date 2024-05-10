@@ -11,8 +11,7 @@ import { useAuthFunctions } from "../../utils/authentication_utils";
 import "./SignIn.css";
 import Alert from '@mui/material/Alert';
 
-import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { FormHelperText } from "@mui/material";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   palette: {
@@ -58,16 +57,29 @@ export default function SignIn() {
   const [registrationError, setRegistrationError] = useState<string | null>(null);
 
   const handleOpenLogin = () => {
+    setEmail("");
+    setPassword("");
+    setLoginError(null);
     setLoginOpen(true);
     setRegistrationOpen(false);
   };
-  const handleCloseLogin = () => setLoginOpen(false);
+  const handleCloseLogin = () => {
+    setLoginOpen(false);
+    setLoginError(null);
+  };
 
   const handleOpenRegistration = () => {
+    setEmail("");
+    setUsername("");
+    setPassword("");
+    setRegistrationError(null);
     setRegistrationOpen(true);
     setLoginOpen(false);
   };
-  const handleCloseRegistration = () => setRegistrationOpen(false);
+  const handleCloseRegistration = () => {
+    setRegistrationOpen(false);
+    setRegistrationError(null);
+  };
 
   const {
     submitLogin,
@@ -248,11 +260,11 @@ export default function SignIn() {
                   placeholder="Password"
                   required
                   fullWidth
-                  FormHelperTextProps={{
-                    component: "div",
-                  }}
+                  error={password.length < 8 && password.length > 0}
                   helperText={
-                    <FormHelperText>Minumum 8 characters</FormHelperText>
+                    password.length < 8 &&
+                    password.length > 0 &&
+                    "Minimum 8 characters required"
                   }
                 />
 
