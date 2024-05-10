@@ -97,7 +97,7 @@ const EditProfileModal = ({
                 alignSelf: "center",
               }}
             />
-            <TextField
+            {/* <TextField
               type="email"
               id="email"
               label="Email"
@@ -106,7 +106,7 @@ const EditProfileModal = ({
               onChange={(e) => setEmail(e.target.value)}
               fullWidth
               margin="normal"
-            />
+            /> */}
             <TextField
               type="text"
               id="username"
