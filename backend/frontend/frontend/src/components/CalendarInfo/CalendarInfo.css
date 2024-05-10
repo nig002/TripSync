@@ -5,13 +5,6 @@
   flex-direction: row;
 }
 
-.days-list {
-  width: 400px;
-  border-right: 1px solid #ccc;
-  padding: 30px;
-
-}
-
 .day-item {
   cursor: pointer;
   padding: 20px;
