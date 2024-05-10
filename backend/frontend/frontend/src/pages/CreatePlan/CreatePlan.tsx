@@ -12,6 +12,27 @@ import { useAuthFunctions } from "../../utils/authentication_utils";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      // main: "#00458b",
+      main: "#deae68",
+    },
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 20,
+          color: "#ffffff", 
+        },
+      },
+    },
+  },
+});
+
 const style = {
   transform: "translate(-50%, -50%)",
   bgcolor: "#ffffff",
@@ -39,8 +60,7 @@ export default function CreateTripPage() {
 
   const navigate = useNavigate();
 
-  const backgroundImage =
-    "https://source.unsplash.com/random/1920x1080?travel";
+  const backgroundImage = "https://source.unsplash.com/random/1920x1080?travel";
 
   useEffect(() => {
     fetchUserId();
@@ -127,26 +147,28 @@ export default function CreateTripPage() {
               }
             />
             <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <Box sx={{ display: 'flex', gap: 1 }}>
-              <DatePicker
-                label="Start Date"
-                format="DD.MM.YYYY"
-                value={startDate}
-                onChange={(date) => setStartDate(date)}
-                sx={{ width: "100%" }}
-              />
-              <DatePicker
-                label="End Date"
-                format="DD.MM.YYYY"
-                value={endDate}
-                onChange={(date) => setEndDate(date)}
-                sx={{ width: "100%" }}
-              />
-            </Box>
+              <Box sx={{ display: "flex", gap: 1 }}>
+                <DatePicker
+                  label="Start Date"
+                  format="DD.MM.YYYY"
+                  value={startDate}
+                  onChange={(date) => setStartDate(date)}
+                  sx={{ width: "100%" }}
+                />
+                <DatePicker
+                  label="End Date"
+                  format="DD.MM.YYYY"
+                  value={endDate}
+                  onChange={(date) => setEndDate(date)}
+                  sx={{ width: "100%" }}
+                />
+              </Box>
             </LocalizationProvider>
-            <Button type="submit" variant="contained" color="primary">
-              Create Trip
-            </Button>
+            <ThemeProvider theme={theme}>
+              <Button type="submit" variant="contained" color="primary" sx={{marginTop: "0.4rem"}}>
+                Create Trip
+              </Button>
+            </ThemeProvider>
           </Box>
         </Paper>
       )}
