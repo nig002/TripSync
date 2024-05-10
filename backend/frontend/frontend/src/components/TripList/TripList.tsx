@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import ButtonBase from "@mui/material/ButtonBase";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 
 const ImageButton = styled(ButtonBase)(({ theme }) => ({
   position: "relative",
@@ -121,8 +122,8 @@ export default function TripList() {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            minWidth: 300,
-            width: 332,
+            // minWidth: 450,
+            width: 384,
             justifyContent: "center",
             alignItems: "center",
           }}
@@ -131,7 +132,8 @@ export default function TripList() {
             focusRipple
             key="create-trip"
             style={{
-              width: 300,
+              width: 500,
+              height: 270.767,
               borderRadius: "4px", // Rounded corners for the image button
               overflow: "hidden", // Ensures the background image respects the border radius
             }}
@@ -146,7 +148,7 @@ export default function TripList() {
             <Image>
               <Typography
                 component="span"
-                variant="h6"
+                variant="h5"
                 color="inherit"
                 sx={{
                   position: "relative",
@@ -162,7 +164,7 @@ export default function TripList() {
             </Image>
           </ImageButton>
         </Box>
-        
+
         {plans.length === 0 ? (
           <Typography variant="body1" sx={{ marginTop: "0.5em" }}>
             You have no plans yet.
@@ -179,9 +181,29 @@ export default function TripList() {
                 key={index}
                 onClick={() => handleCardClick(trip)}
                 variant="outlined"
-                sx={{ width: 300, cursor: "pointer", margin: "1rem" }}
+                sx={{
+                  width: 350,
+                  cursor: "pointer",
+                  margin: "1rem",
+                  paddingBottom: "14px",
+                  transition: "transform 0.3s ease-in-out", // Add this line to animate the transform property
+                  "&:hover": {
+                    boxShadow: "0 0 11px rgba(33,33,33,.2)", // This will add a shadow to the card on hover
+                    transform: "scale(1.02)", // Add this line to scale the card on hover
+                    "& img": {
+                      // Add this line to select the image
+                      // transform: 'scale(1.01)', // Add this line to scale the image on hover
+                      // transition: "transform 0.3s ease-in-out", // Add this line to animate the transform property of the image
+                    },
+                    "& .arrow-icon": {
+                      // Add this line to select the arrow icon
+                      opacity: 1, // Add this line to make the arrow icon visible on hover
+                      transform: "translateX(0)", // Add this line to animate the arrow icon on hover
+                    },
+                  },
+                }}
               >
-                <AspectRatio>
+                <AspectRatio sx={{ marginBottom: "7px" }}>
                   <img
                     srcSet={`https://source.unsplash.com/random/1920x1080?travel-${trip.id}`}
                     alt={trip.name}
@@ -189,10 +211,30 @@ export default function TripList() {
                 </AspectRatio>
                 <div>
                   <Typography variant="h6">{trip.name}</Typography>
-                  <Typography variant="caption">
-                    {trip.date_from} ‒ {trip.date_to}
+                  <Typography variant="body2" color="textSecondary">
+                    {new Date(trip.date_from).toLocaleDateString(undefined, {
+                      day: "numeric",
+                      month: "short",
+                    })}{" "}
+                    &ndash;{" "}
+                    {new Date(trip.date_to).toLocaleDateString(undefined, {
+                      day: "numeric",
+                      month: "short",
+                    })}
                   </Typography>
                 </div>
+                <ArrowForwardIosIcon
+                  className="arrow-icon" // Add this line to give the arrow icon a class name
+                  sx={{
+                    position: "absolute", // Add this line to position the arrow icon
+                    bottom: 23, // Add this line to position the arrow icon
+                    right: 14, // Add this line to position the arrow icon
+                    opacity: 0, // Add this line to make the arrow icon invisible by default
+                    transition:
+                      "opacity 0.3s ease-in-out, transform 0.3s ease-in-out", // Add this line to animate the opacity and transform properties
+                    transform: "translateX(20px)", // Add this line to move the arrow icon to the right by default
+                  }}
+                />
               </Card>
             ))
         )}
