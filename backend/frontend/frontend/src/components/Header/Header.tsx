@@ -67,7 +67,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <Box sx={{ display: "flex", p: 1, width: "100%" }}>
+    <Box className="header-sticky" sx={{ display: "flex", p: 1}}>
       <Grid container justifyContent="space-between" alignItems="center">
         <Grid item>
           {isAuthenticated ? (
@@ -96,7 +96,7 @@ const Header: React.FC = () => {
                   startIcon={<WindowIcon />}
                   variant="text"
                   color="primary"
-                  sx={{ fontSize: "18px", marginLeft: "-141px" }}
+                  sx={{ fontSize: "18px", marginLeft: "-117px" }}
                 >
                   Trips
                 </Button>

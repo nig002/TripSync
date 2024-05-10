@@ -1,15 +1,3 @@
-.header {
-  position: sticky;
-  display: flex;
-  align-items: center;
-  /* justify-content: space-between; */
-  padding: 0.9rem 0rem;
-  /* background-color: rgba(255, 255, 255);  */
-  z-index: 1000;
-  /* top: 0; */
-  /* font-weight: 520;  */
-}
-
 .login-button {
   display: flex;
   align-items: center;
@@ -19,16 +7,25 @@
   color: inherit; /* Inherits color from parent instead of the default blue */
 }
 
+.header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* High z-index to ensure the header stays above other content */
+  background-color: white; /* Optional: ensures header is not transparent */
+  width: 100%;
+  padding: 10px; /*Adjust this value to change the padding */
+}
+
 .logo-authenticated {
-  transform: scale(0.7); 
-  margin-top: 0.2rem;
+  transform: scale(0.7);
+  height: 3rem;
   margin-left: -1.5rem;
 } 
 
 .logo-non-authenticated {
   transform: scale(0.9); 
   margin-top: 0.2rem;
-  /* margin-left: 12.5rem; */
+  margin-left: 12.5rem;
 }
 
 .right-menu {

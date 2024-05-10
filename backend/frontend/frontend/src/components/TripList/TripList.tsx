@@ -135,7 +135,7 @@ export default function TripList() {
               borderRadius: "4px", // Rounded corners for the image button
               overflow: "hidden", // Ensures the background image respects the border radius
             }}
-            onClick={() => navigate("/create")}
+            onClick={() => navigate("/create/plan")}
           >
             <ImageSrc
               style={{
@@ -183,7 +183,7 @@ export default function TripList() {
               >
                 <AspectRatio>
                   <img
-                    srcSet="https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=800&dpr=2 2x"
+                    srcSet={`https://source.unsplash.com/random/1920x1080?travel-${trip.id}`}
                     alt={trip.name}
                   />
                 </AspectRatio>
