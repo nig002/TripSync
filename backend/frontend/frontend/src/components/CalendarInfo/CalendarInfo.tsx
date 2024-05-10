@@ -2,27 +2,20 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./CalendarInfo.css"; // Import the CSS file
 import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
+import { CalendarDate, CalendarDateItem } from "../../utils/constants";
 
-interface CalendarDateItem {
-  calendar_date: CalendarDate;
-  id: number;
-  title: string;
-  description: string;
-  time_from: string;
-  time_to: string;
+interface CalendarInfoProps {
+  planId: number;
+  selectedDate: CalendarDate | null;
+  setSelectedDate: React.Dispatch<React.SetStateAction<CalendarDate | null>>;
 }
 
-interface CalendarDate {
-  id: number;
-  date: string;
-  title: string;
-  description: string;
-  items: CalendarDateItem[];
-}
-
-const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
+const CalendarInfo: React.FC<CalendarInfoProps> = ({
+  planId,
+  selectedDate,
+  setSelectedDate,
+}) => {
   const [calendarDates, setCalendarDates] = useState<CalendarDate[]>([]);
-  const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState<CalendarDateItem | null>(null);
   const [showResetOption, setShowResetOption] = useState(false);
@@ -30,30 +23,6 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
   if (!planId) {
     return <p>Error: No plan ID provided.</p>;
   }
-
-  // Rest of your component
-
-  const resetCalendar = async () => {
-    try {
-      const response = await axios.post(
-        `/reset-calendar/${planId}/`,
-        {},
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (response.status >= 200 && response.status < 300) {
-        fetchCalendarItems();
-      } else {
-        throw new Error("Failed to reset calendar items");
-      }
-    } catch (error) {
-      console.error("Error resetting calendar items:", error);
-    }
-  };
 
   const fetchCalendarItems = async () => {
     const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
@@ -122,32 +91,6 @@ const CalendarInfo: React.FC<{ planId: number }> = ({ planId }) => {
 
   return (
     <div className="calendar-container">
-      <div className="days-list">
-        {calendarDates.length > 0
-          ? calendarDates.map((calendarDate, index) => (
-              <div
-                key={index}
-                onClick={() => setSelectedDate(calendarDate)}
-                className={`day-item ${
-                  selectedDate?.id === calendarDate.id
-                    ? "day-item-selected"
-                    : ""
-                }`}
-              >
-                <h4>{calendarDate.title}</h4>
-                <h4>{calendarDate.date}</h4>
-              </div>
-            ))
-          : showResetOption && (
-              <div>
-                <h4>
-                  No calendar not found in our database for this trip. Do you
-                  want to reset your calendar?
-                </h4>
-                <button onClick={resetCalendar}>Reset calendar</button>
-              </div>
-            )}
-      </div>
       <div className="details-panel">
         {selectedDate && (
           <div>

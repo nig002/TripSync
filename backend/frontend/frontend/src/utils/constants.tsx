@@ -23,6 +23,23 @@ export interface Plan {
   date_to: string;
 }
 
+export interface CalendarDate {
+  id: number;
+  date: string;
+  title: string;
+  description: string;
+  items: CalendarDateItem[];
+}
+
+export interface CalendarDateItem {
+  calendar_date: CalendarDate;
+  id: number;
+  title: string;
+  description: string;
+  time_from: string;
+  time_to: string;
+}
+
 // Profile pictures
 export type ProfilePicture = { id: number; path: string; href: string; };
 

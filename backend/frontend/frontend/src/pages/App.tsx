@@ -5,7 +5,7 @@ import Planner from "./Planner/planner";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import Create from "./Plancreator/create";
-import Calendar from "./Calendar/Calendar";
+import TripOverview from "./TripOverview/TripOverview";
 import Profile from "./Profile/Profile";
 import About from "./About/About";
 import Contact from "./Contact/Contact";
@@ -35,7 +35,7 @@ function App() {
               <Route path="/planner" element={<Planner />} />
               <Route path="/create/plan" element={<CreatePlan />} />
               <Route path="/create" element={<Create />} />
-              <Route path="/calendar" element={<Calendar />} />
+              <Route path="/calendar" element={<TripOverview />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
