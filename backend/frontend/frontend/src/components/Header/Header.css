@@ -22,10 +22,11 @@
   margin-left: -1.5rem;
 } 
 
+
 .logo-non-authenticated {
-  transform: scale(0.9); 
-  margin-top: 0.2rem;
-  margin-left: 12.5rem;
+  transform: scale(1.2);
+  height: 5em;
+  padding: 1.5em;
 }
 
 .right-menu {
