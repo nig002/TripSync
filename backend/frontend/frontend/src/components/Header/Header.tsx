@@ -76,6 +76,12 @@ const Header: React.FC = () => {
                 src="/static/tripsyncLogo.png"
                 alt="TripSync"
                 className="logo-authenticated"
+                style={{
+                  transition: 'filter 0.2s ease-in-out',
+                  cursor: 'pointer',
+                }}
+                onMouseOver={(e) => e.currentTarget.style.filter = 'invert(1)'} // Invert the colors on hover
+                onMouseOut={(e) => e.currentTarget.style.filter = ''} // Reset the colors when the mouse is not hovering
               />
             </Link>
           ) : (
@@ -84,6 +90,12 @@ const Header: React.FC = () => {
                 src="/static/tripsyncLogo.png"
                 alt="TripSync"
                 className="logo-non-authenticated"
+                style={{
+                  transition: 'filter 0.2s ease-in-out',
+                  cursor: 'pointer',
+                }}
+                onMouseOver={(e) => e.currentTarget.style.filter = 'invert(1)'} // Invert the colors on hover
+                onMouseOut={(e) => e.currentTarget.style.filter = ''} // Reset the colors when the mouse is not hovering
               />
             </Link>
           )}
