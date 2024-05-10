@@ -227,20 +227,6 @@ class PlanDetailView(generics.RetrieveAPIView):
     lookup_url_kwarg = 'plan_id'
 
 
-# class PackingListView(generics.ListCreateAPIView):
-#     queryset = PackingList.objects.all()
-#     serializer_class = PackingListSerializer
-
-# class PackingListItemView(generics.ListCreateAPIView):
-#     serializer_class = PackingListItemSerializer
-
-#     def get_queryset(self):
-#         return PackingListItem.objects.filter(packing_list=self.kwargs['plan_id'])
-
-# class PackingListItemDetailView(generics.RetrieveUpdateDestroyAPIView):
-#     queryset = PackingListItem.objects.all()
-#     serializer_class = PackingListItemSerializer
-
 
 class PackingListByPlanView(generics.ListAPIView):
     serializer_class = PackingListSerializer
@@ -251,3 +237,19 @@ class PackingListByPlanView(generics.ListAPIView):
         for i in range(len(objects_list)):
             objects_list[i].items = PackingListItem.objects.filter(packing_list=objects_list[i].id)
         return objects_list
+    
+
+
+class PackingListItemCreateView(generics.CreateAPIView):
+    queryset = PackingListItem.objects.all()
+    serializer_class = PackingListItemSerializer
+
+    def post(self, request, *args, **kwargs):
+        print(request.data)
+        serializer = self.get_serializer(data=request.data)
+        if serializer.is_valid():
+            self.perform_create(serializer)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        else:
+            print(serializer.errors)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

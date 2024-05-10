@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./PackingList.css";
+import AddPacklistItemModal from "../AddPacklistItemModal/AddPacklistItemModal";
 
 interface PackingList {
   id: number;
@@ -19,6 +20,16 @@ interface PackingListItem {
 
 const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [packingLists, setPackingLists] = useState<PackingList[]>([]);
+  const [isEditModalOpen, setEditModalOpen] = useState(false);
+
+  const handleOpenEditModal = () => {
+    setEditModalOpen(true);
+    console.log("Edit modal opened");
+  };
+
+  const handleCloseEditModal = () => {
+    setEditModalOpen(false);
+  };
 
   useEffect(() => {
     fetchPackingLists();
@@ -57,25 +68,13 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
           ) : (
             <p>No items found for this packing list.</p>
           )}
-          {/* <button onClick={handleOpenEditModal}>+</button>
+          <button onClick={handleOpenEditModal}>+</button>
           <AddPacklistItemModal
             open={isEditModalOpen}
-            onClose={() => {
-              handleCloseEditModal();
-              setCurrentItem(null);
-            }}
-            dateID={selectedDate?.id || -1}
-            fetchPacklistItems={fetchPacklistItems}
-            eventDetails={
-              currentItem || {
-                title: "",
-                time_from: "",
-                time_to: "",
-                description: "",
-                id: null,
-              }
-            }
-          /> */}
+            onClose={handleCloseEditModal}
+            packingListId={list.id} // Assuming you're editing items for this specific packing list
+            refreshPackingLists={fetchPackingLists} // Function to refresh the lists after changes
+          />
         </div>
       ))}
     </div>

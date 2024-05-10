@@ -80,7 +80,7 @@ class CalendarDateItemSerializer(serializers.ModelSerializer):
 class PackingListItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = PackingListItem
-        fields = ['id', 'item', 'quantity', 'packed']
+        fields = ['id', 'item', 'quantity', 'packed', 'packing_list', 'packed_by']
 
 class PackingListSerializer(serializers.ModelSerializer):
     items = PackingListItemSerializer(many=True, read_only=True)

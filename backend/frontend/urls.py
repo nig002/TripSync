@@ -38,6 +38,8 @@ urlpatterns = [
     path('reset-calendar/<int:plan_id>/', views.resetCalendarButtonView.as_view(), name='reset-calendar'),
     path('plan/<int:plan_id>/', views.PlanDetailView.as_view(), name='plan-detail'), # get a spesiffic plan by id
     path('packing-lists/<int:plan_id>/', views.PackingListByPlanView.as_view(), name='packing-lists-by-plan'),
+    path('add-packing-list-item/', views.PackingListItemCreateView.as_view(), name='add-packing-list-item'),
+
 
 
 
