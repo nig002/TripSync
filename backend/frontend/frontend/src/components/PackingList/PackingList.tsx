@@ -2,7 +2,10 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./PackingList.css";
-import AddPacklistItemModal from "../AddPacklistItemModal/AddPacklistItemModal";
+import EditModal from "../AddPacklistItemModal/AddPacklistItemModal";
+import { ProfilePicture, profilePictures } from "../../utils/constants";
+import { Avatar } from "@mui/material";
+import { userService } from "../../utils/userService";
 
 interface PackingList {
   id: number;
@@ -21,6 +24,25 @@ interface PackingListItem {
 const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [packingLists, setPackingLists] = useState<PackingList[]>([]);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
+  const [currentItem, setCurrentItem] = useState<PackingListItem | null>(null);
+  const [profilePicture, setProfilePicture] = useState(0);
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const data = await userService.getUserData();
+        setProfilePicture(data.user.picture_index);
+        setUsername(data.user.username);
+        setEmail(data.user.email);
+      } catch (error) {
+        // Handle error
+      }
+    };
+
+    fetchUserData();
+  });
 
   const handleOpenEditModal = () => {
     setEditModalOpen(true);
@@ -59,7 +81,21 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
           <h3>{list.name}</h3>
           {list.items && list.items.length > 0 ? (
             list.items.map((item) => (
-              <div key={item.id}>
+              <div
+                key={item.id}
+                className="calendarItemTile"
+                onClick={() => {
+                  handleOpenEditModal();
+                  setCurrentItem(item);
+                }}
+              >
+                <Avatar
+                  className="profile-icon"
+                  alt={username}
+                  src={profilePictures[profilePicture].path}
+                  sx={{ width: 170, height: 170 }}
+                  title={username}
+                />
                 <h4>
                   {item.item} x{item.quantity}
                 </h4>
@@ -69,11 +105,23 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
             <p>No items found for this packing list.</p>
           )}
           <button onClick={handleOpenEditModal}>+</button>
-          <AddPacklistItemModal
+          <EditModal
             open={isEditModalOpen}
-            onClose={handleCloseEditModal}
+            onClose={() => {
+              handleCloseEditModal();
+              setCurrentItem(null);
+            }}
             packingListId={list.id} // Assuming you're editing items for this specific packing list
             refreshPackingLists={fetchPackingLists} // Function to refresh the lists after changes
+            itemDetails={
+              currentItem || {
+                item: "",
+                quantity: 1,
+                packed: false,
+                packing_list: list.id,
+                id: null,
+              }
+            }
           />
         </div>
       ))}

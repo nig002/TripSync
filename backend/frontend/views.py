@@ -253,3 +253,24 @@ class PackingListItemCreateView(generics.CreateAPIView):
         else:
             print(serializer.errors)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+class PackingListItemUpdateView(generics.UpdateAPIView):
+    queryset = PackingListItem.objects.all()
+    serializer_class = PackingListItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'item_id'
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+    
+
+class PackingListItemDeleteView(generics.DestroyAPIView):
+    queryset = PackingListItem.objects.all()
+    serializer_class = PackingListItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'item_id'
+
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)

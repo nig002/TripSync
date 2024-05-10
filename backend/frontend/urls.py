@@ -40,8 +40,9 @@ urlpatterns = [
     path('packing-lists/<int:plan_id>/', views.PackingListByPlanView.as_view(), name='packing-lists-by-plan'),
     path('add-packing-list-item/', views.PackingListItemCreateView.as_view(), name='add-packing-list-item'),
 
+    path('edit-packing-list-item/<int:item_id>/', views.PackingListItemUpdateView.as_view(), name='edit-packing-list-item'),
 
-
+    path('delete-packing-list-item/<int:item_id>/', views.PackingListItemDeleteView.as_view(), name='delete-packing-list-item'),
 
     
 

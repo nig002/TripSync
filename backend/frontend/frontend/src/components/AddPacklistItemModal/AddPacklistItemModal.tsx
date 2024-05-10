@@ -12,13 +12,16 @@ interface Props {
   onClose: () => void;
   packingListId: number;
   refreshPackingLists: () => void;
+  itemDetails: PackingListItem;
 }
 
 interface PackingListItem {
+  id: number;
   item: string;
   quantity: number;
   packed: boolean;
   packing_list: number;
+  packed_by: number;
 }
 
 interface AppUser {
@@ -40,18 +43,26 @@ const modalStyle = {
   borderRadius: 2,
 };
 
-const EditPackingListItemModal: React.FC<Props> = ({
+const EditModal: React.FC<Props> = ({
   open,
   onClose,
   packingListId,
   refreshPackingLists,
+  itemDetails,
 }) => {
-  const [itemDetails, setItemDetails] = useState<PackingListItem>({
-    item: "",
-    quantity: 1,
-    packed: false,
-    packing_list: packingListId,
-  });
+  const [item, setItem] = useState(itemDetails.item);
+  const [quantity, setQuantity] = useState(itemDetails.quantity);
+  const [packed, setPacked] = useState(itemDetails.packed);
+  const [packing_list, setPackingList] = useState(itemDetails.packing_list);
+  // const [packed_by, setPackedBy] = useState(itemDetails.packed_by);
+
+  useEffect(() => {
+    setItem(itemDetails.item);
+    setQuantity(itemDetails.quantity);
+    setPacked(itemDetails.packed);
+    setPackingList(itemDetails.packing_list);
+    // setPackedBy(itemDetails.packed_by);
+  }, [itemDetails]);
 
   const [error, setError] = useState<string>("");
   const [userData, setUserData] = useState<AppUser>();
@@ -70,34 +81,69 @@ const EditPackingListItemModal: React.FC<Props> = ({
     fetchUserData();
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value, type, checked } = e.target;
-    setItemDetails({
-      ...itemDetails,
-      [name]:
-        type === "checkbox"
-          ? checked
-          : name === "quantity"
-          ? parseInt(value, 10) || 0
-          : value,
-    });
+  const handleDelete = async () => {
+    if (itemDetails.id) {
+      try {
+        const response = await axios.delete(
+          `/delete-packing-list-item/${itemDetails.id}/`
+        );
+
+        if (response.status >= 200 && response.status < 300) {
+          refreshPackingLists();
+          onClose();
+        } else {
+          throw new Error("Failed to delete packing list item");
+        }
+      } catch (error) {
+        console.error("Error deleting packing list item:", error);
+      }
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(""); // Clear previous errors
-    console.log("Submitting item details:", itemDetails);
-    console.log("Packing list ID:", packingListId);
-    console.log("appuser:", userData);
+
+    if (quantity < 1) {
+      setError("Quantity must be at least 1");
+      return;
+    }
+
     if (!userData) {
       setError("Failed to save changes. Please try again.");
       return;
     }
+    if (itemDetails.id) {
+      // Update existing item
+      try {
+        const response = await axios.put(
+          `/edit-packing-list-item/${itemDetails.id}/`,
+          {
+            item: item,
+            quantity: quantity,
+            packed: packed,
+            packing_list: packingListId,
+            packed_by: userData?.user_id,
+          }
+        );
+        if (response.status >= 200 && response.status < 300) {
+          refreshPackingLists();
+          onClose();
+        } else {
+          throw new Error("Failed to save changes. Please try again.");
+        }
+      } catch (error) {
+        console.error("Failed to save changes:", error);
+        setError("Failed to save changes. Please try again.");
+      }
+      return;
+    }
+
     try {
       const response = await axios.post(`/add-packing-list-item/`, {
-        item: itemDetails.item,
-        quantity: itemDetails.quantity,
-        packed: itemDetails.packed,
+        item: item,
+        quantity: quantity,
+        packed: packed,
         packing_list: packingListId,
         packed_by: userData?.user_id,
       });
@@ -112,13 +158,6 @@ const EditPackingListItemModal: React.FC<Props> = ({
       setError("Failed to save changes. Please try again.");
     }
   };
-
-  useEffect(() => {
-    if (open) {
-      // Reset item details when the modal is opened
-      setItemDetails({ item: "", quantity: 1, packed: false });
-    }
-  }, [open]);
 
   if (!open) return null;
 
@@ -138,8 +177,8 @@ const EditPackingListItemModal: React.FC<Props> = ({
             type="text"
             id="item"
             name="item"
-            value={itemDetails.item}
-            onChange={handleChange}
+            value={item}
+            onChange={(e) => setItem(e.target.value)}
             placeholder="Enter item name"
           />
           <label htmlFor="quantity">Quantity:</label>
@@ -147,20 +186,21 @@ const EditPackingListItemModal: React.FC<Props> = ({
             type="number"
             id="quantity"
             name="quantity"
-            value={itemDetails.quantity.toString()}
-            onChange={handleChange}
+            value={quantity}
+            onChange={(e) => setQuantity(Number(e.target.value))}
           />
           <label htmlFor="packed">Packed:</label>
           <input
             type="checkbox"
             id="packed"
             name="packed"
-            checked={itemDetails.packed}
-            onChange={handleChange}
+            checked={packed}
+            onChange={(e) => setPacked(e.target.checked)}
           />
           <Button type="submit" sx={{ mt: 2 }}>
             Save Changes
           </Button>
+          {itemDetails.id && <Button onClick={handleDelete}>Delete</Button>}
           <Button onClick={onClose} sx={{ mt: 2 }}>
             Close
           </Button>
@@ -171,4 +211,4 @@ const EditPackingListItemModal: React.FC<Props> = ({
   );
 };
 
-export default EditPackingListItemModal;
+export default EditModal;
