@@ -2,9 +2,13 @@ import React from "react";
 import TripList from "../../components/TripList/TripList";
 import { Box, Fab, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
+import { useNavigate } from 'react-router-dom';
 
 
 const HomePage: React.FC = () => {
+
+const navigate = useNavigate();
+
   return (
     <Box sx={{ margin: "auto", width: "80%" }}>
       <Box
@@ -26,7 +30,7 @@ const HomePage: React.FC = () => {
           variant="extended"
           color="primary"
           aria-label="add"
-          href="/create/plan"
+          onClick={() => navigate('/create/plan')}
           sx={{ alignSelf: "right", zIndex: 999, backgroundColor: '#00458b' }}
         >
           <AddIcon sx={{ mr: 1 }} />
