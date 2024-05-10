@@ -10,19 +10,21 @@ const HomePage: React.FC = () => {
 const navigate = useNavigate();
 
   return (
-    <Box sx={{ margin: "auto", width: "80%" }}>
+    <Box sx={{ margin: "auto", width: "80%", paddingBottom: "4rem"}}>
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          paddingBottom: "2rem",
+          paddingTop: "1rem"
         }}
       >
         <Typography
           variant="h4"
           component="h1"
           align="left"
-          style={{ marginTop: "1rem", marginLeft: "3rem", marginBottom:"2rem"}}
+          style={{ marginTop: "1rem", marginLeft: "3rem", marginBottom:"1rem"}}
         >
           <strong>Your Upcoming Trips</strong>
         </Typography>
