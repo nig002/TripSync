@@ -40,7 +40,7 @@ export default function CreateTripPage() {
   const navigate = useNavigate();
 
   const backgroundImage =
-    "https://source.unsplash.com/random/1920x1080?landing";
+    "https://source.unsplash.com/random/1920x1080?travel";
 
   useEffect(() => {
     fetchUserId();

@@ -21,9 +21,9 @@ function App() {
     <>
       <div className="app">
         <Router>
-          <div className="header">
+          {/* <div className="header"> */}
             <Header />
-          </div>
+          {/* </div> */}
           <div className="main-content">
             <Routes>
               {!isAuthenticated ? (

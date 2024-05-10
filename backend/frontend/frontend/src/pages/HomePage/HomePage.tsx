@@ -18,9 +18,9 @@ const HomePage: React.FC = () => {
           variant="h4"
           component="h1"
           align="left"
-          style={{ marginTop: "1rem", marginLeft: "3rem" }}
+          style={{ marginTop: "1rem", marginLeft: "3rem", marginBottom:"2rem"}}
         >
-          <strong>Your upcomming trips</strong>
+          <strong>Your Upcoming Trips</strong>
         </Typography>
         <Fab
           variant="extended"

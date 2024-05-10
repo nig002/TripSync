@@ -11,6 +11,19 @@ import SignIn from "../SignIn/SignIn";
 import "./Header.css";
 import { userService } from "../../utils/userService";
 import { profilePictures } from "../../utils/constants";
+import Button from "@mui/material/Button";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import WindowIcon from "@mui/icons-material/Window";
+import Grid from "@mui/material/Grid";
+import Box from "@mui/material/Box";
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#00458b",
+    },
+  },
+});
 
 const Header: React.FC = () => {
   const { submitLogout } = useAuthFunctions();
@@ -54,64 +67,89 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="header">
-
-        { isAuthenticated ? (
-          <Link to="/" className="logo-container">
-            <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-authenticated" />
-          </Link>
-        ) : (
-          <Link to="/" className="logo-container">
-            <img src="/static/tripsyncLogo.png" alt="TripSync" className="logo-non-authenticated" />
-          </Link>
-        ) }
-      {/* Hide navbar while not authenticated */}
-      {isAuthenticated && (
-        <nav className="nav-bar">
-          <Link to="/">YOUR TRIPS</Link>
-          {/* Add more navigation links as needed */}
-        </nav>
-      )}
-
-      <div className="right-menu">
-        {isAuthenticated ? (
-          <>
-            <div className="profile-menu-container" ref={profileMenuRef}>
-              <IconButton onClick={toggleProfileMenu} className="profile-icon">
-                <Avatar
-                  alt={username}
-                  src={profilePictures[profilePicture].path}
-                />
-              </IconButton>
-              {isProfileMenuOpen && (
-                <div className="profile-menu" onClick={toggleProfileMenu}>
-                  <Link to="/profile">
-                    <button>
-                      <AccountBoxIcon className="profile-menu-icon" />
-                      Your profile
-                    </button>
-                  </Link>
-                  <Link to="/settings">
-                    <button>
-                      <SettingsIcon className="profile-menu-icon" /> Settings
-                    </button>
-                  </Link>
-                  <Link to="/">
-                    <button onClick={() => submitLogout(setAuthenticated)}>
-                      <LogoutIcon className="profile-menu-icon" /> Log Out
-                    </button>
-                  </Link>
-                </div>
-              )}
-            </div>
-          </>
-        ) : (
-          <>
-            <SignIn />
-          </>
+    <Box className="header-sticky" sx={{ display: "flex", p: 1}}>
+      <Grid container justifyContent="space-between" alignItems="center">
+        <Grid item>
+          {isAuthenticated ? (
+            <Link to="/">
+              <img
+                src="/static/tripsyncLogo.png"
+                alt="TripSync"
+                className="logo-authenticated"
+              />
+            </Link>
+          ) : (
+            <Link to="/">
+              <img
+                src="/static/tripsyncLogo.png"
+                alt="TripSync"
+                className="logo-non-authenticated"
+              />
+            </Link>
+          )}
+        </Grid>
+        {isAuthenticated && (
+          <Grid item>
+            <ThemeProvider theme={theme}>
+              <Link to="/">
+                <Button
+                  startIcon={<WindowIcon />}
+                  variant="text"
+                  color="primary"
+                  sx={{ fontSize: "18px", marginLeft: "-117px" }}
+                >
+                  Trips
+                </Button>
+              </Link>
+            </ThemeProvider>
+          </Grid>
         )}
-      </div>
-    </header>
+        <Grid item>
+          <div className="right-menu">
+            {isAuthenticated ? (
+              <>
+                <div className="profile-menu-container" ref={profileMenuRef}>
+                  <IconButton
+                    onClick={toggleProfileMenu}
+                    className="profile-icon"
+                  >
+                    <Avatar
+                      alt={username}
+                      src={profilePictures[profilePicture].path}
+                    />
+                  </IconButton>
+                  {isProfileMenuOpen && (
+                    <div className="profile-menu" onClick={toggleProfileMenu}>
+                      <Link to="/profile">
+                        <button>
+                          <AccountBoxIcon className="profile-menu-icon" />
+                          Your profile
+                        </button>
+                      </Link>
+                      <Link to="/settings">
+                        <button>
+                          <SettingsIcon className="profile-menu-icon" />{" "}
+                          Settings
+                        </button>
+                      </Link>
+                      <Link to="/">
+                        <button onClick={() => submitLogout(setAuthenticated)}>
+                          <LogoutIcon className="profile-menu-icon" /> Log Out
+                        </button>
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                <SignIn />
+              </>
+            )}
+          </div>
+        </Grid>
+      </Grid>
+    </Box>
   );
 };
 
