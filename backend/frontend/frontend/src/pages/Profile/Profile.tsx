@@ -3,13 +3,13 @@ import EditProfileModal from "../../components/EditProfile/EditProfile";
 import TripList from "../../components/TripList/TripList";
 import { Avatar } from "@mui/material";
 import { userService } from "../../utils/userService";
-import { ProfilePicture, profilePictures } from "../../utils/constants";
+import {profilePictures } from "../../utils/constants";
 import { useAuthFunctions } from "../../utils/authentication_utils";
 import { Button } from "@mui/material";
 import "./Profile.css";
 
 import { ThemeProvider } from "@mui/material/styles";
-import buttonTheme from "../../themes/buttonTheme";
+import { buttonTheme } from "../../themes/customTheme";
 
 const ProfilePage: React.FC = () => {
   const { isAuthenticated } = useAuthFunctions();
@@ -55,7 +55,7 @@ const ProfilePage: React.FC = () => {
           <p>{username}</p>
           <p>{email}</p>
         </div>
-        <ThemeProvider theme={buttonTheme}>
+        <ThemeProvider theme={ buttonTheme }>
           <Button
             variant="contained"
             color="primary"

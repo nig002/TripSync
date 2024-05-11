@@ -1,5 +1,6 @@
 import React from "react";
-import buttonTheme from "../../themes/buttonTheme";
+import { buttonTheme } from "../../themes/customTheme";
+
 import {
   Avatar,
   Box,

@@ -108,13 +108,13 @@ const TripMenu: React.FC<TripMenuProps> = ({
               selectedDate?.id === calendarDate.id ? "day-item-selected" : ""
             }`}
           >
-              <Typography variant="h6" color="text.primary">{calendarDate.title}</Typography>
-              <Typography variant="h6" color="text.primary">{calendarDate.date}</Typography>
+            <Typography variant="h6" color="text.primary">{calendarDate.title}</Typography>
+            <Typography variant="h6" color="text.primary">{calendarDate.date}</Typography>
           </div>
         ))
       : showResetOption && (
           <div>
-            <Typography variant="h6" color="text.primary">
+            <Typography variant="h6">
               No calendar not found in our database for this trip. Do you want
               to reset your calendar?
             </Typography>

@@ -3,7 +3,8 @@ import axios from "axios";
 import "./CalendarInfo.css"; // Import the CSS file
 import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
 import { CalendarDate, CalendarDateItem } from "../../utils/constants";
-import { Typography } from '@mui/material';
+import { ThemeProvider, Typography } from "@mui/material";
+import { typographyTheme } from "../../themes/customTheme";
 
 interface CalendarInfoProps {
   planId: number;
@@ -91,57 +92,63 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
   };
 
   return (
-    <div className="calendar-container">
-      <div className="details-panel">
-        {selectedDate && (
-          <div>
-            <Typography variant="h4" color="primary">
-              {selectedDate.title} - {selectedDate.date}
-            </Typography>
-            <Typography color="primary">{selectedDate.description}</Typography>
+    <ThemeProvider theme={typographyTheme}>
+      <div className="calendar-container">
+        <div className="details-panel">
+          {selectedDate && (
             <div>
-              {selectedDate.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="calendarItemTile"
-                  onClick={() => {
-                    handleOpenEditModal();
-                    setCurrentItem(item);
-                  }}
-                >
-                  <Typography variant="h4" color="primary">{item.title}</Typography>
-                  <Typography color="primary">{item.description}</Typography>
-                  <Typography color="primary">
-                    Time: {formatTime(item.time_from)} -{" "}
-                    {formatTime(item.time_to)}
-                  </Typography>
-                </div>
-              ))}
-            </div>
+              <Typography variant="h4" color="primary">
+                {selectedDate.title} - {selectedDate.date}
+              </Typography>
+              <Typography color="primary">
+                {selectedDate.description}
+              </Typography>
+              <div>
+                {selectedDate.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="calendarItemTile"
+                    onClick={() => {
+                      handleOpenEditModal();
+                      setCurrentItem(item);
+                    }}
+                  >
+                    <Typography variant="h4" color="primary">
+                      {item.title}
+                    </Typography>
+                    <Typography color="primary">{item.description}</Typography>
+                    <Typography color="primary">
+                      Time: {formatTime(item.time_from)} -{" "}
+                      {formatTime(item.time_to)}
+                    </Typography>
+                  </div>
+                ))}
+              </div>
 
-            <button onClick={handleOpenEditModal}>+</button>
-            <AddCalendarItemModal
-              open={isEditModalOpen}
-              onClose={() => {
-                handleCloseEditModal();
-                setCurrentItem(null);
-              }}
-              dateID={selectedDate?.id || -1}
-              fetchCalendarItems={fetchCalendarItems}
-              eventDetails={
-                currentItem || {
-                  title: "",
-                  time_from: "",
-                  time_to: "",
-                  description: "",
-                  id: null,
+              <button onClick={handleOpenEditModal}>+</button>
+              <AddCalendarItemModal
+                open={isEditModalOpen}
+                onClose={() => {
+                  handleCloseEditModal();
+                  setCurrentItem(null);
+                }}
+                dateID={selectedDate?.id || -1}
+                fetchCalendarItems={fetchCalendarItems}
+                eventDetails={
+                  currentItem || {
+                    title: "",
+                    time_from: "",
+                    time_to: "",
+                    description: "",
+                    id: null,
+                  }
                 }
-              }
-            />
-          </div>
-        )}
+              />
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </ThemeProvider>
   );
 };
 

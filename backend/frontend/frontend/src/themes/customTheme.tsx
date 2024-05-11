@@ -1,6 +1,6 @@
 import { createTheme } from "@mui/material/styles";
 
-const buttonTheme = createTheme({
+export const buttonTheme = createTheme({
   palette: {
     primary: {
       main: "#00458b", // Deep blue
@@ -21,4 +21,14 @@ const buttonTheme = createTheme({
   },
 });
 
-export default buttonTheme;
+export const typographyTheme  = createTheme({
+  palette: {
+    primary: {
+      main: "#00458b", // Deep blue
+      light: "#a8d4ff",
+    },
+    secondary: {
+      main: "#deae68", // Gold
+    },
+  },
+});
