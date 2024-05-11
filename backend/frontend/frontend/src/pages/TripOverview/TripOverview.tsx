@@ -18,7 +18,7 @@ const Calendar: React.FC = () => {
         xs={12}
         sm={3}
         md={3}
-        lg={2}
+        lg={1.4}
         sx={{
           display: "flex",
           flexDirection: "column",
@@ -27,7 +27,7 @@ const Calendar: React.FC = () => {
           borderColor: "divider",
           alignItems: "start",
           pt: 4,
-          px: 10,
+          px: 0,
           gap: 4,
         }}
       >
@@ -51,7 +51,7 @@ const Calendar: React.FC = () => {
           backgroundColor: "background.default",
           alignItems: "start",
           pt: 4,
-          px: 10,
+          px: 18,
           gap: 4,
         }}
       >
@@ -61,8 +61,8 @@ const Calendar: React.FC = () => {
           setSelectedDate={setSelectedDate}
         />
       </Grid>
-      {/* Section for displaying Budget / Packing list */}
 
+      {/* Section for displaying Budget / Packing list */}
       <Grid
         item
         xs={12}
@@ -82,7 +82,6 @@ const Calendar: React.FC = () => {
         }}
       >
         {/* Budget / Packing list components go here */}
-
       </Grid>
     </Grid>
   );
