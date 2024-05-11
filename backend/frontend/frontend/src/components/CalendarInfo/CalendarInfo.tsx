@@ -3,6 +3,7 @@ import axios from "axios";
 import "./CalendarInfo.css"; // Import the CSS file
 import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
 import { CalendarDate, CalendarDateItem } from "../../utils/constants";
+import { Typography } from '@mui/material';
 
 interface CalendarInfoProps {
   planId: number;
@@ -21,7 +22,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
   const [showResetOption, setShowResetOption] = useState(false);
 
   if (!planId) {
-    return <p>Error: No plan ID provided.</p>;
+    return <Typography color="primary">Error: No plan ID provided.</Typography>; // Replace <p> with <Typography>
   }
 
   const fetchCalendarItems = async () => {
@@ -94,10 +95,10 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
       <div className="details-panel">
         {selectedDate && (
           <div>
-            <h3>
+            <Typography variant="h4" color="primary">
               {selectedDate.title} - {selectedDate.date}
-            </h3>
-            <p>{selectedDate.description}</p>
+            </Typography>
+            <Typography color="primary">{selectedDate.description}</Typography>
             <div>
               {selectedDate.items.map((item) => (
                 <div
@@ -108,12 +109,12 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                     setCurrentItem(item);
                   }}
                 >
-                  <h4>{item.title}</h4>
-                  <p>{item.description}</p>
-                  <p>
+                  <Typography variant="h4" color="primary">{item.title}</Typography>
+                  <Typography color="primary">{item.description}</Typography>
+                  <Typography color="primary">
                     Time: {formatTime(item.time_from)} -{" "}
                     {formatTime(item.time_to)}
-                  </p>
+                  </Typography>
                 </div>
               ))}
             </div>

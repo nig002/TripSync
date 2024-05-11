@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { CalendarDate } from "../../utils/constants";
 import axios from "axios";
 import { Box } from "@mui/material";
+import { Typography } from "@mui/material";
 
 interface TripMenuProps {
   planId: number;
@@ -98,29 +99,29 @@ const TripMenu: React.FC<TripMenuProps> = ({
 
   return (
     <Box>
-      {calendarDates.length > 0
-        ? calendarDates.map((calendarDate, index) => (
-            <div
-              key={index}
-              onClick={() => setSelectedDate(calendarDate)}
-              className={`day-item ${
-                selectedDate?.id === calendarDate.id ? "day-item-selected" : ""
-              }`}
-            >
-              <h4>{calendarDate.title}</h4>
-              <h4>{calendarDate.date}</h4>
-            </div>
-          ))
-        : showResetOption && (
-            <div>
-              <h4>
-                No calendar not found in our database for this trip. Do you want
-                to reset your calendar?
-              </h4>
-              <button onClick={resetCalendar}>Reset calendar</button>
-            </div>
-          )}
-    </Box>
+    {calendarDates.length > 0
+      ? calendarDates.map((calendarDate, index) => (
+          <div
+            key={index}
+            onClick={() => setSelectedDate(calendarDate)}
+            className={`day-item ${
+              selectedDate?.id === calendarDate.id ? "day-item-selected" : ""
+            }`}
+          >
+              <Typography variant="h6" color="text.primary">{calendarDate.title}</Typography>
+              <Typography variant="h6" color="text.primary">{calendarDate.date}</Typography>
+          </div>
+        ))
+      : showResetOption && (
+          <div>
+            <Typography variant="h6" color="text.primary">
+              No calendar not found in our database for this trip. Do you want
+              to reset your calendar?
+            </Typography>
+            <button onClick={resetCalendar}>Reset calendar</button>
+          </div>
+        )}
+  </Box>
   );
 };
 

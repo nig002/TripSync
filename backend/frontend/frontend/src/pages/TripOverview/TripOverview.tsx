@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./TripOverview.css";
+// import "./TripOverview.css";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
 import TripMenu from "../../components/TripMenu/TripMenu";
 import { CalendarDate } from "../../utils/constants";
@@ -20,16 +20,17 @@ const TripPage: React.FC = () => {
   };
 
   return (
-    <Grid container sx={{ height: "100vh" }}>
+    <Grid container sx={{ height: "calc(100vh - 53.5px)" }}>
       {/* Section for the Menu */}
       <Grid
         item
         xs={12}
-        sm={3}
-        md={3}
+        sm={1.9}
+        md={1.4}
         lg={1.4}
         sx={{
           display: "flex",
+          height: "100%", 
           flexDirection: "column",
           backgroundColor: "background.paper",
           borderRight: "1px solid",
@@ -73,6 +74,7 @@ const TripPage: React.FC = () => {
         lg={6}
         sx={{
           display: "flex",
+          height: "100%", 
           flexDirection: "column",
           backgroundColor: "background.default",
           alignItems: "start",
@@ -92,16 +94,18 @@ const TripPage: React.FC = () => {
       <Grid
         item
         xs={12}
-        sm={3}
-        md={3}
-        lg={4}
+        sm={4.1}
+        md={4.6}
+        lg={4.6}
         sx={{
+          height: "100%", 
           display: "flex",
           flexDirection: "column",
           backgroundColor: "background.paper",
           borderLeft: "1px solid",
           borderColor: "divider",
           alignItems: "start",
+          boxSizing: "border-box",
         }}
       >
         <TabContext value={tab}>
@@ -122,7 +126,7 @@ const TripPage: React.FC = () => {
           </TabPanel>
           <TabPanel value="2">
             {/* Budget / Packing list components go here */}
-            <Typography>Packing list</Typography>
+            <Typography color="primary">Packing list</Typography>
           </TabPanel>
         </TabContext>
       </Grid>
