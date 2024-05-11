@@ -32,3 +32,29 @@ export const typographyTheme  = createTheme({
     },
   },
 });
+
+export const tabTheme = createTheme({
+  components: {
+    MuiTabs: {
+      styleOverrides: {
+        indicator: {
+          backgroundColor: '#deae68',
+          height: '4px',
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          transition: 'color 0.3s, background-color 0.3s', // Add this line
+          '&.Mui-selected': {
+            color: '#deae68',
+            backgroundColor: '#00458b',
+            borderRadius: '4px 4px 0 0', // Add this line
+          },
+        },
+      },
+    },
+  },
+});
+

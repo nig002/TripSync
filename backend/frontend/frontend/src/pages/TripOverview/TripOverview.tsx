@@ -7,7 +7,7 @@ import { Grid, AppBar, Tab, Typography } from "@mui/material";
 import { TabContext, TabList, TabPanel } from "@mui/lab";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
-import { typographyTheme } from "../../themes/customTheme";
+import { typographyTheme, tabTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import ChecklistIcon from '@mui/icons-material/Checklist';
 
@@ -140,18 +140,14 @@ const TripPage: React.FC = () => {
                 width: "100%",
               }}
             >
+            <ThemeProvider theme={tabTheme}>
               <TabList
                 onChange={handleChangeTab}
-                indicatorColor="secondary"
+                
                 textColor="primary"
                 variant="fullWidth"
                 aria-label="tabs"
               >
-                <Tab
-                  icon={<AttachMoneyIcon />}
-                  label={<span style={{ fontWeight: "bold" }}>Budget</span>}
-                  value="1"
-                />
                 <Tab
                   icon={<ChecklistIcon />}
                   label={
@@ -159,7 +155,13 @@ const TripPage: React.FC = () => {
                   }
                   value="2"
                 />
+                <Tab
+                  icon={<AttachMoneyIcon />}
+                  label={<span style={{ fontWeight: "bold" }}>Budget</span>}
+                  value="1"
+                />
               </TabList>
+  </ThemeProvider>
             </AppBar>
             <TabPanel value="1">
               <BudgetOverview />
