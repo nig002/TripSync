@@ -3,12 +3,21 @@ import "./TripOverview.css";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
 import TripMenu from "../../components/TripMenu/TripMenu";
 import { CalendarDate } from "../../utils/constants";
-import { useParams } from "react-router-dom";
-import { Grid, Box } from "@mui/material";
+import { Grid, Box, AppBar, Tab, Typography } from "@mui/material";
+import { TabContext, TabList, TabPanel } from "@mui/lab";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import LuggageIcon from "@mui/icons-material/Luggage";
+import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
 
-const Calendar: React.FC = () => {
+const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
+
+  const [tab, setTab] = useState("1");
+
+  const handleChangeTab = (event: React.SyntheticEvent, newValue: string) => {
+    setTab(newValue);
+  };
 
   return (
     <Grid container sx={{ height: "100vh" }}>
@@ -25,27 +34,27 @@ const Calendar: React.FC = () => {
           backgroundColor: "background.paper",
           borderRight: "1px solid",
           borderColor: "divider",
-          alignItems: "start",
+          alignItems: "center",
           pt: 4,
           px: 0,
           gap: 4,
-          overflowY: "auto", // Add this line
-          maxHeight: "100vh", // Add this line
-          '&::-webkit-scrollbar': {
-            width: '0.4em'
+          overflowY: "auto",
+          maxHeight: "100vh",
+          "&::-webkit-scrollbar": {
+            width: "0.4em",
           },
-          '&::-webkit-scrollbar-track': {
-            '-webkit-box-shadow': 'inset 0 0 6px rgba(0,0,0,0.00)'
+          "&::-webkit-scrollbar-track": {
+            "-webkit-box-shadow": "inset 0 0 6px rgba(0,0,0,0.00)",
           },
-          '&::-webkit-scrollbar-thumb': {
-            backgroundColor: 'rgba(0,0,0,.1)',
-            outline: '1px solid slategrey'
+          "&::-webkit-scrollbar-thumb": {
+            backgroundColor: "rgba(0,0,0,.1)",
+            outline: "1px solid slategrey",
           },
-          '&:hover': {
-            '&::-webkit-scrollbar-thumb': {
-              backgroundColor: 'rgba(0,0,0,.4)',
-            }
-          }
+          "&:hover": {
+            "&::-webkit-scrollbar-thumb": {
+              backgroundColor: "rgba(0,0,0,.4)",
+            },
+          },
         }}
       >
         <TripMenu
@@ -93,15 +102,32 @@ const Calendar: React.FC = () => {
           borderLeft: "1px solid",
           borderColor: "divider",
           alignItems: "start",
-          pt: 4,
-          px: 10,
-          gap: 4,
         }}
       >
-        {/* Budget / Packing list components go here */}
+        <TabContext value={tab}>
+          <AppBar position="static" color="default">
+            <TabList
+              onChange={handleChangeTab}
+              indicatorColor="primary"
+              textColor="primary"
+              variant="fullWidth"
+              aria-label="tabs"
+            >
+              <Tab icon={<AttachMoneyIcon />} label="Budget" value="1" />
+              <Tab icon={<LuggageIcon />} label="Packing list" value="2" />
+            </TabList>
+          </AppBar>
+          <TabPanel value="1">
+            <BudgetOverview />
+          </TabPanel>
+          <TabPanel value="2">
+            {/* Budget / Packing list components go here */}
+            <Typography>Packing list</Typography>
+          </TabPanel>
+        </TabContext>
       </Grid>
     </Grid>
   );
 };
 
-export default Calendar;
+export default TripPage;
