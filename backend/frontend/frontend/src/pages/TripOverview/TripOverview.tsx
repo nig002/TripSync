@@ -104,7 +104,7 @@ const TripPage: React.FC = () => {
           backgroundColor: "background.paper",
           borderLeft: "1px solid",
           borderColor: "divider",
-          alignItems: "start",
+          alignItems: "center",
           boxSizing: "border-box",
         }}
       >
