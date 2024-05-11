@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import Modal from "@mui/material/Modal";
 import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { Alert, Avatar, TextField } from "@mui/material";
 import ProfilePictureModal from "../ProfilePicture/ProfilePicture";
 import { userService } from "../../utils/userService";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
 import "./EditProfile.css";
+import EditIcon from "@mui/icons-material/Edit";
+import IconButton from '@mui/material/IconButton';
 
 const modalStyle = {
   position: "absolute" as "absolute",
@@ -30,10 +31,13 @@ const EditProfileModal = ({
   onClose: () => void;
   userProfile: any;
 }) => {
-  const [profilePicture, setProfilePicture] = useState(userProfile.profilePicture);
+  const [profilePicture, setProfilePicture] = useState(
+    userProfile.profilePicture
+  );
   const [email, setEmail] = useState(userProfile.email);
   const [username, setUsername] = useState(userProfile.username);
-  const [isProfilePictureModalOpen, setProfilePictureModalOpen] = useState(false);
+  const [isProfilePictureModalOpen, setProfilePictureModalOpen] =
+    useState(false);
 
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -77,36 +81,36 @@ const EditProfileModal = ({
     <>
       <Modal open={open} onClose={handleClose}>
         <Box sx={modalStyle}>
-          <Typography
-            variant="h6"
-            component="h2"
-            sx={{ color: "#00458b", textAlign: "center" }}
-          >
-            Edit Profile
-          </Typography>
           <form className="modal-form" onSubmit={handleSaveChanges}>
-            <Avatar
-              className="profile-icon"
-              onClick={handleProfilePictureClick}
-              alt={username}
-              src={profilePictures[profilePicture].path}
-              sx={{
-                width: 100,
-                height: 100,
-                cursor: "pointer",
-                alignSelf: "center",
-              }}
-            />
-            {/* <TextField
-              type="email"
-              id="email"
-              label="Email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              fullWidth
-              margin="normal"
-            /> */}
+            <Box sx={{ position: "relative", display: "inline-flex" }}>
+              <Avatar
+                className="profile-icon"
+                onClick={handleProfilePictureClick}
+                alt={username}
+                src={profilePictures[profilePicture].path}
+                sx={{
+                  width: 100,
+                  height: 100,
+                  left: 118,
+                  cursor: "pointer",
+                  alignSelf: "center",
+                }}
+              />
+              <IconButton
+                sx={{
+                  position: "absolute",
+                  bottom: 0,
+                  right: 31,
+                  backgroundColor: "white",
+                  "&:hover": {
+                    backgroundColor: "white",
+                  },
+                }}
+                onClick={handleProfilePictureClick}
+              >
+                <EditIcon />
+              </IconButton>
+            </Box>
             <TextField
               type="text"
               id="username"
@@ -119,8 +123,7 @@ const EditProfileModal = ({
             />
 
             {saveError && <Alert severity="error">{saveError}</Alert>}
-
-            <Button type="submit" variant="contained" color="primary">
+            <Button type="submit" variant="contained">
               Save Changes
             </Button>
           </form>

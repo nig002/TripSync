@@ -116,7 +116,7 @@ export default function CreateTripPage() {
       />
       {isAuthenticated && (
         <Paper elevation={24} square={false} sx={style}>
-          <h1>Plan a new trip</h1>
+          <h1>Plan a New Trip</h1>
           <p>Fill out the fields below to start planning a new trip.</p>
           <Box
             component="form"

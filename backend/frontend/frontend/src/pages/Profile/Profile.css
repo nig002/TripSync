@@ -23,8 +23,10 @@
     background-color: #00458b;
     color: #ffffff;
     width: 400px;
+    padding-top: 20px;
     height: fit-content;
     border-radius: 10px;
+    padding-bottom: 10px;
 }
 
 .profile-header p {
@@ -34,12 +36,6 @@
     margin-top: 0.5rem;
     margin-bottom: 0.7rem;
     color: #ffffff;
-}
-
-.profile-icon {
-    background: none;
-    border: none;
-    cursor: default;
 }
 
 .trips-section {

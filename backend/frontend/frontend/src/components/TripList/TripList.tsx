@@ -117,58 +117,54 @@ export default function TripList() {
         justifyContent="center"
         sx={{ flexWrap: "wrap" }}
       >
-        {/* Create Plan Button */}
-        <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            // minWidth: 450,
-            width: 384,
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <ImageButton
-            focusRipple
-            key="create-trip"
-            style={{
-              width: 500,
-              height: 270.767,
-              borderRadius: "4px", // Rounded corners for the image button
-              overflow: "hidden", // Ensures the background image respects the border radius
-            }}
-            onClick={() => navigate("/create/plan")}
-          >
-            <ImageSrc
-              style={{
-                backgroundImage: `url('https://cdn1.vectorstock.com/i/1000x1000/22/60/travel-and-tour-seamless-pattern-background-vector-31882260.jpg')`,
-              }}
-            />
-            <ImageBackdrop className="MuiImageBackdrop-root" />
-            <Image>
-              <Typography
-                component="span"
-                variant="h5"
-                color="inherit"
-                sx={{
-                  position: "relative",
-                  p: 2,
-                  pt: 2,
-                  pb: (theme) => `calc(${theme.spacing(1)} + 6px)`,
-                }}
-              >
-                Create Trip
-                {/* <AddRoundedIcon sx={{ fontSize: 30, color: "inherit", mr: 1 }} />  */}
-                <ImageMarked className="MuiImageMarked-root" />
-              </Typography>
-            </Image>
-          </ImageButton>
-        </Box>
-
         {plans.length === 0 ? (
-          <Typography variant="body1" sx={{ marginTop: "0.5em" }}>
-            You have no plans yet.
-          </Typography>
+          <>
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                width: 384,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <ImageButton
+                focusRipple
+                key="create-trip"
+                style={{
+                  width: 500,
+                  height: 270.767,
+                  borderRadius: "4px", // Rounded corners for the image button
+                  overflow: "hidden", // Ensures the background image respects the border radius
+                }}
+                onClick={() => navigate("/create/plan")}
+              >
+                <ImageSrc
+                  style={{
+                    backgroundImage: `url('https://cdn1.vectorstock.com/i/1000x1000/22/60/travel-and-tour-seamless-pattern-background-vector-31882260.jpg')`,
+                  }}
+                />
+                <ImageBackdrop className="MuiImageBackdrop-root" />
+                <Image>
+                  <Typography
+                    component="span"
+                    variant="h5"
+                    color="inherit"
+                    sx={{
+                      position: "relative",
+                      p: 2,
+                      pt: 2,
+                      pb: (theme) => `calc(${theme.spacing(1)} + 6px)`,
+                    }}
+                  >
+                    Create Trip
+                    {/* <AddRoundedIcon sx={{ fontSize: 30, color: "inherit", mr: 1 }} />  */}
+                    <ImageMarked className="MuiImageMarked-root" />
+                  </Typography>
+                </Image>
+              </ImageButton>
+            </Box>
+          </>
         ) : (
           plans
             .sort(

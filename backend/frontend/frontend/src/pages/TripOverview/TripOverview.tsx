@@ -61,8 +61,8 @@ const Calendar: React.FC = () => {
           setSelectedDate={setSelectedDate}
         />
       </Grid>
-
       {/* Section for displaying Budget / Packing list */}
+
       <Grid
         item
         xs={12}
@@ -82,6 +82,7 @@ const Calendar: React.FC = () => {
         }}
       >
         {/* Budget / Packing list components go here */}
+
       </Grid>
     </Grid>
   );

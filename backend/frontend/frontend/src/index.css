@@ -23,7 +23,7 @@ body {
 }
 
 /* CSS */
-button{
+/* button{
   background-color: #00458b;
   border-color: #00458b;
   border: 1px solid #164e87;
@@ -41,21 +41,21 @@ button{
   -webkit-user-select: none;
   touch-action: manipulation;
   white-space: nowrap;
-}
+} */
 
-button:disabled {
+/* button:disabled {
   cursor: default;
   opacity: .3;
-}
+} */
 
-button:hover {
-  background-color: #003a75;
+/* button:hover { */
+  /* background-color: #003a75;
   border-color: #003a75;
   text-decoration: none;
   filter: brightness(0.9);
-}
+} */
 
-button:active {
+/* button:active {
   background-color: #003a75;
   border-color: #003a75;
   border-color: #00458b;
@@ -64,6 +64,6 @@ button:active {
 
 button:focus {
   /* box-shadow: rgba(131, 192, 253, 0.5) 0 0 0 3px; */
-  outline: none;
-}
+  /* outline: none; */
+/* /* } * */
 

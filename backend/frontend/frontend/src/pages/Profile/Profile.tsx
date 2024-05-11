@@ -5,7 +5,11 @@ import { Avatar } from "@mui/material";
 import { userService } from "../../utils/userService";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
 import { useAuthFunctions } from "../../utils/authentication_utils";
+import { Button } from "@mui/material";
 import "./Profile.css";
+
+import { ThemeProvider } from "@mui/material/styles";
+import buttonTheme from "../../themes/buttonTheme";
 
 const ProfilePage: React.FC = () => {
   const { isAuthenticated } = useAuthFunctions();
@@ -51,7 +55,15 @@ const ProfilePage: React.FC = () => {
           <p>{username}</p>
           <p>{email}</p>
         </div>
-        <button onClick={handleOpenEditModal}>Edit Profile</button>
+        <ThemeProvider theme={buttonTheme}>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleOpenEditModal}
+          >
+            Edit Profile
+          </Button>
+        </ThemeProvider>
         <EditProfileModal
           open={isEditModalOpen}
           onClose={handleCloseEditModal}

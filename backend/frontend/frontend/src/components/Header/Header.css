@@ -13,13 +13,14 @@
   z-index: 1000; /* High z-index to ensure the header stays above other content */
   background-color: white; /* Optional: ensures header is not transparent */
   width: 100%;
-  padding: 10px; /*Adjust this value to change the padding */
+  /* padding: 2px; Adjust this value to change the padding */
 }
 
 .logo-authenticated {
   transform: scale(0.7);
   height: 3rem;
-  margin-left: -1.5rem;
+  margin-top: 0.3rem;
+  margin-left: -0.7rem;
 } 
 
 
@@ -27,37 +28,28 @@
   transform: scale(1.2);
   height: 5em;
   padding: 1.5em;
+  margin-left: 0.9rem;
 }
 
 .right-menu {
   display: flex;
   align-items: center;
   margin-top: 0.1rem;
-  margin-right: 0.5rem;
-}
-
-.profile-icon {
-  background: none;
-  border: none;
-  cursor: pointer;
-  margin-top: 2.0rem;
+  margin-right: 1.8rem;
 }
 
 /* Profile menu */
 .profile-menu-container {
   position: relative;
-  /* margin-top: -38px; */
 }
 
 .profile-menu {
   position: absolute;
   right: 0;
-  background-color: #ffffff;
-  border: 0px solid #deae68;
   border-radius: 20px;
-  padding: 0.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  z-index: 1000;
+  padding: 1.4rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
   vertical-align: middle; 
   margin-top: 0.5rem;
 }
@@ -80,10 +72,5 @@
 .profile-menu-icon {
   margin-right: 1rem;
   margin-block: 0.5rem;
-  margin-left: 0.5rem;
-  scale: 1.1;
-}
-
-.profile-menu button:hover {
-  background-color: #fefefe;
+  scale: 1.2;
 }
