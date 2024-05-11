@@ -24,6 +24,7 @@ const HomePage: React.FC = () => {
           variant="h4"
           component="h1"
           align="left"
+          color="primary"
           style={{
             marginTop: "1rem",
             marginLeft: "3rem",
