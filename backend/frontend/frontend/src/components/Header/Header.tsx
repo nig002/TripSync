@@ -109,8 +109,8 @@ const Header: React.FC = () => {
                   color="primary"
                   sx={{
                     fontSize: "18px",
-                    marginLeft: "-117px",
-                    marginTop: "6px",
+                    marginLeft: "-107px",
+                    marginTop: "10px",
                   }}
                 >
                   Trips
