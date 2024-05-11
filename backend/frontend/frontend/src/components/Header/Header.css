@@ -13,7 +13,6 @@
   z-index: 1000; /* High z-index to ensure the header stays above other content */
   background-color: white; /* Optional: ensures header is not transparent */
   width: 100%;
-  /* padding: 2px; Adjust this value to change the padding */
 }
 
 .logo-authenticated {

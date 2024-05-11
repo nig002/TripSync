@@ -30,7 +30,7 @@ const TripPage: React.FC = () => {
         lg={1.4}
         sx={{
           display: "flex",
-          height: "100%", 
+          height: "100%",
           flexDirection: "column",
           backgroundColor: "background.paper",
           borderRight: "1px solid",
@@ -74,7 +74,7 @@ const TripPage: React.FC = () => {
         lg={6}
         sx={{
           display: "flex",
-          height: "100%", 
+          height: "100%",
           flexDirection: "column",
           backgroundColor: "background.default",
           alignItems: "start",
@@ -98,7 +98,7 @@ const TripPage: React.FC = () => {
         md={4.6}
         lg={4.6}
         sx={{
-          height: "100%", 
+          height: "100%",
           display: "flex",
           flexDirection: "column",
           backgroundColor: "background.paper",
@@ -126,7 +126,16 @@ const TripPage: React.FC = () => {
         }}
       >
         <TabContext value={tab}>
-          <AppBar position="static" color="default">
+          <AppBar
+            position="sticky"
+            color="default"
+            sx={{
+              top: 0,
+              zIndex: 1000,
+              backgroundColor: "white",
+              width: "100%",
+            }}
+          >
             <TabList
               onChange={handleChangeTab}
               indicatorColor="primary"
