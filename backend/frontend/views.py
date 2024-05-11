@@ -9,7 +9,7 @@ from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
 from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer
 from rest_framework.permissions import IsAuthenticated
 from datetime import date, timedelta
 
@@ -274,3 +274,11 @@ class PackingListItemDeleteView(generics.DestroyAPIView):
 
     def delete(self, request, *args, **kwargs):
         return self.destroy(request, *args, **kwargs)
+    
+
+    
+class UserDetailView(generics.RetrieveAPIView):
+    queryset = get_user_model().objects.all()
+    serializer_class = UserDetailSerializer
+    lookup_field = 'user_id'
+    lookup_url_kwarg = 'user_id'

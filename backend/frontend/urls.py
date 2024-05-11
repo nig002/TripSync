@@ -44,6 +44,9 @@ urlpatterns = [
 
     path('delete-packing-list-item/<int:item_id>/', views.PackingListItemDeleteView.as_view(), name='delete-packing-list-item'),
 
+
+    path('user/<int:user_id>/', views.UserDetailView.as_view(), name='user-detail'),
+
     
 
 ]

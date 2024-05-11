@@ -21,6 +21,13 @@ interface PackingListItem {
   packed: boolean;
 }
 
+interface AppUser {
+  user_id: number;
+  username: string;
+  email: string;
+  picture_index: number;
+}
+
 const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [packingLists, setPackingLists] = useState<PackingList[]>([]);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
@@ -28,6 +35,22 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [profilePicture, setProfilePicture] = useState(0);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const [testUser, setTestUser] = useState<AppUser | null>(null);
+
+  // set test user to see if it works
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const data = await userService.getUserInfoById(2);
+        setTestUser(data.user);
+        console.log("DEBUG TEST USER DATA: Test user:", data);
+      } catch (error) {
+        // Handle error
+      }
+    };
+
+    fetchUserData();
+  }, []);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -89,16 +112,26 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                   setCurrentItem(item);
                 }}
               >
-                <Avatar
-                  className="profile-icon"
-                  alt={username}
-                  src={profilePictures[profilePicture].path}
-                  sx={{ width: 170, height: 170 }}
-                  title={username}
-                />
-                <h4>
-                  {item.item} x{item.quantity}
-                </h4>
+                {/* flex style for div */}
+
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <h4>
+                    {item.item} x{item.quantity}
+                  </h4>
+                  <Avatar
+                    className="profile-icon"
+                    alt={username}
+                    src={profilePictures[profilePicture].path}
+                    sx={{ width: 50, height: 50 }}
+                    title={username}
+                  />
+                </div>
               </div>
             ))
           ) : (

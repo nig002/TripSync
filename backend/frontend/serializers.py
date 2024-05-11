@@ -88,3 +88,8 @@ class PackingListSerializer(serializers.ModelSerializer):
     class Meta:
         model = PackingList
         fields = ['id', 'plan', 'owner', 'name', 'private', 'items']
+
+class UserDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserModel
+        fields = ['user_id', 'email', 'username', 'picture_index']

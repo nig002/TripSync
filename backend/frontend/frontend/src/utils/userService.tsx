@@ -41,9 +41,21 @@ const getUserData = async () => {
       throw error;
     }
   };
+
+
+  const getUserInfoById = async (userId: number) => {
+    try {
+      const response = await axios.get(`${USER_ENDPOINT}/${userId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      throw error;
+    }
+  }
   
   export const userService = {
     getUserData,
     updateUserData,
     updateUserProfilePicture,
+    getUserInfoById,
   };
