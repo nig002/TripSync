@@ -76,8 +76,14 @@ class CalendarDateItemSerializer(serializers.ModelSerializer):
         fields = ['id', 'calendar_date', 'title', 'description', 'time_from', 'time_to']
 
 
+class UserDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserModel
+        fields = ['user_id', 'email', 'username', 'picture_index']
+
 
 class PackingListItemSerializer(serializers.ModelSerializer):
+    packed_by = UserDetailSerializer(read_only=True)
     class Meta:
         model = PackingListItem
         fields = ['id', 'item', 'quantity', 'packed', 'packing_list', 'packed_by']
@@ -88,8 +94,3 @@ class PackingListSerializer(serializers.ModelSerializer):
     class Meta:
         model = PackingList
         fields = ['id', 'plan', 'owner', 'name', 'private', 'items']
-
-class UserDetailSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = UserModel
-        fields = ['user_id', 'email', 'username', 'picture_index']

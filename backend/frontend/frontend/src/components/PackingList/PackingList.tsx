@@ -19,6 +19,7 @@ interface PackingListItem {
   item: string;
   quantity: number;
   packed: boolean;
+  packed_by: AppUser;
 }
 
 interface AppUser {
@@ -43,7 +44,6 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
       try {
         const data = await userService.getUserInfoById(2);
         setTestUser(data.user);
-        console.log("DEBUG TEST USER DATA: Test user:", data);
       } catch (error) {
         // Handle error
       }
@@ -89,7 +89,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
         },
       });
       const lists = response.data;
-      console.log("Packing lists:", lists);
+      console.log("DEBUG PACKLIST: Packing lists:", lists);
       setPackingLists(response.data);
     } catch (error) {
       console.error("Failed to fetch packing lists:", error);
@@ -112,8 +112,6 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                   setCurrentItem(item);
                 }}
               >
-                {/* flex style for div */}
-
                 <div
                   style={{
                     display: "flex",
@@ -126,10 +124,10 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                   </h4>
                   <Avatar
                     className="profile-icon"
-                    alt={username}
-                    src={profilePictures[profilePicture].path}
+                    alt={item.packed_by.username}
+                    src={profilePictures[item.packed_by.picture_index].path}
                     sx={{ width: 50, height: 50 }}
-                    title={username}
+                    title={item.packed_by.username}
                   />
                 </div>
               </div>

@@ -8,7 +8,7 @@ from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerial
 from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
-from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem, AppUser
 from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer
 from rest_framework.permissions import IsAuthenticated
 from datetime import date, timedelta
@@ -236,6 +236,8 @@ class PackingListByPlanView(generics.ListAPIView):
         objects_list = PackingList.objects.filter(plan__id=plan_id)
         for i in range(len(objects_list)):
             objects_list[i].items = PackingListItem.objects.filter(packing_list=objects_list[i].id)
+            for item in objects_list[i].items:
+                item.packed_by = AppUser.objects.get(user_id=item.packed_by_id)
         return objects_list
     
 
@@ -276,7 +278,7 @@ class PackingListItemDeleteView(generics.DestroyAPIView):
         return self.destroy(request, *args, **kwargs)
     
 
-    
+
 class UserDetailView(generics.RetrieveAPIView):
     queryset = get_user_model().objects.all()
     serializer_class = UserDetailSerializer
