@@ -115,7 +115,8 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
               display="flex"
               flexDirection="column"
               alignItems="center"
-            >
+              width="100%"
+           > 
               <Typography
                 variant="h4"
                 color="primary"
@@ -124,14 +125,14 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
               >
                 {selectedDate.title} | {formattedDate}
               </Typography>
-              <Typography color="primary" align="center">
+              <Typography color="primary" align="center" >
                 {selectedDate.description}
               </Typography>
               <Grid
                 container
                 direction="column"
                 justifyContent="center"
-                style={{ width: "100%" }}
+                // style={{ width: "100%" }}
               >
                 {selectedDate.items.map((item) => (
                   <Box
@@ -163,12 +164,14 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                               variant="body2"
                               color="grey"
                               align="left"
+            style={{ wordWrap: 'break-word', maxWidth:'50%' }}
+
                             >
                               {item.description}
                             </Typography>
                           </Grid>
                           <Grid item xs={4}>
-                            <Typography color="grey" align="right" >
+                            <Typography color="grey" align="right">
                               {formatTime(item.time_from)} -{" "}
                               {formatTime(item.time_to)}
                             </Typography>
