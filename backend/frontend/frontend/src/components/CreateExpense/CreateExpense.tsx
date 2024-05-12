@@ -10,6 +10,9 @@ import {
   Alert,
   TextareaAutosize,
   ThemeProvider,
+  FormGroup,
+  FormControlLabel,
+  Switch,
 } from "@mui/material";
 import ModalClose from "@mui/joy/ModalClose";
 import { buttonTheme } from "../../themes/customTheme";
@@ -39,6 +42,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
   const [amount, setAmount] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [split, setSplit] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -46,6 +50,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
     setOpen(false);
     setAmount("");
     setTitle("");
+    setSplit(false);
     setDescription("");
   };
 
@@ -120,6 +125,22 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
                 outlineColor: "#00458b",
               }}
             />
+            <FormGroup>
+              <FormControlLabel
+                required
+                control={
+                  <Switch
+                    defaultChecked
+                    checked={split}
+                    onChange={(e) => setSplit(e.target.checked)}
+                    inputProps={{ "aria-label": "controlled" }}
+                  />
+                }
+                label="Split"
+                labelPlacement="start"
+                sx={{ alignSelf: "flex-start" }}
+              />
+            </FormGroup>
 
             {error && <Alert severity="error">{error}</Alert>}
 

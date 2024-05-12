@@ -10,6 +10,9 @@ import {
   Alert,
   TextareaAutosize,
   ThemeProvider,
+  FormGroup,
+  FormControlLabel,
+  Switch,
 } from "@mui/material";
 import ModalClose from "@mui/joy/ModalClose";
 import { buttonTheme } from "../../themes/customTheme";
@@ -40,6 +43,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
   const [amount, setAmount] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [split, setSplit] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -48,6 +52,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
     setAmount("");
     setTitle("");
     setDescription("");
+    setSplit(false);
   };
 
   const handleSubmitEditExpense = async (
@@ -125,6 +130,22 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
                 outlineColor: "#00458b",
               }}
             />
+            <FormGroup>
+              <FormControlLabel
+                required
+                control={
+                  <Switch
+                    defaultChecked
+                    checked={split}
+                    onChange={(e) => setSplit(e.target.checked)}
+                    inputProps={{ "aria-label": "controlled" }}
+                  />
+                }
+                label="Split"
+                labelPlacement="start"
+                sx={{ alignSelf: "flex-start" }}
+              />
+            </FormGroup>
 
             {error && <Alert severity="error">{error}</Alert>}
 
@@ -141,16 +162,16 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
                   onClick={handleDeleteExpense}
                   variant="outlined"
                   color="primary"
-                  sx={{ width: "100px" }}
+                  sx={{ width: "75px" }}
                 >
                   <DeleteIcon sx={{ scale: "80%" }} />
-                  Delete
+                  {/* Delete */}
                 </Button>
                 <Button
                   type="submit"
                   variant="contained"
                   color="primary"
-                  sx={{ width: "100px" }}
+                  sx={{ width: "75px" }}
                 >
                   Save
                 </Button>
