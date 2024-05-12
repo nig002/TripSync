@@ -26,7 +26,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 20,
-          color: "#ffffff", 
+          color: "#ffffff",
         },
       },
     },
@@ -165,7 +165,12 @@ export default function CreateTripPage() {
               </Box>
             </LocalizationProvider>
             <ThemeProvider theme={theme}>
-              <Button type="submit" variant="contained" color="primary" sx={{marginTop: "0.4rem"}}>
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                sx={{ marginTop: "0.4rem" }}
+              >
                 Create Trip
               </Button>
             </ThemeProvider>

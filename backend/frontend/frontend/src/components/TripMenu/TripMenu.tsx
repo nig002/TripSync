@@ -3,6 +3,9 @@ import { CalendarDate } from "../../utils/constants";
 import axios from "axios";
 import { Box } from "@mui/material";
 import { Typography } from "@mui/material";
+import { typographyTheme } from "../../themes/customTheme";
+import { ThemeProvider } from "@mui/material/styles";
+import CalendarDateItem from "../../components/calendarDateItem/calendarDateItem";
 
 interface TripMenuProps {
   planId: number;
@@ -98,30 +101,28 @@ const TripMenu: React.FC<TripMenuProps> = ({
   }, [calendarDates]);
 
   return (
-    <Box>
-    {calendarDates.length > 0
-      ? calendarDates.map((calendarDate, index) => (
-          <div
-            key={index}
-            onClick={() => setSelectedDate(calendarDate)}
-            className={`day-item ${
-              selectedDate?.id === calendarDate.id ? "day-item-selected" : ""
-            }`}
-          >
-              <Typography variant="h6" color="text.primary">{calendarDate.title}</Typography>
-              <Typography variant="h6" color="text.primary">{calendarDate.date}</Typography>
-          </div>
-        ))
-      : showResetOption && (
-          <div>
-            <Typography variant="h6" color="text.primary">
-              No calendar not found in our database for this trip. Do you want
-              to reset your calendar?
-            </Typography>
-            <button onClick={resetCalendar}>Reset calendar</button>
-          </div>
-        )}
-  </Box>
+    <ThemeProvider theme={typographyTheme}>
+      <Box>
+        {calendarDates.length > 0
+          ? calendarDates.map((calendarDate, index) => (
+              <CalendarDateItem
+                key={index}
+                calendarDate={calendarDate}
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+              />
+            ))
+          : showResetOption && (
+              <div>
+                <Typography variant="h6">
+                  No calendar not found in our database for this trip. Do you
+                  want to reset your calendar?
+                </Typography>
+                <button onClick={resetCalendar}>Reset calendar</button>
+              </div>
+            )}
+      </Box>
+    </ThemeProvider>
   );
 };
 

@@ -1,6 +1,7 @@
 import React from "react";
-import buttonTheme from "../../themes/buttonTheme";
+import { buttonTheme } from "../../themes/customTheme";
 import CreateExpence from "../CreateExpense/CreateExpense";
+
 import {
   Avatar,
   Box,
