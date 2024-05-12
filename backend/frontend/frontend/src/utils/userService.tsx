@@ -24,6 +24,7 @@ const getUserData = async () => {
     }
   };
   
+  
   export const userService = {
     getUserData,
     updateUserData,

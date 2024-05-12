@@ -37,11 +37,10 @@ const TripPage: React.FC = () => {
             flexDirection: "column",
             backgroundColor: "background.paper",
             borderRight: "1px solid",
+            borderTop: "1px solid",
+            borderRadius: "0px 10px",
             borderColor: "divider",
             alignItems: "center",
-            pt: 4,
-            px: 0,
-            gap: 4,
             overflowY: "auto",
             maxHeight: "100vh",
             "&::-webkit-scrollbar": {
@@ -80,10 +79,25 @@ const TripPage: React.FC = () => {
             height: "100%",
             flexDirection: "column",
             backgroundColor: "background.default",
-            alignItems: "stretch",
-            // pt: 4,
-            // px: 2,
-            // gap: 4,
+            // alignItems: "stretch",
+            // boxSizing: "border-box",
+            // overflowY: "auto",
+            // maxHeight: "100vh",
+            "&::-webkit-scrollbar": {
+              width: "0.4em",
+            },
+            "&::-webkit-scrollbar-track": {
+              "-webkit-box-shadow": "inset 0 0 6px rgba(0,0,0,0.00)",
+            },
+            "&::-webkit-scrollbar-thumb": {
+              backgroundColor: "rgba(0,0,0,.1)",
+              outline: "1px solid slategrey",
+            },
+            "&:hover": {
+              "&::-webkit-scrollbar-thumb": {
+                backgroundColor: "rgba(0,0,0,.4)",
+              },
+            },
           }}
         >
           <CalendarInfo
@@ -106,6 +120,8 @@ const TripPage: React.FC = () => {
             flexDirection: "column",
             backgroundColor: "background.paper",
             borderLeft: "1px solid",
+            borderTop: "1px solid",
+            borderRadius: "10px 0px",
             borderColor: "divider",
             alignItems: "center",
             boxSizing: "border-box",
@@ -138,6 +154,8 @@ const TripPage: React.FC = () => {
                 zIndex: 1000,
                 backgroundColor: "white",
                 width: "100%",
+                borderBottom: "1px solid",
+                borderColor: "divider"
               }}
             >
               <ThemeProvider theme={tabTheme}>
@@ -167,7 +185,7 @@ const TripPage: React.FC = () => {
             </TabPanel>
             <TabPanel value="2">
               <PackingLists planId={planId}></PackingLists>
-              <Typography color="primary">Packing List</Typography>
+              
             </TabPanel>
           </TabContext>
         </Grid>
