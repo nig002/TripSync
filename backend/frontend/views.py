@@ -100,13 +100,11 @@ class PlanCreateView(generics.CreateAPIView):
             CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
 
     def addPackingLists(self, plan):
-        for i in range(5):
-             print("-\n")
-        print("Adding packing lists")
-        for i in range(5):
-             print("-\n")
+        print("Adding packing list on plan create")
         #Create a shared packing list
         PackingList.objects.create(plan=plan, name="Shared Packing List", private=False, owner=plan.owner)
+        
+        
 
 
 class resetPackingListButtonView(APIView):
@@ -126,6 +124,12 @@ class resetPackingListButtonView(APIView):
     def addPackingLists(self, plan):
         #Create a shared packing list
         PackingList.objects.create(plan=plan, name="Shared Packing List", private=False, owner=plan.owner)
+
+        # for each member in the planner group, create a private packing list
+        members = PlannerGroup.objects.filter(planner=plan)
+        for member in members:
+            print("Adding private packing list for: ", member.member)
+            PackingList.objects.create(plan=plan, name="Private Packing List", private=True, owner=member.member)
 
 
 
@@ -334,3 +338,4 @@ class UserDetailView(generics.RetrieveAPIView):
     serializer_class = UserDetailSerializer
     lookup_field = 'user_id'
     lookup_url_kwarg = 'user_id'
+

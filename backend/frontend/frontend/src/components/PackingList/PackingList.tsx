@@ -21,6 +21,9 @@ import {
   Typography,
 } from "@mui/material";
 
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
+
 interface PackingList {
   id: number;
   name: string;
@@ -118,11 +121,15 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
 
   return (
     <div>
-      <button onClick={resetPackList}>RESET packing lists</button>
-      <h2>Packing Lists:</h2>
+      {packingLists.length < 2 && (
+        <button onClick={resetPackList}>RESET packing lists</button>
+      )}
       {packingLists.map((list) => (
         <div className="list-pack-display" key={list.id}>
-          <h3>{list.name}</h3>
+          <Typography variant="h3" color="primary">
+            {list.name}
+          </Typography>
+          <hr style={{ color: "blue", backgroundColor: "blue" }} />
           {list.items && list.items.length > 0 ? (
             list.items.map((item) => (
               <div
@@ -142,9 +149,17 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                     justifyContent: "space-between",
                   }}
                 >
-                  <h4>
+                  {item.packed ? (
+                    <CheckCircleIcon color="primary" fontSize="large" />
+                  ) : (
+                    <RadioButtonUncheckedIcon
+                      color="primary"
+                      fontSize="large"
+                    />
+                  )}
+                  <Typography variant="h4" color="primary">
                     {item.item} x{item.quantity}
-                  </h4>
+                  </Typography>
                   <Avatar
                     className="profile-icon"
                     alt={item.packed_by.username}
@@ -156,7 +171,9 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
               </div>
             ))
           ) : (
-            <p>No items found for this packing list.</p>
+            <Typography variant="h4" color="primary">
+              No items found for this packing list.
+            </Typography>
           )}
           <button
             onClick={() => {
