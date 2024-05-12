@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-// import "./TripOverview.css";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
 import TripMenu from "../../components/TripMenu/TripMenu";
 import { CalendarDate } from "../../utils/constants";
@@ -81,10 +80,10 @@ const TripPage: React.FC = () => {
             height: "100%",
             flexDirection: "column",
             backgroundColor: "background.default",
-            alignItems: "start",
-            pt: 4,
-            px: 18,
-            gap: 4,
+            alignItems: "stretch",
+            // pt: 4,
+            // px: 2,
+            // gap: 4,
           }}
         >
           <CalendarInfo
