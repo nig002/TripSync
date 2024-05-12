@@ -3,7 +3,6 @@ import Modal from "@mui/material/Modal";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import "./AddCalendarItemModal.css";
 import axios from "axios";
 
 const modalStyle = {
@@ -130,6 +129,7 @@ const EditEventModal = ({
         >
           Edit Event
         </Typography>
+
         <form className="modal-form">
           <label htmlFor="title">Title:</label>
           <input
