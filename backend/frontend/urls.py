@@ -36,6 +36,7 @@ urlpatterns = [
     path('edit-calendar-item/<int:event_id>/', views.CalendarItemUpdateView.as_view(), name='calendar-item-update'),
     path('delete-calendar-item/<int:event_id>/', views.CalendarItemDeleteView.as_view(), name='calendar-item-delete'),
     path('reset-calendar/<int:plan_id>/', views.resetCalendarButtonView.as_view(), name='reset-calendar'),
+    path('reset-packing-list/<int:plan_id>/', views.resetPackingListButtonView.as_view(), name='reset-packing-list'),
     path('plan/<int:plan_id>/', views.PlanDetailView.as_view(), name='plan-detail'), # get a spesiffic plan by id
     path('packing-lists/<int:plan_id>/', views.PackingListByPlanView.as_view(), name='packing-lists-by-plan'),
     path('add-packing-list-item/', views.PackingListItemCreateView.as_view(), name='add-packing-list-item'),
@@ -46,6 +47,7 @@ urlpatterns = [
 
 
     path('user/<int:user_id>/', views.UserDetailView.as_view(), name='user-detail'),
+    
 
     
 

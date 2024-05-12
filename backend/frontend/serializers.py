@@ -94,7 +94,7 @@ class PackingListItemPostSerializer(serializers.ModelSerializer):
         fields = ['id', 'item', 'quantity', 'packed', 'packing_list', 'packed_by']
 
 class PackingListSerializer(serializers.ModelSerializer):
-    items = PackingListItemSerializer(many=True, read_only=True)
+    items = PackingListItemSerializer(many=True)
 
     class Meta:
         model = PackingList
