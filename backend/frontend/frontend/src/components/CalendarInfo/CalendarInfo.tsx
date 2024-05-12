@@ -133,8 +133,14 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                   <Grid item xs={12}>
                     <Card
                       key={item.id}
-                      style={{ width: "100%", border: "1px solid lightgrey" }}
                       elevation={0}
+                      sx={{
+                        width: "100%",
+                        border: "1px solid lightgrey",
+                        ':hover .edit-icon': { // Use a unique class name for the hover effect
+                          opacity: 1,
+                        }
+                      }}
                     >
                       <CardContent>
                         <Grid container>
@@ -173,16 +179,24 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                                   handleOpenEditModal();
                                   setCurrentItem(item);
                                 }}
-                                style={{
+                                sx={{
                                   display: "flex",
                                   justifyContent: "flex-end",
                                   alignItems: "flex-end",
                                   marginRight: "-10px",
+                                  '.edit-icon': { // Applying initial style using a class
+                                    opacity: 0,
+                                    transition: "opacity 150ms ease-in-out",
+                                    color: "#A9A9A9"
+                                  }
                                 }}
+
                               >
                                 <EditIcon
                                   fontSize="small"
                                   style={{ color: "#A9A9A9" }}
+                                  className="edit-icon"
+
                                 />
                               </IconButton>
                             </Box>
