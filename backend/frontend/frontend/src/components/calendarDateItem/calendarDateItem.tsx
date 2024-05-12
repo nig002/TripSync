@@ -1,6 +1,6 @@
 import { CalendarDate } from "../../utils/constants";
 import { Typography, Card, CardActionArea } from "@mui/material";
-import { alpha } from '@mui/material/styles';
+import { alpha } from "@mui/material/styles";
 
 interface CalendarDateItemProps {
   calendarDate: CalendarDate;
@@ -17,7 +17,9 @@ const CalendarDateItem: React.FC<CalendarDateItemProps> = ({
 
   const date = new Date(calendarDate.date);
 
-  const formattedDate = `${date.getDate()} ${date.toLocaleString('default', { month: 'short' })}`;
+  const formattedDate = `${date.getDate()} ${date.toLocaleString("default", {
+    month: "short",
+  })}`;
 
   return (
     <Card
@@ -25,19 +27,21 @@ const CalendarDateItem: React.FC<CalendarDateItemProps> = ({
       className={isSelected ? "selected" : ""}
       elevation={0}
       sx={{
-        backgroundColor: isSelected ? alpha('#000000', 0.1) : '#FFFFFF',
+        backgroundColor: isSelected ? alpha("#000000", 0.1) : "#FFFFFF",
       }}
     >
       <CardActionArea
-      sx={{
-        paddingTop: "10px",
-        paddingBottom: "10px",
-        paddingLeft: "50px",
-        paddingRight: "50px",
-      }}
+        sx={{
+          paddingTop: "10px",
+          paddingBottom: "10px",
+          paddingLeft: "50px",
+          paddingRight: "50px",
+        }}
       >
         <Typography variant="h6" color={isSelected ? "inherit" : "primary"}>
-          {calendarDate.title}
+          <Typography variant="h6" color={isSelected ? "inherit" : "primary"}>
+            {date.toLocaleString("default", { weekday: "short" })}
+          </Typography>
         </Typography>
         <Typography variant="h6" color={isSelected ? "inherit" : "primary"}>
           {formattedDate}
