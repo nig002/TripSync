@@ -2,13 +2,13 @@ import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import EditIcon from "@mui/icons-material/Edit";
 // import "./CalendarInfo.css"; // Import the CSS file
 import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
 import { CalendarDate, CalendarDateItem } from "../../utils/constants";
-import { typographyTheme, buttonTheme } from "../../themes/customTheme";
+import { typographyTheme } from "../../themes/customTheme";
 import {
   ThemeProvider,
-  Button,
   Card,
   CardContent,
   Grid,
@@ -116,7 +116,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
               flexDirection="column"
               alignItems="center"
               width="100%"
-           > 
+            >
               <Typography
                 variant="h4"
                 color="primary"
@@ -125,30 +125,22 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
               >
                 {selectedDate.title} | {formattedDate}
               </Typography>
-              <Typography color="primary" align="center" >
+              <Typography color="primary" align="center">
                 {selectedDate.description}
               </Typography>
-              <Grid
-                container
-                direction="column"
-                justifyContent="center"
-                // style={{ width: "100%" }}
-              >
+              <Grid container spacing={2} style={{ padding: "0 70px" }}>
                 {selectedDate.items.map((item) => (
-                  <Box
-                    display="flex"
-                    flexDirection="column"
-                    alignItems="center"
-                    mb={2}
-                  >
+                  <Grid item xs={12}>
                     <Card
                       key={item.id}
-                      onClick={() => {
-                        handleOpenEditModal();
-                        setCurrentItem(item);
-                      }}
-                      style={{ width: "100%", border: "1px solid lightgrey" }}
                       elevation={0}
+                      sx={{
+                        width: "100%",
+                        border: "1px solid lightgrey",
+                        ':hover .edit-icon': { // Use a unique class name for the hover effect
+                          opacity: 1,
+                        }
+                      }}
                     >
                       <CardContent>
                         <Grid container>
@@ -164,22 +156,55 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                               variant="body2"
                               color="grey"
                               align="left"
-            style={{ wordWrap: 'break-word', maxWidth:'50%' }}
-
                             >
                               {item.description}
                             </Typography>
                           </Grid>
-                          <Grid item xs={4}>
+                          <Grid item xs={4}
+                          
+                          >
                             <Typography color="grey" align="right">
                               {formatTime(item.time_from)} -{" "}
                               {formatTime(item.time_to)}
                             </Typography>
+
+                            <Box
+                              display="flex"
+                              justifyContent="flex-end"
+                              alignItems="flex-end"
+                              style={{ height: "90%" }}
+                            >
+                              <IconButton
+                                onClick={() => {
+                                  handleOpenEditModal();
+                                  setCurrentItem(item);
+                                }}
+                                sx={{
+                                  display: "flex",
+                                  justifyContent: "flex-end",
+                                  alignItems: "flex-end",
+                                  marginRight: "-10px",
+                                  '.edit-icon': { // Applying initial style using a class
+                                    opacity: 0,
+                                    transition: "opacity 150ms ease-in-out",
+                                    color: "#A9A9A9"
+                                  }
+                                }}
+
+                              >
+                                <EditIcon
+                                  fontSize="small"
+                                  style={{ color: "#A9A9A9" }}
+                                  className="edit-icon"
+
+                                />
+                              </IconButton>
+                            </Box>
                           </Grid>
                         </Grid>
                       </CardContent>
                     </Card>
-                  </Box>
+                  </Grid>
                 ))}
               </Grid>
 
@@ -205,7 +230,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                   }
                 }
               />
-            </Box>
+            </Box> //
           )}
         </Grid>
       </Grid>

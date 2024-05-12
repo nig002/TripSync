@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-// import "./TripOverview.css";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
 import TripMenu from "../../components/TripMenu/TripMenu";
 import { CalendarDate } from "../../utils/constants";
@@ -10,6 +9,7 @@ import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
 import { typographyTheme, tabTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import ChecklistIcon from "@mui/icons-material/Checklist";
+import PackingLists from "../../components/PackingList/PackingList";
 
 const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
@@ -80,10 +80,10 @@ const TripPage: React.FC = () => {
             height: "100%",
             flexDirection: "column",
             backgroundColor: "background.default",
-            alignItems: "start",
-            pt: 4,
-            px: 18,
-            gap: 4,
+            alignItems: "stretch",
+            // pt: 4,
+            // px: 2,
+            // gap: 4,
           }}
         >
           <CalendarInfo
@@ -166,7 +166,7 @@ const TripPage: React.FC = () => {
               <BudgetOverview />
             </TabPanel>
             <TabPanel value="2">
-              {/* Budget / Packing list components go here */}
+              <PackingLists planId={planId}></PackingLists>
               <Typography color="primary">Packing List</Typography>
             </TabPanel>
           </TabContext>

@@ -93,3 +93,24 @@ class CalendarDateItem(models.Model):
 
     def __str__(self):
         return self.title
+    
+
+class PackingList(models.Model):
+    plan = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    private = models.BooleanField(default=True)
+    name = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+    
+
+class PackingListItem(models.Model):
+    packing_list = models.ForeignKey(PackingList, on_delete=models.CASCADE)
+    item = models.CharField(max_length=255)
+    quantity = models.IntegerField(default=1)
+    packed = models.BooleanField(default=False)
+    packed_by = models.ForeignKey(User, on_delete=models.SET_DEFAULT, default=None) # not used at the moment, implement later
+
+    def __str__(self):
+        return self.item

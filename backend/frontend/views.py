@@ -8,8 +8,8 @@ from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerial
 from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
-from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem, AppUser
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer, PackingListItemPostSerializer
 from rest_framework.permissions import IsAuthenticated
 from datetime import date, timedelta
 
@@ -218,3 +218,69 @@ class CalendarItemDeleteView(generics.DestroyAPIView):
     serializer_class = CalendarDateItemSerializer
     lookup_field = 'id'
     lookup_url_kwarg = 'event_id'
+
+class PlanDetailView(generics.RetrieveAPIView):
+    queryset = Plan.objects.all()
+    serializer_class = PlanSerializer
+    # permission_classes = [IsAuthenticated]  # Ensure the user is authenticated
+    lookup_field = 'pk'  # This can be set to any unique field on the model
+    lookup_url_kwarg = 'plan_id'
+
+
+
+class PackingListByPlanView(generics.ListAPIView):
+    serializer_class = PackingListSerializer
+
+    def get_queryset(self):
+        plan_id = self.kwargs.get('plan_id')
+        objects_list = PackingList.objects.filter(plan__id=plan_id)
+        for i in range(len(objects_list)):
+            objects_list[i].items = PackingListItem.objects.filter(packing_list=objects_list[i].id)
+            for item in objects_list[i].items:
+                item.packed_by = AppUser.objects.get(user_id=item.packed_by_id)
+        return objects_list
+    
+
+
+class PackingListItemCreateView(generics.CreateAPIView):
+    queryset = PackingListItem.objects.all()
+    serializer_class = PackingListItemPostSerializer
+
+    def post(self, request, *args, **kwargs):
+        print(request.data)
+        serializer = self.get_serializer(data=request.data)
+        if serializer.is_valid():
+            self.perform_create(serializer)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        else:
+            print(serializer.errors)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+class PackingListItemUpdateView(generics.UpdateAPIView):
+    queryset = PackingListItem.objects.all()
+    serializer_class = PackingListItemPostSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'item_id'
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+    
+
+class PackingListItemDeleteView(generics.DestroyAPIView):
+    queryset = PackingListItem.objects.all()
+    serializer_class = PackingListItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'item_id'
+
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)
+    
+
+
+class UserDetailView(generics.RetrieveAPIView):
+    queryset = get_user_model().objects.all()
+    serializer_class = UserDetailSerializer
+    lookup_field = 'user_id'
+    lookup_url_kwarg = 'user_id'
