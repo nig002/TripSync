@@ -46,11 +46,11 @@ export const tabTheme = createTheme({
     MuiTab: {
       styleOverrides: {
         root: {
-          transition: 'color 0.3s, background-color 0.3s', // Add this line
+          transition: 'color 0.0s, background-color 0.3s',
           '&.Mui-selected': {
             color: '#deae68',
             backgroundColor: '#00458b',
-            borderRadius: '4px 4px 0 0', // Add this line
+            borderRadius: '4px 4px 0 0', 
           },
         },
       },

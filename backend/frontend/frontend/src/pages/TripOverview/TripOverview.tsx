@@ -9,7 +9,7 @@ import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
 import { typographyTheme, tabTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
-import ChecklistIcon from '@mui/icons-material/Checklist';
+import ChecklistIcon from "@mui/icons-material/Checklist";
 
 const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
@@ -140,28 +140,27 @@ const TripPage: React.FC = () => {
                 width: "100%",
               }}
             >
-            <ThemeProvider theme={tabTheme}>
-              <TabList
-                onChange={handleChangeTab}
-                
-                textColor="primary"
-                variant="fullWidth"
-                aria-label="tabs"
-              >
-                <Tab
-                  icon={<ChecklistIcon />}
-                  label={
-                    <span style={{ fontWeight: "bold" }}>Packing List</span>
-                  }
-                  value="2"
-                />
-                <Tab
-                  icon={<AttachMoneyIcon />}
-                  label={<span style={{ fontWeight: "bold" }}>Budget</span>}
-                  value="1"
-                />
-              </TabList>
-  </ThemeProvider>
+              <ThemeProvider theme={tabTheme}>
+                <TabList
+                  onChange={handleChangeTab}
+                  textColor="primary"
+                  variant="fullWidth"
+                  aria-label="tabs"
+                >
+                  <Tab
+                    icon={<ChecklistIcon />}
+                    label={
+                      <span style={{ fontWeight: "bold" }}>Packing List</span>
+                    }
+                    value="2"
+                  />
+                  <Tab
+                    icon={<AttachMoneyIcon />}
+                    label={<span style={{ fontWeight: "bold" }}>Budget</span>}
+                    value="1"
+                  />
+                </TabList>
+              </ThemeProvider>
             </AppBar>
             <TabPanel value="1">
               <BudgetOverview />
