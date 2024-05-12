@@ -160,13 +160,15 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                   <Typography variant="h4" color="primary">
                     {item.item} x{item.quantity}
                   </Typography>
-                  <Avatar
-                    className="profile-icon"
-                    alt={item.packed_by.username}
-                    src={profilePictures[item.packed_by.picture_index].path}
-                    sx={{ width: 50, height: 50 }}
-                    title={item.packed_by.username}
-                  />
+                  {!list.private && item.packed && (
+                    <Avatar
+                      className="profile-icon"
+                      alt={item.packed_by.username}
+                      src={profilePictures[item.packed_by.picture_index].path}
+                      sx={{ width: 50, height: 50 }}
+                      title={"Packed by " + item.packed_by.username}
+                    />
+                  )}
                 </div>
               </div>
             ))
