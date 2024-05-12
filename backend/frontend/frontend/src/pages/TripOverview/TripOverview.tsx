@@ -167,7 +167,7 @@ const TripPage: React.FC = () => {
               <BudgetOverview />
             </TabPanel>
             <TabPanel value="2">
-              <PackingLists planId={16}></PackingLists>
+              <PackingLists planId={planId}></PackingLists>
               <Typography color="primary">Packing List</Typography>
             </TabPanel>
           </TabContext>
