@@ -108,17 +108,31 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Grid container>
+      <Grid container style={{ maxHeight: "100vh", overflowY: "auto" }}>
         <Grid item xs={12}>
           {selectedDate && (
-            <Box display="flex" flexDirection="column" alignItems="center" width="100%">
-              <Typography variant="h4" color="primary" align="center" style={{paddingBottom:"16px"}}>
+            <Box
+              display="flex"
+              flexDirection="column"
+              alignItems="center"
+            >
+              <Typography
+                variant="h4"
+                color="primary"
+                align="center"
+                style={{ paddingBottom: "16px" }}
+              >
                 {selectedDate.title} | {formattedDate}
               </Typography>
               <Typography color="primary" align="center">
                 {selectedDate.description}
               </Typography>
-              <Grid container direction="column" justifyContent="center" style={{width: "100%"}}>
+              <Grid
+                container
+                direction="column"
+                justifyContent="center"
+                style={{ width: "100%" }}
+              >
                 {selectedDate.items.map((item) => (
                   <Box
                     display="flex"
@@ -132,10 +146,8 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                         handleOpenEditModal();
                         setCurrentItem(item);
                       }}
-                      style={{ width: "100%",
-                        border:"1px solid lightgrey"
-                      }}
-                      elevation={0} 
+                      style={{ width: "100%", border: "1px solid lightgrey" }}
+                      elevation={0}
                     >
                       <CardContent>
                         <Grid container>
@@ -156,8 +168,9 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                             </Typography>
                           </Grid>
                           <Grid item xs={4}>
-                            <Typography color="grey" align="right">
-                              {formatTime(item.time_from)} - {formatTime(item.time_to)}
+                            <Typography color="grey" align="right" >
+                              {formatTime(item.time_from)} -{" "}
+                              {formatTime(item.time_to)}
                             </Typography>
                           </Grid>
                         </Grid>
