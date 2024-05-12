@@ -39,23 +39,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [profilePicture, setProfilePicture] = useState(0);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [testUser, setTestUser] = useState<AppUser | null>(null);
   const [currentUserId, setCurrentUserId] = useState(null);
-
-  // set test user to see if it works
-  useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        const data = await userService.getUserInfoById(2);
-        setTestUser(data.user);
-        console.log("DEBUG PACKLIST: Test user:", data.user.email);
-      } catch (error) {
-        // Handle error
-      }
-    };
-
-    fetchUserData();
-  }, []);
 
   useEffect(() => {
     const fetchUserData = async () => {

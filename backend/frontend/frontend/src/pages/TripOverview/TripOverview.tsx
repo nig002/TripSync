@@ -10,6 +10,7 @@ import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
 import { typographyTheme, tabTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import ChecklistIcon from "@mui/icons-material/Checklist";
+import PackingLists from "../../components/PackingList/PackingList";
 
 const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
@@ -166,7 +167,7 @@ const TripPage: React.FC = () => {
               <BudgetOverview />
             </TabPanel>
             <TabPanel value="2">
-              {/* Budget / Packing list components go here */}
+              <PackingLists planId={16}></PackingLists>
               <Typography color="primary">Packing List</Typography>
             </TabPanel>
           </TabContext>
