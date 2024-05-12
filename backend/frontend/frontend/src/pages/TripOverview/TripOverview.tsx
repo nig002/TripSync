@@ -37,11 +37,10 @@ const TripPage: React.FC = () => {
             flexDirection: "column",
             backgroundColor: "background.paper",
             borderRight: "1px solid",
+            borderTop: "1px solid",
+            borderRadius: "0px 10px",
             borderColor: "divider",
             alignItems: "center",
-            pt: 4,
-            px: 0,
-            gap: 4,
             overflowY: "auto",
             maxHeight: "100vh",
             "&::-webkit-scrollbar": {
@@ -81,9 +80,6 @@ const TripPage: React.FC = () => {
             flexDirection: "column",
             backgroundColor: "background.default",
             alignItems: "stretch",
-            // pt: 4,
-            // px: 2,
-            // gap: 4,
           }}
         >
           <CalendarInfo
@@ -106,6 +102,8 @@ const TripPage: React.FC = () => {
             flexDirection: "column",
             backgroundColor: "background.paper",
             borderLeft: "1px solid",
+            borderTop: "1px solid",
+            borderRadius: "10px 0px",
             borderColor: "divider",
             alignItems: "center",
             boxSizing: "border-box",
@@ -138,6 +136,8 @@ const TripPage: React.FC = () => {
                 zIndex: 1000,
                 backgroundColor: "white",
                 width: "100%",
+                borderBottom: "1px solid",
+                borderColor: "divider"
               }}
             >
               <ThemeProvider theme={tabTheme}>

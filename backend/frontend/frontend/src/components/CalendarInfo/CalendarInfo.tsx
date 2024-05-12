@@ -137,9 +137,10 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                       sx={{
                         width: "100%",
                         border: "1px solid lightgrey",
-                        ':hover .edit-icon': { // Use a unique class name for the hover effect
+                        ":hover .edit-icon": {
+                          // Use a unique class name for the hover effect
                           opacity: 1,
-                        }
+                        },
                       }}
                     >
                       <CardContent>
@@ -160,9 +161,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                               {item.description}
                             </Typography>
                           </Grid>
-                          <Grid item xs={4}
-                          
-                          >
+                          <Grid item xs={4}>
                             <Typography color="grey" align="right">
                               {formatTime(item.time_from)} -{" "}
                               {formatTime(item.time_to)}
@@ -184,19 +183,18 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                                   justifyContent: "flex-end",
                                   alignItems: "flex-end",
                                   marginRight: "-10px",
-                                  '.edit-icon': { // Applying initial style using a class
+                                  ".edit-icon": {
+                                    // Applying initial style using a class
                                     opacity: 0,
                                     transition: "opacity 150ms ease-in-out",
-                                    color: "#A9A9A9"
-                                  }
+                                    color: "#A9A9A9",
+                                  },
                                 }}
-
                               >
                                 <EditIcon
                                   fontSize="small"
                                   style={{ color: "#A9A9A9" }}
                                   className="edit-icon"
-
                                 />
                               </IconButton>
                             </Box>
@@ -208,7 +206,11 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                 ))}
               </Grid>
 
-              <IconButton color="secondary" onClick={handleOpenEditModal}>
+              <IconButton
+                color="secondary"
+                onClick={handleOpenEditModal}
+                sx={{ marginBottom: "40px", marginTop: "5px" }}
+              >
                 <AddIcon fontSize="large" />
               </IconButton>
 

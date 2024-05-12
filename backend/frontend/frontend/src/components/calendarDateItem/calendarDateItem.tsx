@@ -27,24 +27,23 @@ const CalendarDateItem: React.FC<CalendarDateItemProps> = ({
       className={isSelected ? "selected" : ""}
       elevation={0}
       sx={{
-        backgroundColor: isSelected ? alpha("#000000", 0.1) : "#FFFFFF",
+        backgroundColor: isSelected ? alpha("#000000", 0.06) : "#FFFFFF",
+        borderRadius: "0px", 
       }}
     >
       <CardActionArea
         sx={{
-          paddingTop: "10px",
-          paddingBottom: "10px",
-          paddingLeft: "50px",
-          paddingRight: "50px",
+            paddingBottom: "10px",
+            paddingTop: "10px",
+            paddingRight: "38px",
+            paddingLeft: "38px",
         }}
       >
-        <Typography variant="h6" color={isSelected ? "inherit" : "primary"}>
-          <Typography variant="h6" color={isSelected ? "inherit" : "primary"}>
-            {date.toLocaleString("default", { weekday: "short" })}
-          </Typography>
+        <Typography variant="h6" color={isSelected ? "primary" : "grey"}>
+          {calendarDate.title}
         </Typography>
-        <Typography variant="h6" color={isSelected ? "inherit" : "primary"}>
-          {formattedDate}
+        <Typography variant="body1" color={isSelected ? "primary" : "grey"}>
+          {date.toLocaleString("default", { weekday: "short" })} {formattedDate}
         </Typography>
       </CardActionArea>
     </Card>
