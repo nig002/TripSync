@@ -3,7 +3,6 @@ import AddIcon from "@mui/icons-material/Add";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import EditIcon from "@mui/icons-material/Edit";
-// import "./CalendarInfo.css"; // Import the CSS file
 import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
 import { CalendarDate, CalendarDateItem } from "../../utils/constants";
 import { typographyTheme } from "../../themes/customTheme";
@@ -140,6 +139,8 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
               </Typography>
 
               <Grid container spacing={2} style={{ padding: "0 70px" }}>
+
+
                 {selectedDate.items.map((item) => (
                   <Grid item xs={12}>
                     <Card
@@ -149,7 +150,6 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                         width: "100%",
                         border: "1px solid lightgrey",
                         ":hover .edit-icon": {
-                          // Use a unique class name for the hover effect
                           opacity: 1,
                         },
                       }}
