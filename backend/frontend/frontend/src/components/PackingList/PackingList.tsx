@@ -4,9 +4,22 @@ import axios from "axios";
 import "./PackingList.css";
 import EditModal from "../AddPacklistItemModal/AddPacklistItemModal";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
-import { Avatar } from "@mui/material";
 import { userService } from "../../utils/userService";
 import { NavItem } from "react-bootstrap";
+import {
+  Avatar,
+  Box,
+  Button,
+  IconButton,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemAvatar,
+  ListItemText,
+  Paper,
+  ThemeProvider,
+  Typography,
+} from "@mui/material";
 
 interface PackingList {
   id: number;
@@ -88,8 +101,24 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
     }
   };
 
+  const resetPackList = async () => {
+    try {
+      console.log("Resetting packing lists for plan ID:", planId);
+
+      const response = await axios.post(`/reset-packing-list/${planId}/`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      fetchPackingLists();
+    } catch (error) {
+      console.error("Failed to reset packing lists:", error);
+    }
+  };
+
   return (
     <div>
+      <button onClick={resetPackList}>RESET packing lists</button>
       <h2>Packing Lists:</h2>
       {packingLists.map((list) => (
         <div className="list-pack-display" key={list.id}>
