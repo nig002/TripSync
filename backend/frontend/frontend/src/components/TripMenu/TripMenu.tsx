@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { CalendarDate } from "../../utils/constants";
 import axios from "axios";
 import { Box } from "@mui/material";
-import { Typography } from "@mui/material";
+import { Typography, Card } from "@mui/material";
 import { typographyTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import CalendarDateItem from "../../components/calendarDateItem/calendarDateItem";
@@ -103,6 +103,9 @@ const TripMenu: React.FC<TripMenuProps> = ({
   return (
     <ThemeProvider theme={typographyTheme}>
       <Box>
+        <Card>
+          bruh
+</Card>
         {calendarDates.length > 0
           ? calendarDates.map((calendarDate, index) => (
               <CalendarDateItem
