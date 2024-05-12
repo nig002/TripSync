@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
 import TripMenu from "../../components/TripMenu/TripMenu";
 import { CalendarDate } from "../../utils/constants";
-import { Grid, AppBar, Tab, Typography } from "@mui/material";
+import { Box, Grid, AppBar, Tab, Typography } from "@mui/material";
 import { TabContext, TabList, TabPanel } from "@mui/lab";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
@@ -26,7 +26,6 @@ const TripPage: React.FC = () => {
 
   return (
     <ThemeProvider theme={typographyTheme}>
-
       <Grid container sx={{ height: "calc(100vh - 53.5px)" }}>
         {/* Section for the Menu */}
         <Grid
@@ -65,10 +64,25 @@ const TripPage: React.FC = () => {
           }}
         >
 
-              <button onClick={() => setShowCalendarHome(!showCalendarHome)}>
-                Toggle Calendar View
-              </button>
-
+              <Box onClick={() => setShowCalendarHome(!showCalendarHome)}
+                sx={{
+                  width: "100%",
+                  height: "100vh",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: "background.default",
+                  paddingBlock: "20px",
+                  top: 0,
+                  position: "sticky",
+                  zIndex: 1,
+                  color: "primary",
+                }}
+              >
+                <Typography variant="body1" color="primary">
+                HOME
+              </Typography>
+              </Box>
 
           <TripMenu
             planId={planId}
@@ -110,14 +124,14 @@ const TripPage: React.FC = () => {
             },
           }}
         >
-
           {showCalendarHome ? (
             <>
-              <CalendarHome
-                planId={planId}
-                selectedDate={selectedDate}
-                setSelectedDate={setSelectedDate}
-              />
+
+                <CalendarHome
+                  planId={planId}
+                  selectedDate={selectedDate}
+                  setSelectedDate={setSelectedDate}
+                />
             </>
           ) : (
             <CalendarInfo
@@ -126,7 +140,6 @@ const TripPage: React.FC = () => {
               setSelectedDate={setSelectedDate}
             />
           )}
-
         </Grid>
 
         {/* Section for displaying Budget / Packing list */}

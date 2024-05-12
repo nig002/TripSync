@@ -103,22 +103,6 @@ const TripMenu: React.FC<TripMenuProps> = ({
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Box
-        sx={{
-          width: "100%",
-          height: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "background.default",
-          paddingBlock: "20px",
-          top: 0,
-          position: "sticky",
-          zIndex: 1,
-        }}
-      >
-        <Typography color="primary"> HOME </Typography>
-      </Box>
 
       <Box>
         {calendarDates.length > 0
