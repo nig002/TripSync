@@ -10,12 +10,15 @@ import { typographyTheme, tabTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import ChecklistIcon from "@mui/icons-material/Checklist";
 import PackingLists from "../../components/PackingList/PackingList";
+import CalendarHome from "../../components/CalendarHome/CalendarHome";
 
 const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
 
   const [tab, setTab] = useState("1");
+
+  const [showCalendarHome, setShowCalendarHome] = useState(true);
 
   const handleChangeTab = (event: React.SyntheticEvent, newValue: string) => {
     setTab(newValue);
@@ -100,11 +103,25 @@ const TripPage: React.FC = () => {
             },
           }}
         >
-          <CalendarInfo
-            planId={planId}
-            selectedDate={selectedDate}
-            setSelectedDate={setSelectedDate}
-          />
+          {/* {showCalendarHome ? (
+            <>
+              <CalendarHome
+                planId={planId}
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+              />
+              <button onClick={() => setShowCalendarHome(!showCalendarHome)}>
+                Toggle Calendar View
+              </button>
+            </>
+          ) : (
+          )} */}
+
+            <CalendarInfo
+              planId={planId}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+            />
         </Grid>
 
         {/* Section for displaying Budget / Packing list */}
@@ -155,7 +172,7 @@ const TripPage: React.FC = () => {
                 backgroundColor: "white",
                 width: "100%",
                 borderBottom: "1px solid",
-                borderColor: "divider"
+                borderColor: "divider",
               }}
             >
               <ThemeProvider theme={tabTheme}>
@@ -185,7 +202,6 @@ const TripPage: React.FC = () => {
             </TabPanel>
             <TabPanel value="2">
               <PackingLists planId={planId}></PackingLists>
-              
             </TabPanel>
           </TabContext>
         </Grid>
