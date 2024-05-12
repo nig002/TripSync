@@ -1,6 +1,7 @@
 import React from "react";
 import { buttonTheme } from "../../themes/customTheme";
 import CreateExpence from "../CreateExpense/CreateExpense";
+import EditExpence from "../EditExpense/EditExpense";
 
 import {
   Avatar,
@@ -15,10 +16,14 @@ import {
   Paper,
   ThemeProvider,
   Typography,
+  Collapse,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
 
 const style = {
   bgcolor: "#ffffff",
@@ -87,9 +92,20 @@ const expenses: Expense[] = [
 
 const BudgetOverview: React.FC = () => {
   const [createExpenseOpen, setCreateExpenseOpen] = React.useState(false);
+  const [editExpenseOpen, setEditExpenseOpen] = React.useState(false);
+
+  const [expensesOpen, setExpensesOpen] = React.useState(true);
 
   const openCreateExpenseModal = () => {
     setCreateExpenseOpen(true);
+  };
+
+  const openEditExpenseModal = () => {
+    setEditExpenseOpen(true);
+  };
+
+  const deleteExpense = () => {
+    console.log("Not implemented");
   };
 
   return (
@@ -100,7 +116,6 @@ const BudgetOverview: React.FC = () => {
             <Button
               variant="contained"
               color="primary"
-              size="small"
               aria-label="add"
               onClick={openCreateExpenseModal}
               sx={{ zIndex: 1 }}
@@ -110,60 +125,93 @@ const BudgetOverview: React.FC = () => {
             </Button>
           </ThemeProvider>
         </Box>
-        
+
         <Paper elevation={5} square={false} sx={style}>
-          <h1>kr 3580</h1>
-          <p>Add expenses to setup budget for the trip.</p>
+          <Typography variant="h4">kr 3580</Typography>
+          <Typography variant="body1">
+            Add expenses to setup budget for the trip.
+          </Typography>
         </Paper>
 
         <Box sx={{ display: "flex", flexDirection: "column" }}>
           <Typography
-            sx={{ mt: 4, mb: 0, color: "#00458b" }}
-            variant="h6"
+            variant="h5"
             component="div"
+            onClick={() => setExpensesOpen(!expensesOpen)}
+            sx={{ mt: 4, mb: 0, color: "#00458b", alignSelf: "start" }}
           >
+            {expensesOpen ? (
+              <ExpandLess sx={{ mr: 1 }} />
+            ) : (
+              <ExpandMore sx={{ mr: 1 }} />
+            )}
             Expenses
           </Typography>
-          <List sx={{ alignItems: "center" }}>
-            {expenses.map((expense, index) => (
-              <ListItem
-                key={index}
+          <Collapse in={expensesOpen} timeout="auto" unmountOnExit>
+            <List sx={{ alignItems: "center" }}>
+              {expenses.map((expense, index) => {
+                const [hovered, setHovered] = React.useState(false);
+
+                return (
+                  <ListItem
+                    key={index}
+                    onClick={openEditExpenseModal}
+                    sx={{
+                      color: "#00458b",
+                      ":hover": {
+                        background: "#f0f0f0",
+                      },
+                    }}
+                    secondaryAction={
+                      <IconButton
+                        edge="end"
+                        aria-label="delete"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          deleteExpense();
+                        }}
+                        onMouseOver={() => setHovered(true)}
+                        onMouseOut={() => setHovered(false)}
+                        sx={{ ":hover": { backgroundColor: "transparent" } }}
+                      >
+                        {hovered ? <DeleteOutlineIcon /> : <DeleteIcon />}
+                      </IconButton>
+                    }
+                  >
+                    <ListItemAvatar>
+                      <Avatar sx={{ backgroundColor: "#deae68" }}>
+                        <AttachMoneyIcon />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      primary={expense.name}
+                      secondary={expense.description}
+                    />
+                    <Typography variant="body1" align="right">
+                      kr {expense.amount}
+                    </Typography>
+                  </ListItem>
+                );
+              })}
+              <ListItemButton
+                onClick={openCreateExpenseModal}
                 sx={{ color: "#00458b" }}
-                secondaryAction={
-                  <IconButton edge="end" aria-label="delete" onClick={() => {}}>
-                    <DeleteIcon />
-                  </IconButton>
-                }
               >
                 <ListItemAvatar>
-                  <Avatar sx={{ backgroundColor: "#deae68" }}>
-                    <AttachMoneyIcon />
+                  <Avatar sx={{ backgroundColor: "#00458b" }}>
+                    <AddIcon />
                   </Avatar>
                 </ListItemAvatar>
-                <ListItemText
-                  primary={expense.name}
-                  secondary={expense.description}
-                />
-                <Typography variant="body1" align="right">
-                  kr {expense.amount}
-                </Typography>
-              </ListItem>
-            ))}
-            <ListItemButton
-              onClick={openCreateExpenseModal}
-              sx={{ color: "#00458b" }}
-            >
-              <ListItemAvatar>
-                <Avatar sx={{ backgroundColor: "#00458b" }}>
-                  <AddIcon />
-                </Avatar>
-              </ListItemAvatar>
-              <ListItemText primary="Add expense" />
-            </ListItemButton>
-          </List>
+                <ListItemText primary="Add expense" />
+              </ListItemButton>
+            </List>
+          </Collapse>
         </Box>
       </Box>
+
+      {/* Modals */}
       <CreateExpence open={createExpenseOpen} setOpen={setCreateExpenseOpen} />
+      <EditExpence open={editExpenseOpen} setOpen={setEditExpenseOpen} />
     </>
   );
 };

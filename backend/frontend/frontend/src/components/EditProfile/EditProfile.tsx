@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import Modal from "@mui/material/Modal";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { Alert, Avatar, TextField } from "@mui/material";
+import { Alert, Avatar, Snackbar, TextField } from "@mui/material";
 import ProfilePictureModal from "../ProfilePicture/ProfilePicture";
 import { userService } from "../../utils/userService";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
 import "./EditProfile.css";
 import EditIcon from "@mui/icons-material/Edit";
-import IconButton from '@mui/material/IconButton';
+import IconButton from "@mui/material/IconButton";
 
 const modalStyle = {
   position: "absolute" as "absolute",
@@ -40,6 +40,7 @@ const EditProfileModal = ({
     useState(false);
 
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [isSnackbarOpen, setSnackbarOpen] = useState(false);
 
   useEffect(() => {
     setProfilePicture(userProfile.profilePicture);
@@ -60,6 +61,7 @@ const EditProfileModal = ({
       setSaveError("Failed to save profile. Try again.");
       return;
     }
+    setSnackbarOpen(true);
     onClose();
   };
 
@@ -75,6 +77,17 @@ const EditProfileModal = ({
   const handleClose = () => {
     onClose();
     setSaveError(null);
+  };
+
+  const handleCloseSnackbar = (
+    event?: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setSnackbarOpen(false);
   };
 
   return (
@@ -134,6 +147,16 @@ const EditProfileModal = ({
         onClose={() => setProfilePictureModalOpen(false)}
         onSelect={handleProfilePictureSelect}
       />
+
+      <Snackbar
+        open={isSnackbarOpen}
+        autoHideDuration={4000}
+        onClose={handleCloseSnackbar}
+      >
+        <Alert severity="success" variant="filled" sx={{ width: "100%" }}>
+          Profile updated!
+        </Alert>
+      </Snackbar>
     </>
   );
 };

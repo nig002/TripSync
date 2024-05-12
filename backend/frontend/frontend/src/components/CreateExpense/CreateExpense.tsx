@@ -1,13 +1,21 @@
 import { useState } from "react";
-import Backdrop from "@mui/material/Backdrop";
-import Box from "@mui/material/Box";
-import Modal from "@mui/material/Modal";
-import Fade from "@mui/material/Fade";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
+import {
+  Backdrop,
+  Box,
+  Modal,
+  Fade,
+  Typography,
+  Button,
+  TextField,
+  Alert,
+  TextareaAutosize,
+  ThemeProvider,
+  FormGroup,
+  FormControlLabel,
+  Switch,
+} from "@mui/material";
 import ModalClose from "@mui/joy/ModalClose";
-import Alert from "@mui/material/Alert";
+import { buttonTheme } from "../../themes/customTheme";
 
 const style = {
   position: "absolute" as "absolute",
@@ -31,13 +39,19 @@ interface CreateExpenseProps {
 }
 
 const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
+  const [amount, setAmount] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [split, setSplit] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
 
   const handleClose = () => {
     setOpen(false);
+    setAmount("");
+    setTitle("");
+    setSplit(false);
+    setDescription("");
   };
 
   const handleSubmitCreateExpense = async (
@@ -62,14 +76,14 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
     >
       <Fade in={open}>
         <Box sx={style}>
-          <ModalClose
-            onClick={handleClose}
-            variant="plain"
-            sx={{ m: 1, background: "transparent" }}
-          />
+          {/* <ModalClose
+              onClick={handleClose}
+              variant="plain"
+              sx={{ m: 1, background: "transparent" }}
+            /> */}
           <Typography
             id="transition-modal-title"
-            variant="h6"
+            variant="h5"
             component="h2"
             marginBottom={2}
           >
@@ -83,8 +97,8 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
           >
             <TextField
               type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
               label="Amount"
               placeholder="0"
               required
@@ -99,21 +113,42 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
               required
               fullWidth
             />
-            <TextField
-              type="text"
+            <TextareaAutosize
+              minRows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              label="Description"
               placeholder="Description"
               required
-              fullWidth
+              style={{
+                width: "100%",
+                padding: "18.5px 14px",
+                outlineColor: "#00458b",
+              }}
             />
+            <FormGroup>
+              <FormControlLabel
+                required
+                control={
+                  <Switch
+                    defaultChecked
+                    checked={split}
+                    onChange={(e) => setSplit(e.target.checked)}
+                    inputProps={{ "aria-label": "controlled" }}
+                  />
+                }
+                label="Split"
+                labelPlacement="start"
+                sx={{ alignSelf: "flex-start" }}
+              />
+            </FormGroup>
 
             {error && <Alert severity="error">{error}</Alert>}
 
-            <Button type="submit" variant="contained" color="primary">
-              Add
-            </Button>
+            <ThemeProvider theme={buttonTheme}>
+              <Button type="submit" variant="contained" color="primary">
+                Add
+              </Button>
+            </ThemeProvider>
           </Box>
         </Box>
       </Fade>
