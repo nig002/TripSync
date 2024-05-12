@@ -48,6 +48,8 @@ urlpatterns = [
 
     path('user/<int:user_id>/', views.UserDetailView.as_view(), name='user-detail'),
     
+    path('add-expense/', views.ExpenseCreateView.as_view(), name='add-expense'),
+
 
     
 

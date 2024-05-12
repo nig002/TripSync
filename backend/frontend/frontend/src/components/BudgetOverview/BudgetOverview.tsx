@@ -90,7 +90,12 @@ const expenses: Expense[] = [
   },
 ];
 
-const BudgetOverview: React.FC = () => {
+interface BudgetOverviewProps {
+  planId: number;
+  userId: number;
+}
+
+const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
   const [createExpenseOpen, setCreateExpenseOpen] = React.useState(false);
   const [editExpenseOpen, setEditExpenseOpen] = React.useState(false);
 
@@ -220,7 +225,7 @@ const BudgetOverview: React.FC = () => {
       </Box>
 
       {/* Modals */}
-      <CreateExpence open={createExpenseOpen} setOpen={setCreateExpenseOpen} />
+      <CreateExpence open={createExpenseOpen} setOpen={setCreateExpenseOpen} plan_id={planId} user_id={userId} />
       <EditExpence open={editExpenseOpen} setOpen={setEditExpenseOpen} />
     </>
   );

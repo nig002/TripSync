@@ -114,3 +114,15 @@ class PackingListItem(models.Model):
 
     def __str__(self):
         return self.item
+    
+
+class BudgetItem(models.Model):
+    plan = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    cost = models.IntegerField(default=0)
+    name = models.CharField(max_length=255)
+    description = models.TextField()
+    split = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.name

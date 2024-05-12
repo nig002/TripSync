@@ -8,8 +8,9 @@ from .serializers import UserRegisterSerializer, UserLoginSerializer, UserSerial
 from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
-from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem, AppUser
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer, PackingListItemPostSerializer
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem, AppUser, BudgetItem
+# from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer, PackingListItemPostSerializer, BudgetItemSerializer
+from .serializers import *
 from rest_framework.permissions import IsAuthenticated
 from datetime import date, timedelta
 
@@ -345,3 +346,21 @@ class UserDetailView(generics.RetrieveAPIView):
     lookup_field = 'user_id'
     lookup_url_kwarg = 'user_id'
 
+
+
+class ExpenseCreateView(generics.CreateAPIView):
+    queryset = BudgetItem.objects.all()
+    serializer_class = BudgetItemSerializer
+
+    def post(self, request, *args, **kwargs):
+        print(request.data)
+        serializer = self.get_serializer(data=request.data)
+        if serializer.is_valid():
+            self.perform_create(serializer)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        else:
+            print(serializer.errors)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)

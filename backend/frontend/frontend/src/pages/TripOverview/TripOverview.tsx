@@ -155,7 +155,7 @@ const TripPage: React.FC = () => {
                 backgroundColor: "white",
                 width: "100%",
                 borderBottom: "1px solid",
-                borderColor: "divider"
+                borderColor: "divider",
               }}
             >
               <ThemeProvider theme={tabTheme}>
@@ -181,11 +181,11 @@ const TripPage: React.FC = () => {
               </ThemeProvider>
             </AppBar>
             <TabPanel value="1">
-              <BudgetOverview />
+              <BudgetOverview planId={planId} userId={4} />
+              {/* TODO: fix user id */}
             </TabPanel>
             <TabPanel value="2">
               <PackingLists planId={planId}></PackingLists>
-              
             </TabPanel>
           </TabContext>
         </Grid>
