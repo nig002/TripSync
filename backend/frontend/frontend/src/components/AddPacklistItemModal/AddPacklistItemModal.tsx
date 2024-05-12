@@ -11,7 +11,7 @@ interface Props {
   open: boolean;
   onClose: () => void;
   refreshPackingLists: () => void;
-  itemDetails: PackingListItem;
+  itemDetails: any;
   packingListId: number;
 }
 
@@ -118,6 +118,10 @@ const EditModal: React.FC<Props> = ({
     if (itemDetails.id) {
       // Update existing item
       console.log("packeb by", packed_by.user_id);
+      if (!itemDetails.packed && packed) {
+        setPackedBy(userData);
+        console.log("TODO: set packed by to current logged in user");
+      }
       try {
         const response = await axios.put(
           `/edit-packing-list-item/${itemDetails.id}/`,

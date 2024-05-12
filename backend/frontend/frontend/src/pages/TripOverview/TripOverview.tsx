@@ -10,6 +10,7 @@ import { typographyTheme, tabTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import ChecklistIcon from "@mui/icons-material/Checklist";
 import PackingLists from "../../components/PackingList/PackingList";
+import CalendarHome from "../../components/CalendarHome/CalendarHome";
 
 const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
@@ -17,12 +18,15 @@ const TripPage: React.FC = () => {
 
   const [tab, setTab] = useState("1");
 
+  const [showCalendarHome, setShowCalendarHome] = useState(true);
+
   const handleChangeTab = (event: React.SyntheticEvent, newValue: string) => {
     setTab(newValue);
   };
 
   return (
     <ThemeProvider theme={typographyTheme}>
+
       <Grid container sx={{ height: "calc(100vh - 53.5px)" }}>
         {/* Section for the Menu */}
         <Grid
@@ -60,6 +64,12 @@ const TripPage: React.FC = () => {
             },
           }}
         >
+
+              <button onClick={() => setShowCalendarHome(!showCalendarHome)}>
+                Toggle Calendar View
+              </button>
+
+
           <TripMenu
             planId={planId}
             selectedDate={selectedDate}
@@ -100,11 +110,23 @@ const TripPage: React.FC = () => {
             },
           }}
         >
-          <CalendarInfo
-            planId={planId}
-            selectedDate={selectedDate}
-            setSelectedDate={setSelectedDate}
-          />
+
+          {showCalendarHome ? (
+            <>
+              <CalendarHome
+                planId={planId}
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+              />
+            </>
+          ) : (
+            <CalendarInfo
+              planId={planId}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+            />
+          )}
+
         </Grid>
 
         {/* Section for displaying Budget / Packing list */}
@@ -155,7 +177,7 @@ const TripPage: React.FC = () => {
                 backgroundColor: "white",
                 width: "100%",
                 borderBottom: "1px solid",
-                borderColor: "divider"
+                borderColor: "divider",
               }}
             >
               <ThemeProvider theme={tabTheme}>
@@ -185,7 +207,6 @@ const TripPage: React.FC = () => {
             </TabPanel>
             <TabPanel value="2">
               <PackingLists planId={planId}></PackingLists>
-              <Typography color="primary">Packing List</Typography>
             </TabPanel>
           </TabContext>
         </Grid>

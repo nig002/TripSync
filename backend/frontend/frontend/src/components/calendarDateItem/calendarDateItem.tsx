@@ -1,6 +1,5 @@
 import { CalendarDate } from "../../utils/constants";
 import { Typography, Card, CardActionArea } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 
 interface CalendarDateItemProps {
   calendarDate: CalendarDate;
@@ -27,16 +26,16 @@ const CalendarDateItem: React.FC<CalendarDateItemProps> = ({
       className={isSelected ? "selected" : ""}
       elevation={0}
       sx={{
-        backgroundColor: isSelected ? alpha("#000000", 0.06) : "#FFFFFF",
-        borderRadius: "0px", 
+        background: isSelected
+          ? "linear-gradient(90deg, rgba(0,0,0,0.05) 10%, rgba(0,0,0,0.05) 90%, white)"
+          : "#FFFFFF",
+        borderRadius: "2px",
       }}
     >
       <CardActionArea
         sx={{
-            paddingBottom: "10px",
-            paddingTop: "10px",
-            paddingRight: "38px",
-            paddingLeft: "38px",
+          padding: "10px 3px",
+          width: "161px",
         }}
       >
         <Typography variant="h6" color={isSelected ? "primary" : "grey"}>

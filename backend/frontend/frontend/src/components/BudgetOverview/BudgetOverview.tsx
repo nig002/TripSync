@@ -148,63 +148,73 @@ const BudgetOverview: React.FC = () => {
             Expenses
           </Typography>
           <Collapse in={expensesOpen} timeout="auto" unmountOnExit>
-            <List sx={{ alignItems: "center" }}>
-              {expenses.map((expense, index) => {
-                const [hovered, setHovered] = React.useState(false);
-
-                return (
-                  <ListItem
-                    key={index}
-                    onClick={openEditExpenseModal}
-                    sx={{
-                      color: "#00458b",
-                      ":hover": {
-                        background: "#f0f0f0",
-                      },
-                    }}
-                    secondaryAction={
-                      <IconButton
-                        edge="end"
-                        aria-label="delete"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          deleteExpense();
-                        }}
-                        onMouseOver={() => setHovered(true)}
-                        onMouseOut={() => setHovered(false)}
-                        sx={{ ":hover": { backgroundColor: "transparent" } }}
-                      >
-                        {hovered ? <DeleteOutlineIcon /> : <DeleteIcon />}
-                      </IconButton>
-                    }
-                  >
-                    <ListItemAvatar>
-                      <Avatar sx={{ backgroundColor: "#deae68" }}>
-                        <AttachMoneyIcon />
-                      </Avatar>
-                    </ListItemAvatar>
-                    <ListItemText
-                      primary={expense.name}
-                      secondary={expense.description}
-                    />
-                    <Typography variant="body1" align="right">
-                      kr {expense.amount}
-                    </Typography>
-                  </ListItem>
-                );
-              })}
-              <ListItemButton
-                onClick={openCreateExpenseModal}
-                sx={{ color: "#00458b" }}
+            {expenses.length === 0 ? (
+              <Typography
+                color="primary"
+                variant="body1"
+                sx={{ alignSelf: "start" }}
               >
-                <ListItemAvatar>
-                  <Avatar sx={{ backgroundColor: "#00458b" }}>
-                    <AddIcon />
-                  </Avatar>
-                </ListItemAvatar>
-                <ListItemText primary="Add expense" />
-              </ListItemButton>
-            </List>
+                You haven’t added any expenses yet.
+              </Typography>
+            ) : (
+              <List sx={{ alignItems: "center" }}>
+                {expenses.map((expense, index) => {
+                  const [hovered, setHovered] = React.useState(false);
+
+                  return (
+                    <ListItem
+                      key={index}
+                      onClick={openEditExpenseModal}
+                      sx={{
+                        color: "#00458b",
+                        ":hover": {
+                          background: "#f0f0f0",
+                        },
+                      }}
+                      secondaryAction={
+                        <IconButton
+                          edge="end"
+                          aria-label="delete"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            deleteExpense();
+                          }}
+                          onMouseOver={() => setHovered(true)}
+                          onMouseOut={() => setHovered(false)}
+                          sx={{ ":hover": { backgroundColor: "transparent" } }}
+                        >
+                          {hovered ? <DeleteOutlineIcon /> : <DeleteIcon />}
+                        </IconButton>
+                      }
+                    >
+                      <ListItemAvatar>
+                        <Avatar sx={{ backgroundColor: "#deae68" }}>
+                          <AttachMoneyIcon />
+                        </Avatar>
+                      </ListItemAvatar>
+                      <ListItemText
+                        primary={expense.name}
+                        secondary={expense.description}
+                      />
+                      <Typography variant="body1" align="right">
+                        kr {expense.amount}
+                      </Typography>
+                    </ListItem>
+                  );
+                })}
+                <ListItemButton
+                  onClick={openCreateExpenseModal}
+                  sx={{ color: "#00458b" }}
+                >
+                  <ListItemAvatar>
+                    <Avatar sx={{ backgroundColor: "#00458b" }}>
+                      <AddIcon />
+                    </Avatar>
+                  </ListItemAvatar>
+                  <ListItemText primary="Add expense" />
+                </ListItemButton>
+              </List>
+            )}
           </Collapse>
         </Box>
       </Box>

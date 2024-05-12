@@ -6,6 +6,7 @@ import { Typography, Card } from "@mui/material";
 import { typographyTheme } from "../../themes/customTheme";
 import { ThemeProvider } from "@mui/material/styles";
 import CalendarDateItem from "../../components/calendarDateItem/calendarDateItem";
+import CalendarHome from "../../components/calendarDateItem/calendarDateItem";
 
 interface TripMenuProps {
   planId: number;
@@ -102,10 +103,24 @@ const TripMenu: React.FC<TripMenuProps> = ({
 
   return (
     <ThemeProvider theme={typographyTheme}>
+      <Box
+        sx={{
+          width: "100%",
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: "background.default",
+          paddingBlock: "20px",
+          top: 0,
+          position: "sticky",
+          zIndex: 1,
+        }}
+      >
+        <Typography color="primary"> HOME </Typography>
+      </Box>
+
       <Box>
-        <Card>
-          bruh
-</Card>
         {calendarDates.length > 0
           ? calendarDates.map((calendarDate, index) => (
               <CalendarDateItem

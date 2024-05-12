@@ -90,6 +90,7 @@ class PlanCreateView(generics.CreateAPIView):
         PlannerGroup.objects.create(planner=plan, member=self.request.user)
         print("date for denne planen er: ", plan.date_from)
         self.addCalendarDates(plan.date_from, plan.date_to, plan)
+        self.addPackingLists(plan)
     
     def addCalendarDates(self, date_from, date_to, plan):
         print("Adding dates")
@@ -97,6 +98,44 @@ class PlanCreateView(generics.CreateAPIView):
         for i in range(delta.days + 1):
             current_date = date_from + timedelta(days=i)
             CalendarDate.objects.create(plan=plan, date=current_date, title="Title")
+
+    def addPackingLists(self, plan):
+        print("Adding packing list on plan create")
+        #Create a shared packing list
+        PackingList.objects.create(plan=plan, name="Shared Packing List", private=False, owner=plan.owner)
+
+        # for each member in the planner group, create a private packing list
+        members = PlannerGroup.objects.filter(planner=plan)
+        for member in members:
+            print("Adding private packing list for: ", member.member)
+            PackingList.objects.create(plan=plan, name="Private Packing List", private=True, owner=member.member)
+        
+        
+
+
+class resetPackingListButtonView(APIView):
+    def post(self, request, plan_id):
+        # Retrieve the plan based on the plan_id passed in the URL
+        plan = get_object_or_404(Plan, pk=plan_id)
+
+        # Delete existing packing lists for the plan
+        PackingList.objects.filter(plan=plan).delete()
+
+        # Call the function to add packing lists
+        self.addPackingLists(plan)
+
+        # Return a success response
+        return Response({"message": "Packing lists updated successfully"}, status=status.HTTP_200_OK)
+
+    def addPackingLists(self, plan):
+        #Create a shared packing list
+        PackingList.objects.create(plan=plan, name="Shared Packing List", private=False, owner=plan.owner)
+
+        # for each member in the planner group, create a private packing list
+        members = PlannerGroup.objects.filter(planner=plan)
+        for member in members:
+            print("Adding private packing list for: ", member.member)
+            PackingList.objects.create(plan=plan, name="Private Packing List", private=True, owner=member.member)
 
 
 
@@ -228,18 +267,39 @@ class PlanDetailView(generics.RetrieveAPIView):
 
 
 
+from django.http import Http404
+
 class PackingListByPlanView(generics.ListAPIView):
     serializer_class = PackingListSerializer
 
     def get_queryset(self):
+        user = self.request.user
         plan_id = self.kwargs.get('plan_id')
         objects_list = PackingList.objects.filter(plan__id=plan_id)
-        for i in range(len(objects_list)):
-            objects_list[i].items = PackingListItem.objects.filter(packing_list=objects_list[i].id)
-            for item in objects_list[i].items:
+
+        # Updated queryset processing
+        filtered_list = []
+        for packing_list in objects_list:
+            if not packing_list.private:
+                # If the packing list is not private, add it to the final list
+                filtered_list.append(packing_list)
+            elif packing_list.owner == user:
+                # If the packing list is private, ensure the user is the owner
+                filtered_list.append(packing_list)
+        
+        # Populate items for each packing list in the filtered list
+        for packing_list in filtered_list:
+            packing_list.items = PackingListItem.objects.filter(packing_list=packing_list)
+            for item in packing_list.items:
                 item.packed_by = AppUser.objects.get(user_id=item.packed_by_id)
-        return objects_list
-    
+
+        return filtered_list
+
+    def handle_exception(self, exc):
+        # Handle any potential exceptions like user not being owner of a private list
+        if isinstance(exc, Http404):
+            return Response({"detail": "Not found or no access"}, status=status.HTTP_404_NOT_FOUND)
+        return super().handle_exception(exc)
 
 
 class PackingListItemCreateView(generics.CreateAPIView):
@@ -284,3 +344,4 @@ class UserDetailView(generics.RetrieveAPIView):
     serializer_class = UserDetailSerializer
     lookup_field = 'user_id'
     lookup_url_kwarg = 'user_id'
+
