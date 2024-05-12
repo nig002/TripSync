@@ -112,8 +112,8 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
         <Grid item xs={12}>
           {selectedDate && (
             <Box display="flex" flexDirection="column" alignItems="center" width="100%">
-              <Typography variant="h4" color="primary" align="center">
-                {selectedDate.title} - {formattedDate}
+              <Typography variant="h4" color="primary" align="center" style={{paddingBottom:"16px"}}>
+                {selectedDate.title} | {formattedDate}
               </Typography>
               <Typography color="primary" align="center">
                 {selectedDate.description}
