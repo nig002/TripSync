@@ -1,5 +1,6 @@
 import React from "react";
 import { buttonTheme } from "../../themes/customTheme";
+import CreateExpence from "../CreateExpense/CreateExpense";
 
 import {
   Avatar,
@@ -85,74 +86,85 @@ const expenses: Expense[] = [
 ];
 
 const BudgetOverview: React.FC = () => {
+  const [createExpenseOpen, setCreateExpenseOpen] = React.useState(false);
+
+  const openCreateExpenseModal = () => {
+    setCreateExpenseOpen(true);
+  };
+
   return (
-    <Box sx={{ alignItems: "center" }}>
-      <Box sx={{ display: "flex", justifyContent: "right" }}>
-        <ThemeProvider theme={buttonTheme}>
-          <Button
-            variant="contained"
-            color="primary"
-            size="small"
-            aria-label="add"
-            onClick={() => {}}
-            sx={{ zIndex: 1 }}
+    <>
+      <Box sx={{ alignItems: "center" }}>
+        <Box sx={{ display: "flex", justifyContent: "right" }}>
+          <ThemeProvider theme={buttonTheme}>
+            <Button
+              variant="contained"
+              color="primary"
+              size="small"
+              aria-label="add"
+              onClick={openCreateExpenseModal}
+              sx={{ zIndex: 1 }}
+            >
+              <AddIcon sx={{ mr: 1 }} />
+              Add expense
+            </Button>
+          </ThemeProvider>
+        </Box>
+        
+        <Paper elevation={5} square={false} sx={style}>
+          <h1>kr 3580</h1>
+          <p>Add expenses to setup budget for the trip.</p>
+        </Paper>
+
+        <Box sx={{ display: "flex", flexDirection: "column" }}>
+          <Typography
+            sx={{ mt: 4, mb: 0, color: "#00458b" }}
+            variant="h6"
+            component="div"
           >
-            <AddIcon sx={{ mr: 1 }} />
-            Add expense
-          </Button>
-        </ThemeProvider>
-      </Box>
-      <Paper elevation={5} square={false} sx={style}>
-        <h1>kr 3580</h1>
-        <p>Add expenses to setup budget for the trip.</p>
-      </Paper>
-      <Box sx={{ display: "flex", flexDirection: "column" }}>
-        <Typography
-          sx={{ mt: 4, mb: 0, color: "#00458b" }}
-          variant="h6"
-          component="div"
-        >
-          Expenses
-        </Typography>
-        <List sx={{ alignItems: "center" }}>
-          {expenses.map((expense, index) => (
-            <ListItem
-              key={index}
+            Expenses
+          </Typography>
+          <List sx={{ alignItems: "center" }}>
+            {expenses.map((expense, index) => (
+              <ListItem
+                key={index}
+                sx={{ color: "#00458b" }}
+                secondaryAction={
+                  <IconButton edge="end" aria-label="delete" onClick={() => {}}>
+                    <DeleteIcon />
+                  </IconButton>
+                }
+              >
+                <ListItemAvatar>
+                  <Avatar sx={{ backgroundColor: "#deae68" }}>
+                    <AttachMoneyIcon />
+                  </Avatar>
+                </ListItemAvatar>
+                <ListItemText
+                  primary={expense.name}
+                  secondary={expense.description}
+                />
+                <Typography variant="body1" align="right">
+                  kr {expense.amount}
+                </Typography>
+              </ListItem>
+            ))}
+            <ListItemButton
+              onClick={openCreateExpenseModal}
               sx={{ color: "#00458b" }}
-              secondaryAction={
-                <IconButton edge="end" aria-label="delete" onClick={() => {}}>
-                  <DeleteIcon />
-                </IconButton>
-              }
             >
               <ListItemAvatar>
-                <Avatar sx={{ backgroundColor: "#deae68" }}>
-                  <AttachMoneyIcon />
+                <Avatar sx={{ backgroundColor: "#00458b" }}>
+                  <AddIcon />
                 </Avatar>
               </ListItemAvatar>
-              <ListItemText
-                primary={expense.name}
-                secondary={expense.description}
-              />
-              <Typography variant="body1" align="right">
-                kr {expense.amount}
-              </Typography>
-            </ListItem>
-          ))}
-          <ListItemButton onClick={() => {}} sx={{ color: "#00458b" }}>
-            <ListItemAvatar>
-              <Avatar sx={{ backgroundColor: "#00458b" }}>
-                <AddIcon />
-              </Avatar>
-            </ListItemAvatar>
-            <ListItemText
-              primary="Add expense"
-              // secondary="Click here to add a new expense"
-            />
-          </ListItemButton>
-        </List>
+              <ListItemText primary="Add expense" />
+            </ListItemButton>
+          </List>
+        </Box>
       </Box>
-    </Box>
+      <CreateExpence open={createExpenseOpen} setOpen={setCreateExpenseOpen} />
+    </>
   );
 };
 
