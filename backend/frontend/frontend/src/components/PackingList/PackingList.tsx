@@ -6,6 +6,7 @@ import EditModal from "../AddPacklistItemModal/AddPacklistItemModal";
 import { ProfilePicture, profilePictures } from "../../utils/constants";
 import { Avatar } from "@mui/material";
 import { userService } from "../../utils/userService";
+import { NavItem } from "react-bootstrap";
 
 interface PackingList {
   id: number;
@@ -20,6 +21,7 @@ interface PackingListItem {
   quantity: number;
   packed: boolean;
   packed_by: AppUser;
+  packing_list: number;
 }
 
 interface AppUser {
@@ -33,10 +35,12 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [packingLists, setPackingLists] = useState<PackingList[]>([]);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState<PackingListItem | null>(null);
+  const [currentPackingList, setCurrentPackingList] = useState<number>(-1);
   const [profilePicture, setProfilePicture] = useState(0);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [testUser, setTestUser] = useState<AppUser | null>(null);
+  const [currentUserId, setCurrentUserId] = useState(null);
 
   // set test user to see if it works
   useEffect(() => {
@@ -44,6 +48,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
       try {
         const data = await userService.getUserInfoById(2);
         setTestUser(data.user);
+        console.log("DEBUG PACKLIST: Test user:", data.user.email);
       } catch (error) {
         // Handle error
       }
@@ -59,6 +64,9 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
         setProfilePicture(data.user.picture_index);
         setUsername(data.user.username);
         setEmail(data.user.email);
+        setCurrentUserId(data.user.user_id);
+
+        console.log("USER ID !!!", data.user.user_id);
       } catch (error) {
         // Handle error
       }
@@ -108,6 +116,8 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                 key={item.id}
                 className="calendarItemTile"
                 onClick={() => {
+                  setCurrentPackingList(list.id);
+                  console.log("Updated currentPackingList to:", list.id); // Debugging
                   handleOpenEditModal();
                   setCurrentItem(item);
                 }}
@@ -135,22 +145,29 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
           ) : (
             <p>No items found for this packing list.</p>
           )}
-          <button onClick={handleOpenEditModal}>+</button>
+          <button
+            onClick={() => {
+              setCurrentPackingList(list.id);
+              handleOpenEditModal();
+            }}
+          >
+            +
+          </button>
           <EditModal
             open={isEditModalOpen}
             onClose={() => {
               handleCloseEditModal();
               setCurrentItem(null);
             }}
-            packingListId={list.id} // Assuming you're editing items for this specific packing list
             refreshPackingLists={fetchPackingLists} // Function to refresh the lists after changes
+            packingListId={currentPackingList}
             itemDetails={
               currentItem || {
                 item: "",
                 quantity: 1,
                 packed: false,
-                packing_list: list.id,
                 id: null,
+                packed_by: currentUserId,
               }
             }
           />

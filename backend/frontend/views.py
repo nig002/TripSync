@@ -9,7 +9,7 @@ from rest_framework import permissions, status, generics
 from rest_framework.generics import RetrieveAPIView
 from .validations  import custom_validation, validate_email, validate_password
 from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, CalendarDate, PackingList, PackingListItem, AppUser
-from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer
+from .serializers import PlanSerializer, TaskSerializer, PlannerGroupSerializer, CustomPlanSerializer, CalendarDateSerializer, CalendarDateItemSerializer, PackingListSerializer, PackingListItemSerializer, PackingListItemSerializer, UserDetailSerializer, PackingListItemPostSerializer
 from rest_framework.permissions import IsAuthenticated
 from datetime import date, timedelta
 
@@ -244,7 +244,7 @@ class PackingListByPlanView(generics.ListAPIView):
 
 class PackingListItemCreateView(generics.CreateAPIView):
     queryset = PackingListItem.objects.all()
-    serializer_class = PackingListItemSerializer
+    serializer_class = PackingListItemPostSerializer
 
     def post(self, request, *args, **kwargs):
         print(request.data)
@@ -260,7 +260,7 @@ class PackingListItemCreateView(generics.CreateAPIView):
 
 class PackingListItemUpdateView(generics.UpdateAPIView):
     queryset = PackingListItem.objects.all()
-    serializer_class = PackingListItemSerializer
+    serializer_class = PackingListItemPostSerializer
     lookup_field = 'id'
     lookup_url_kwarg = 'item_id'
 

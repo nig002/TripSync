@@ -10,9 +10,9 @@ import { userService } from "../../utils/userService";
 interface Props {
   open: boolean;
   onClose: () => void;
-  packingListId: number;
   refreshPackingLists: () => void;
   itemDetails: PackingListItem;
+  packingListId: number;
 }
 
 interface PackingListItem {
@@ -20,8 +20,7 @@ interface PackingListItem {
   item: string;
   quantity: number;
   packed: boolean;
-  packing_list: number;
-  packed_by: number;
+  packed_by: AppUser;
 }
 
 interface AppUser {
@@ -46,22 +45,20 @@ const modalStyle = {
 const EditModal: React.FC<Props> = ({
   open,
   onClose,
-  packingListId,
   refreshPackingLists,
   itemDetails,
+  packingListId,
 }) => {
   const [item, setItem] = useState(itemDetails.item);
   const [quantity, setQuantity] = useState(itemDetails.quantity);
   const [packed, setPacked] = useState(itemDetails.packed);
-  const [packing_list, setPackingList] = useState(itemDetails.packing_list);
-  // const [packed_by, setPackedBy] = useState(itemDetails.packed_by);
+  const [packed_by, setPackedBy] = useState(itemDetails.packed_by);
 
   useEffect(() => {
     setItem(itemDetails.item);
     setQuantity(itemDetails.quantity);
     setPacked(itemDetails.packed);
-    setPackingList(itemDetails.packing_list);
-    // setPackedBy(itemDetails.packed_by);
+    setPackedBy(itemDetails.packed_by);
   }, [itemDetails]);
 
   const [error, setError] = useState<string>("");
@@ -109,12 +106,18 @@ const EditModal: React.FC<Props> = ({
       return;
     }
 
+    if (packingListId < 0) {
+      setError("No packing list selected");
+      return;
+    }
+
     if (!userData) {
       setError("Failed to save changes. Please try again.");
       return;
     }
     if (itemDetails.id) {
       // Update existing item
+      console.log("packeb by", packed_by.user_id);
       try {
         const response = await axios.put(
           `/edit-packing-list-item/${itemDetails.id}/`,
@@ -123,7 +126,7 @@ const EditModal: React.FC<Props> = ({
             quantity: quantity,
             packed: packed,
             packing_list: packingListId,
-            packed_by: userData?.user_id,
+            // packed_by: packed_by,
           }
         );
         if (response.status >= 200 && response.status < 300) {
@@ -145,7 +148,7 @@ const EditModal: React.FC<Props> = ({
         quantity: quantity,
         packed: packed,
         packing_list: packingListId,
-        packed_by: userData?.user_id,
+        packed_by: packed_by,
       });
       if (response.status >= 200 && response.status < 300) {
         refreshPackingLists();
