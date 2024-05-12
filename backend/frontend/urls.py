@@ -15,7 +15,6 @@ urlpatterns = [
     path('about/', front, name='front-about'),
     path('contact/', front, name='front-contact'),
     path('calendar/', front, name='front-calendar'),
-    # path('calendar/<int:plan_id>/', front, name='front-calendar-plan'),
     
     # Auth API
     path('register/', views.UserRegister.as_view(), name='register'),
@@ -37,6 +36,17 @@ urlpatterns = [
     path('edit-calendar-item/<int:event_id>/', views.CalendarItemUpdateView.as_view(), name='calendar-item-update'),
     path('delete-calendar-item/<int:event_id>/', views.CalendarItemDeleteView.as_view(), name='calendar-item-delete'),
     path('reset-calendar/<int:plan_id>/', views.resetCalendarButtonView.as_view(), name='reset-calendar'),
+    path('plan/<int:plan_id>/', views.PlanDetailView.as_view(), name='plan-detail'), # get a spesiffic plan by id
+    path('packing-lists/<int:plan_id>/', views.PackingListByPlanView.as_view(), name='packing-lists-by-plan'),
+    path('add-packing-list-item/', views.PackingListItemCreateView.as_view(), name='add-packing-list-item'),
+
+    path('edit-packing-list-item/<int:item_id>/', views.PackingListItemUpdateView.as_view(), name='edit-packing-list-item'),
+
+    path('delete-packing-list-item/<int:item_id>/', views.PackingListItemDeleteView.as_view(), name='delete-packing-list-item'),
+
+
+    path('user/<int:user_id>/', views.UserDetailView.as_view(), name='user-detail'),
+
     
 
 ]

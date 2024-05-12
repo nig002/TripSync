@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from django.core.exceptions import ValidationError
-from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, PackingListItem, PackingList, AppUser
 
 UserModel = get_user_model()
 
@@ -76,8 +76,26 @@ class CalendarDateItemSerializer(serializers.ModelSerializer):
         fields = ['id', 'calendar_date', 'title', 'description', 'time_from', 'time_to']
 
 
-# calendar_date = models.ForeignKey(CalendarDate, on_delete=models.CASCADE)
-#     title = models.CharField(max_length=255)
-#     description = models.TextField()
-#     time_from = models.TimeField()
-#     time_to = models.TimeField()
+class UserDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AppUser
+        fields = ['user_id', 'email', 'username', 'picture_index']
+
+
+class PackingListItemSerializer(serializers.ModelSerializer):
+    packed_by = UserDetailSerializer()
+    class Meta:
+        model = PackingListItem
+        fields = ['id', 'item', 'quantity', 'packed', 'packing_list', 'packed_by']
+
+class PackingListItemPostSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PackingListItem
+        fields = ['id', 'item', 'quantity', 'packed', 'packing_list', 'packed_by']
+
+class PackingListSerializer(serializers.ModelSerializer):
+    items = PackingListItemSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = PackingList
+        fields = ['id', 'plan', 'owner', 'name', 'private', 'items']
