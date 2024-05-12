@@ -103,6 +103,12 @@ class PlanCreateView(generics.CreateAPIView):
         print("Adding packing list on plan create")
         #Create a shared packing list
         PackingList.objects.create(plan=plan, name="Shared Packing List", private=False, owner=plan.owner)
+
+        # for each member in the planner group, create a private packing list
+        members = PlannerGroup.objects.filter(planner=plan)
+        for member in members:
+            print("Adding private packing list for: ", member.member)
+            PackingList.objects.create(plan=plan, name="Private Packing List", private=True, owner=member.member)
         
         
 
