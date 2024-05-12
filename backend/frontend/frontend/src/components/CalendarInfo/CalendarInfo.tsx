@@ -117,17 +117,28 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
               alignItems="center"
               width="100%"
             >
-              <Typography
-                variant="h4"
-                color="primary"
-                align="center"
+              <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
                 style={{ paddingBottom: "16px" }}
               >
-                {selectedDate.title} | {formattedDate}
+                <Typography variant="h4" color="primary">
+                  {selectedDate.title}
+                </Typography>
+                <Typography
+                  variant="h4"
+                  color="grey"
+                  sx={{ marginLeft: "10px" }}
+                >
+                  {formattedDate}
+                </Typography>
+              </Box>
+
+              <Typography color="primary" align="center" sx={{marginBottom:"20px"}}>
+                Description of the trip goes here {selectedDate.description}
               </Typography>
-              <Typography color="primary" align="center">
-                {selectedDate.description}
-              </Typography>
+
               <Grid container spacing={2} style={{ padding: "0 70px" }}>
                 {selectedDate.items.map((item) => (
                   <Grid item xs={12}>
