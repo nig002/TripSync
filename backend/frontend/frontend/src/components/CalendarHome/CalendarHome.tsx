@@ -1,3 +1,5 @@
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import PhoneIcon from '@mui/icons-material/Phone';
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import {
@@ -129,7 +131,7 @@ const CalendarHome: React.FC = () => {
               </Grid>
             </Box>
             <CardContent>
-              <Typography variant="h5">{tripDetails.title}</Typography>
+            <Typography color="primary" variant="h5" style={{ fontWeight: 'bold', marginBottom: "12px" }}>{tripDetails.title}</Typography>
               <Container maxWidth="sm" style={{ marginBottom: "52px" }}>
                 <Typography>{tripDetails.description}</Typography>
               </Container>
@@ -142,7 +144,7 @@ const CalendarHome: React.FC = () => {
                 >
                   <Grid item xs={6}>
                     <Typography variant="h6" align="center">
-                      Phone numbers
+                      <PhoneIcon color="primary" /> Phone numbers
                     </Typography>
                     {tripDetails.groupMembers.map((member, index) => {
                       // Find the phone number for the current member
@@ -166,6 +168,7 @@ const CalendarHome: React.FC = () => {
                   </Grid>
                   <Grid item xs={6}>
                     <Typography variant="h6" align="center">
+<LocationOnOutlinedIcon color="secondary" />
                       Addresses
                     </Typography>
                     {tripDetails.addresses.map((address, index) => (
