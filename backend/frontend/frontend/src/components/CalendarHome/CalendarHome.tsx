@@ -1,7 +1,8 @@
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+// import { Plan } from "../../utils/constants";
 import CropOriginalIcon from "@mui/icons-material/CropOriginal";
 import PhoneIcon from "@mui/icons-material/Phone";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Container } from "@mui/material";
 import {
   Box,
@@ -19,38 +20,56 @@ import {
 import { buttonTheme, typographyTheme } from "../../themes/customTheme";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
 import AddTripMember from "../AddTripMember/AddTripMember";
+import axios from "axios";
 
 // Mock data simulating a response from the backend
-const mockTripDetails = {
-  image: "https://source.unsplash.com/random/800x600?alps",
-  title: "Adventure in the Alps",
-  description:
-    "Join us for an unforgettable adventure in the Alps with breathtaking views and thrilling hikes.",
-  groupMembers: ["Alice", "Bob", "Charlie"],
-  phoneNumbers: [
-    { name: "Alice", number: "+123456789" },
-    { name: "Bob", number: "+987654321" },
-  ],
-  addresses: ["123 Alpine Road", "789 Mountain Blvd"],
-};
+// const mockTripDetails = {
+//   image: "https://source.unsplash.com/random/800x600?alps",
+//   title: "Adventure in the Alps",
+//   description:
+//     "Join us for an unforgettable adventure in the Alps with breathtaking views and thrilling hikes.",
+//   groupMembers: ["Alice", "Bob", "Charlie"],
+//   phoneNumbers: [
+//     { name: "Alice", number: "+123456789" },
+//     { name: "Bob", number: "+987654321" },
+//   ],
+//   addresses: ["123 Alpine Road", "789 Mountain Blvd"],
+//   date: "1 May - 15 May",
+// };
 
-interface PhoneNumber {
+// interface PhoneNumber {
+//   name: string;
+//   number: string;
+// }
+
+// interface TripDetails {
+//   image: string;
+//   title: string;
+//   description: string;
+//   groupMembers: string[];
+//   phoneNumbers: PhoneNumber[];
+//   addresses: string[];
+//   date: string;
+// }
+
+interface CalendarHomeProps {
+  planId: number;
+}
+
+interface Plan {
   name: string;
-  number: string;
-}
-
-interface TripDetails {
+  owner: number;
+  createdAt: Date;
+  dateFrom: Date;
+  dateTo: Date;
   image: string;
-  title: string;
-  description: string;
-  groupMembers: string[];
-  phoneNumbers: PhoneNumber[];
-  addresses: string[];
+  date_from: string;
+  date_to: string;
 }
 
-const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
+const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
   // State to hold trip details
-  const [tripDetails, setTripDetails] = useState<TripDetails>(mockTripDetails);
+  const [tripDetails, setTripDetails] = useState<Plan>();
 
   const [open, setOpen] = useState(false);
   const [isAddTripMemberOpen, setAddTripMemberOpen] = useState(false);
@@ -63,6 +82,26 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
     setOpen(false);
   };
 
+  useEffect(() => {
+    fetchTrip();
+  }, [planId]); // Dependency on planId to refetch when it changes
+
+  const fetchTrip = async () => {
+    try {
+      console.log("fetching planid trip details", planId);
+      const response = await axios.get(`/plan/${planId}`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      console.log("DATA ÅÅÅÅÅÅÅÅÅ fetched:", response.data);
+      // console.log("DEBUG EXPENSES: Expenses fetched:", response.data);
+      setTripDetails(response.data);
+    } catch (error) {
+      console.error("Failed to fetch plan:", error);
+    }
+  };
+
   return (
     <ThemeProvider theme={typographyTheme}>
       <Grid container spacing={2}>
@@ -72,7 +111,8 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
               <CardMedia
                 component="img"
                 height="162"
-                image={tripDetails.image}
+                // image={tripDetails?.image}
+                image={`https://source.unsplash.com/random/800x600?alps`}
                 alt="Trip Image"
                 style={{
                   width: "97%",
@@ -104,13 +144,21 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
                 alignItems="center"
               >
                 <Grid item>
-                  <Typography color="grey" sx={{ marginLeft: "5px" }}>
-                    {tripDetails.date}1 May - 15 May
+                  <Typography color="grey" sx={{ marginLeft: "10px" }}>
+                    {new Date(tripDetails?.date_from || "").toLocaleDateString(
+                      "en-GB",
+                      { day: "numeric", month: "short" }
+                    )}{" "}
+                    -{" "}
+                    {new Date(tripDetails?.date_to || "").toLocaleDateString(
+                      "en-GB",
+                      { day: "numeric", month: "short" }
+                    )}
                   </Typography>
                 </Grid>
                 <Grid item>
                   <Grid container spacing={1}>
-                    {tripDetails.groupMembers.map((member, index) => (
+                    {/* {tripDetails.groupMembers.map((member, index) => (
                       <Grid item key={index}>
                         <img
                           src="/static/hinduMale.png"
@@ -118,7 +166,7 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
                           style={{ width: "25px", borderRadius: "50%" }}
                         />{" "}
                       </Grid>
-                    ))}
+                    ))} */}
                     <ThemeProvider theme={buttonTheme}>
                       <IconButton
                         aria-label="add person"
@@ -138,10 +186,11 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
                 variant="h5"
                 style={{ fontWeight: "bold", marginBottom: "12px" }}
               >
-                {tripDetails.title}
+                {tripDetails && tripDetails.name ? tripDetails.name : ""}{" "}
               </Typography>
               <Container maxWidth="sm" style={{ marginBottom: "52px" }}>
-                <Typography>{tripDetails.description}</Typography>
+                {/* <Typography>{tripDetails.description}</Typography> */}
+                <Typography>Sample description Irure nisi ex incididunt reprehenderit velit. Laborum aute pariatur dolore magna tempor ad duis magna amet quis excepteur anim. Eiusmod mollit ipsum qui Lorem laborum Lorem do mollit elit sint qui ut sit.</Typography>
               </Container>
               <List>
                 <Grid
@@ -151,10 +200,10 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
                   justifyContent="center"
                 >
                   <Grid item xs={6}>
-                    <Typography variant="h6" align="center">
+                    <Typography color="grey" variant="h6" align="center">
                       <PhoneIcon color="primary" /> Phone numbers
                     </Typography>
-                    {tripDetails.groupMembers.map((member, index) => {
+                    {/* {tripDetails.groupMembers.map((member, index) => {
                       // Find the phone number for the current member
                       const phoneNumber = tripDetails.phoneNumbers.find(
                         (phone) => phone.name === member
@@ -172,18 +221,18 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
                           />
                         </ListItem>
                       );
-                    })}
+                    })} */}
                   </Grid>
                   <Grid item xs={6}>
-                    <Typography variant="h6" align="center">
+                    <Typography color="grey" variant="h6" align="center">
                       <LocationOnOutlinedIcon color="secondary" />
                       Addresses
                     </Typography>
-                    {tripDetails.addresses.map((address, index) => (
+                    {/* {tripDetails.addresses.map((address, index) => (
                       <ListItem key={index}>
                         <ListItemText primary={address} align="center" />
                       </ListItem>
-                    ))}
+                    ))} */}
                   </Grid>
                 </Grid>
               </List>

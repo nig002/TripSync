@@ -87,7 +87,7 @@ const ImageMarked = styled("span")(({ theme }) => ({
 
 const TripList: React.FC<TripListProps> = ({ refreshedTiles, reloadTiles }) => {
   const { isAuthenticated } = useAuthFunctions();
-  const [plans, setPlans] = useState<Plan[]>([]);
+  const [plans, setPlans] = useState<Plan[]>([])
 
   const navigate = useNavigate();
 
