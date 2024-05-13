@@ -16,11 +16,6 @@ import {
 import { buttonTheme, typographyTheme } from "../../themes/customTheme";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
 import EditIcon from "@mui/icons-material/Edit";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import Button from "@mui/material/Button";
 
 // Mock data simulating a response from the backend
 const mockTripDetails = {
@@ -36,15 +31,6 @@ const mockTripDetails = {
   addresses: ["123 Alpine Road", "789 Mountain Blvd"],
 };
 
-const [open, setOpen] = useState(false);
-
-const handleClickOpen = () => {
-  setOpen(true);
-};
-
-const handleClose = () => {
-  setOpen(false);
-};
 
 interface PhoneNumber {
   name: string;
@@ -60,44 +46,53 @@ interface TripDetails {
   addresses: string[];
 }
 
-const TripInfo: React.FC = () => {
+const CalendarHome: React.FC = () => {
   // State to hold trip details
   const [tripDetails, setTripDetails] = useState<TripDetails>(mockTripDetails);
+
+  const [open, setOpen] = useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   return (
     <ThemeProvider theme={typographyTheme}>
       <Grid container spacing={2}>
         <Grid item xs={12}>
           <Card elevation={0}>
-
-<Box position="relative">
-            <CardMedia
-              component="img"
-              height="162"
-              image={tripDetails.image}
-              alt="Trip Image"
-              style={{
-                width: "97%",
-                objectFit: "cover",
-                margin: "auto",
-                borderTopLeftRadius: "10px",
-                borderTopRightRadius: "10px",
-                // position: "relative",
-              }}
-            />
-            <IconButton
-              onClick={handleClickOpen}
-              style={{
-                position: "absolute",
-                top: 0,
-                right: 0,
-                zIndex:9999,
-                color: "white",
-              }}
-            >
-              <EditIcon />
-            </IconButton>
-</Box>
+            <Box position="relative">
+              <CardMedia
+                component="img"
+                height="162"
+                image={tripDetails.image}
+                alt="Trip Image"
+                style={{
+                  width: "97%",
+                  objectFit: "cover",
+                  margin: "auto",
+                  borderTopLeftRadius: "10px",
+                  borderTopRightRadius: "10px",
+                  // position: "relative",
+                }}
+              />
+              <IconButton
+                onClick={handleClickOpen}
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  right: 0,
+                  zIndex: 9999,
+                  color: "white",
+                }}
+              >
+                <EditIcon />
+              </IconButton>
+            </Box>
 
             <Box p={1}>
               <Grid
@@ -189,4 +184,4 @@ const TripInfo: React.FC = () => {
   );
 };
 
-export default TripInfo;
+export default CalendarHome;
