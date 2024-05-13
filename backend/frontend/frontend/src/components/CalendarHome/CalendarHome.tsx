@@ -54,7 +54,6 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
 
   const [open, setOpen] = useState(false);
   const [isAddTripMemberOpen, setAddTripMemberOpen] = useState(false);
-  const planId = Number(localStorage.getItem("plan_id"));
 
   const handleClickOpen = () => {
     setOpen(true);
