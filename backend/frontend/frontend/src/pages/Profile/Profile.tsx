@@ -18,6 +18,8 @@ const ProfilePage: React.FC = () => {
   const [profilePicture, setProfilePicture] = useState(0);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [fullName, setFullName] = useState("");
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -26,6 +28,8 @@ const ProfilePage: React.FC = () => {
         setProfilePicture(data.user.picture_index);
         setUsername(data.user.username);
         setEmail(data.user.email);
+        setPhoneNumber(data.user.phone_number);
+        setFullName(data.user.full_name);
       } catch (error) {
         // Handle error
       }
@@ -72,6 +76,8 @@ const ProfilePage: React.FC = () => {
             profilePicture: profilePicture,
             username: username,
             email: email,
+            phoneNumber: phoneNumber,
+            fullName: fullName,
           }}
         />
         <div className="trips-section">
