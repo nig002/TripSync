@@ -103,5 +103,5 @@ class PackingListSerializer(serializers.ModelSerializer):
 class BudgetItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = BudgetItem
-        fields = ['id', 'plan', 'owner', 'cost', 'name', 'description']
+        fields = ['id', 'plan', 'owner', 'cost', 'name', 'description', 'split']
 

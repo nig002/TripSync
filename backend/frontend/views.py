@@ -384,3 +384,12 @@ class ExpenseUpdateView(generics.UpdateAPIView):
     def put(self, request, *args, **kwargs):
         return self.update(request, *args, **kwargs)
     
+
+class ExpenseDeleteView(generics.DestroyAPIView):
+    queryset = BudgetItem.objects.all()
+    serializer_class = BudgetItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'expense_id'
+
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)

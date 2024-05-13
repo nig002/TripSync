@@ -46,11 +46,12 @@ interface Expense {
   cost: number;
   owner: number;
   split: boolean;
+  plan: number;
 }
 
 interface BudgetOverviewProps {
   planId: number;
-  userId: number;
+  userId: number;   
 }
 
 const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
@@ -73,8 +74,17 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
     setEditExpenseOpen(true);
   };
 
-  const deleteExpense = () => {
-    console.log("Not implemented");
+  const deleteExpense = async (id: number) => {
+    try {
+      const response = await axios.delete(`/delete-expense/${id}/`);
+      if (response.status >= 200 && response.status < 300) {
+        fetchExpenses();
+      } else {
+        console.error("Failed to delete expense");
+      }
+    } catch (error) {
+      console.error("Failed to delete expense", error);
+    }
   };
 
   useEffect(() => {
@@ -183,13 +193,17 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
                         aria-label="delete"
                         onClick={(event) => {
                           event.stopPropagation();
-                          deleteExpense();
+                          deleteExpense(expense.id);
                         }}
                         onMouseOver={() => setHoveredIndex(index)}
                         onMouseOut={() => setHoveredIndex(null)}
                         sx={{ ":hover": { backgroundColor: "transparent" } }}
                       >
-                        {hoveredIndex ? <DeleteOutlineIcon /> : <DeleteIcon />}
+                        {hoveredIndex === index ? (
+                          <DeleteOutlineIcon />
+                        ) : (
+                          <DeleteIcon />
+                        )}
                       </IconButton>
                     }
                   >
@@ -231,11 +245,13 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
         setOpen={setCreateExpenseOpen}
         plan_id={planId}
         user_id={userId}
+        refreshExpenseList={fetchExpenses}
       />
       <EditExpence
         open={editExpenseOpen}
         setOpen={setEditExpenseOpen}
         curr_expense={curr_expense}
+        refreshExpenseList={fetchExpenses}
       />
     </>
   );

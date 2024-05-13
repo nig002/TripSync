@@ -40,6 +40,7 @@ interface CreateExpenseProps {
   setOpen: (open: boolean) => void;
   plan_id: number;
   user_id: number;
+  refreshExpenseList: () => void;
 }
 
 const CreateExpence: React.FC<CreateExpenseProps> = ({
@@ -47,6 +48,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
   setOpen,
   plan_id,
   user_id,
+  refreshExpenseList,
 }) => {
   const [amount, setAmount] = useState("");
   const [title, setTitle] = useState("");
@@ -80,7 +82,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
         plan: plan_id,
       });
       if (response.status >= 200 && response.status < 300) {
-        // TODO: update the expenses list
+        refreshExpenseList();
         handleClose();
       } else {
         throw new Error("Failed to add item");
