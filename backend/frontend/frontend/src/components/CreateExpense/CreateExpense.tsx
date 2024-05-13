@@ -1,4 +1,6 @@
 import { useState } from "react";
+import axios from "axios";
+
 import {
   Backdrop,
   Box,
@@ -36,9 +38,18 @@ const style = {
 interface CreateExpenseProps {
   open: boolean;
   setOpen: (open: boolean) => void;
+  plan_id: number;
+  user_id: number;
+  refreshExpenseList: () => void;
 }
 
-const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
+const CreateExpence: React.FC<CreateExpenseProps> = ({
+  open,
+  setOpen,
+  plan_id,
+  user_id,
+  refreshExpenseList,
+}) => {
   const [amount, setAmount] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -58,6 +69,34 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    console.log("submitting AAAAAWGJTHHTHTHTHTHH");
+    console.log(amount, title, description, split);
+
+    try {
+      const response = await axios.post(`/add-expense/`, {
+        cost: amount,
+        name: title,
+        description: description ? description : "",
+        split: split,
+        owner: user_id,
+        plan: plan_id,
+      });
+      if (response.status >= 200 && response.status < 300) {
+        refreshExpenseList();
+        handleClose();
+      } else {
+        throw new Error("Failed to add item");
+      }
+
+      // Handle the response here. For example, you might want to clear the form fields:
+      setAmount("");
+      setTitle("");
+      setDescription("");
+      setSplit(false);
+    } catch (error) {
+      // Handle the error here. For example, you might want to log it or show an error message.
+      console.error(error);
+    }
   };
 
   return (
@@ -118,7 +157,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Description"
-              required
+              // required
               style={{
                 width: "100%",
                 padding: "18.5px 14px",
@@ -127,7 +166,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({ open, setOpen }) => {
             />
             <FormGroup>
               <FormControlLabel
-                required
+                // required
                 control={
                   <Switch
                     defaultChecked

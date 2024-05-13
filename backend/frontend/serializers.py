@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from django.core.exceptions import ValidationError
-from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, PackingListItem, PackingList, AppUser
+from .models import Plan, Task, PlannerGroup, CalendarDate, CalendarDateItem, PackingListItem, PackingList, AppUser, BudgetItem
 
 UserModel = get_user_model()
 
@@ -99,3 +99,9 @@ class PackingListSerializer(serializers.ModelSerializer):
     class Meta:
         model = PackingList
         fields = ['id', 'plan', 'owner', 'name', 'private', 'items']
+
+class BudgetItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = BudgetItem
+        fields = ['id', 'plan', 'owner', 'cost', 'name', 'description', 'split']
+

@@ -40,14 +40,17 @@ urlpatterns = [
     path('plan/<int:plan_id>/', views.PlanDetailView.as_view(), name='plan-detail'), # get a spesiffic plan by id
     path('packing-lists/<int:plan_id>/', views.PackingListByPlanView.as_view(), name='packing-lists-by-plan'),
     path('add-packing-list-item/', views.PackingListItemCreateView.as_view(), name='add-packing-list-item'),
-
     path('edit-packing-list-item/<int:item_id>/', views.PackingListItemUpdateView.as_view(), name='edit-packing-list-item'),
-
     path('delete-packing-list-item/<int:item_id>/', views.PackingListItemDeleteView.as_view(), name='delete-packing-list-item'),
-
-
     path('user/<int:user_id>/', views.UserDetailView.as_view(), name='user-detail'),
-    
+    path('add-expense/', views.ExpenseCreateView.as_view(), name='add-expense'),
+    path('expenses/<int:plan_id>/', views.ExpenseListView.as_view(), name='expenses-list'),
+    path('edit-expense/<int:expense_id>/', views.ExpenseUpdateView.as_view(), name='edit-expense'),
+
+        #   const response = await axios.delete(
+        # `/delete-expense/${curr_expense.id}/
+    path('delete-expense/<int:expense_id>/', views.ExpenseDeleteView.as_view(), name='delete-expense'),
+
 
     
 
