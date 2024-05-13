@@ -134,86 +134,99 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                 </Typography>
               </Box>
 
-              <Typography color="primary" align="center" sx={{marginBottom:"20px"}}>
+              <Typography
+                color="primary"
+                align="center"
+                sx={{ marginBottom: "20px" }}
+              >
                 Description of the trip goes here {selectedDate.description}
               </Typography>
 
               <Grid container spacing={2} style={{ padding: "0 70px" }}>
-
-                {selectedDate.items.map((item) => (
-                  <Grid item xs={12}>
-                    <Card
-                      key={item.id}
-                      elevation={0}
-                      sx={{
-                        width: "100%",
-                        border: "1px solid lightgrey",
-                        ":hover .edit-icon": {
-                          opacity: 1,
-                        },
-                      }}
-                    >
-                      <CardContent>
-                        <Grid container>
-                          <Grid item xs={8}>
-                            <Typography
-                              variant="h5"
-                              color="primary"
-                              align="left"
-                            >
-                              {item.title}
-                            </Typography>
-                            <Typography
-                              variant="body2"
-                              color="grey"
-                              align="left"
-                            >
-                              {item.description}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={4}>
-                            <Typography color="grey" align="right">
-                              {formatTime(item.time_from)} -{" "}
-                              {formatTime(item.time_to)}
-                            </Typography>
-
-                            <Box
-                              display="flex"
-                              justifyContent="flex-end"
-                              alignItems="flex-end"
-                              style={{ height: "90%" }}
-                            >
-                              <IconButton
-                                onClick={() => {
-                                  handleOpenEditModal();
-                                  setCurrentItem(item);
-                                }}
-                                sx={{
-                                  display: "flex",
-                                  justifyContent: "flex-end",
-                                  alignItems: "flex-end",
-                                  marginRight: "-10px",
-                                  ".edit-icon": {
-                                    // Applying initial style using a class
-                                    opacity: 0,
-                                    transition: "opacity 150ms ease-in-out",
-                                    color: "#A9A9A9",
-                                  },
-                                }}
+                {selectedDate.items
+                  .sort((a, b) => {
+                    const [aHours, aMinutes] = a.time_from
+                      .split(":")
+                      .map(Number);
+                    const [bHours, bMinutes] = b.time_from
+                      .split(":")
+                      .map(Number);
+                    return aHours * 60 + aMinutes - (bHours * 60 + bMinutes);
+                  })
+                  .map((item) => (
+                    <Grid item xs={12}>
+                      <Card
+                        key={item.id}
+                        elevation={0}
+                        sx={{
+                          width: "100%",
+                          border: "1px solid lightgrey",
+                          ":hover .edit-icon": {
+                            opacity: 1,
+                          },
+                        }}
+                      >
+                        <CardContent>
+                          <Grid container>
+                            <Grid item xs={8}>
+                              <Typography
+                                variant="h5"
+                                color="primary"
+                                align="left"
                               >
-                                <EditIcon
-                                  fontSize="small"
-                                  style={{ color: "#A9A9A9" }}
-                                  className="edit-icon"
-                                />
-                              </IconButton>
-                            </Box>
+                                {item.title}
+                              </Typography>
+                              <Typography
+                                variant="body2"
+                                color="grey"
+                                align="left"
+                              >
+                                {item.description}
+                              </Typography>
+                            </Grid>
+                            <Grid item xs={4}>
+                              <Typography color="grey" align="right">
+                                {formatTime(item.time_from)} -{" "}
+                                {formatTime(item.time_to)}
+                              </Typography>
+
+                              <Box
+                                display="flex"
+                                justifyContent="flex-end"
+                                alignItems="flex-end"
+                                style={{ height: "90%" }}
+                              >
+                                <IconButton
+                                  onClick={() => {
+                                    handleOpenEditModal();
+                                    setCurrentItem(item);
+                                  }}
+                                  sx={{
+                                    display: "flex",
+                                    justifyContent: "flex-end",
+                                    alignItems: "flex-end",
+                                    marginRight: "-10px",
+                                    ".edit-icon": {
+                                      // Applying initial style using a class
+                                      opacity: 0,
+                                      transition: "opacity 150ms ease-in-out",
+                                      color: "#A9A9A9",
+                                    },
+                                  }}
+                                >
+                                  <EditIcon
+                                    fontSize="small"
+                                    style={{ color: "#A9A9A9" }}
+                                    className="edit-icon"
+                                  />
+                                </IconButton>
+                              </Box>
+                            </Grid>
                           </Grid>
-                        </Grid>
-                      </CardContent>
-                    </Card>
-                  </Grid>
-                ))}
+                        </CardContent>
+                      </Card>
+                    </Grid>
+                  ))}
               </Grid>
 
               <IconButton

@@ -18,6 +18,7 @@ import {
 import { buttonTheme, typographyTheme } from "../../themes/customTheme";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+import AddTripMember from "../AddTripMember/AddTripMember";
 
 // Mock data simulating a response from the backend
 const mockTripDetails = {
@@ -53,6 +54,7 @@ const CalendarHome: React.FC = () => {
   const [tripDetails, setTripDetails] = useState<TripDetails>(mockTripDetails);
 
   const [open, setOpen] = useState(false);
+  const [isAddTripMemberOpen, setAddTripMemberOpen] = useState(false);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -88,7 +90,7 @@ const CalendarHome: React.FC = () => {
                   position: "absolute",
                   top: 0,
                   right: 0,
-                  zIndex: 9999,
+                  zIndex: 10,
                   color: "white",
                 }}
               >
@@ -122,6 +124,7 @@ const CalendarHome: React.FC = () => {
                       <IconButton
                         aria-label="add person"
                         style={{ marginTop: "2px" }}
+                        onClick={() => setAddTripMemberOpen(true)}
                       >
                         <PersonAddAltOutlinedIcon />
                       </IconButton>
@@ -131,7 +134,13 @@ const CalendarHome: React.FC = () => {
               </Grid>
             </Box>
             <CardContent>
-            <Typography color="primary" variant="h5" style={{ fontWeight: 'bold', marginBottom: "12px" }}>{tripDetails.title}</Typography>
+              <Typography
+                color="primary"
+                variant="h5"
+                style={{ fontWeight: "bold", marginBottom: "12px" }}
+              >
+                {tripDetails.title}
+              </Typography>
               <Container maxWidth="sm" style={{ marginBottom: "52px" }}>
                 <Typography>{tripDetails.description}</Typography>
               </Container>
@@ -168,7 +177,7 @@ const CalendarHome: React.FC = () => {
                   </Grid>
                   <Grid item xs={6}>
                     <Typography variant="h6" align="center">
-<LocationOnOutlinedIcon color="secondary" />
+                      <LocationOnOutlinedIcon color="secondary" />
                       Addresses
                     </Typography>
                     {tripDetails.addresses.map((address, index) => (
@@ -183,6 +192,12 @@ const CalendarHome: React.FC = () => {
           </Card>
         </Grid>
       </Grid>
+
+      {/* Modal for adding trip members */}
+      <AddTripMember
+        open={isAddTripMemberOpen}
+        setOpen={setAddTripMemberOpen}
+      />
     </ThemeProvider>
   );
 };
