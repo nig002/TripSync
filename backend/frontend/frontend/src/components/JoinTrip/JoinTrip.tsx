@@ -1,0 +1,120 @@
+import { useState } from "react";
+import {
+  Backdrop,
+  Box,
+  Modal,
+  Fade,
+  Typography,
+  Button,
+  TextField,
+  Alert,
+  ThemeProvider,
+} from "@mui/material";
+import ModalClose from "@mui/joy/ModalClose";
+import { buttonTheme } from "../../themes/customTheme";
+
+const style = {
+  position: "absolute" as "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "#ffffff",
+  color: "#00458b",
+  borderRadius: 5,
+  boxShadow: 24,
+  p: 4,
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+};
+
+interface JoinTripProps {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}
+
+const JoinTrip: React.FC<JoinTripProps> = ({ open, setOpen }) => {
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const handleClose = () => {
+    setOpen(false);
+    setCode("");
+  };
+
+  const handleSubmitJoinTrip = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+  };
+
+  return (
+    <Modal
+      aria-labelledby="transition-modal-title"
+      aria-describedby="transition-modal-description"
+      open={open}
+      onClose={handleClose}
+      closeAfterTransition
+      slots={{ backdrop: Backdrop }}
+      slotProps={{
+        backdrop: {
+          timeout: 500,
+        },
+      }}
+    >
+      <Fade in={open}>
+        <Box sx={style}>
+          <ModalClose
+            onClick={handleClose}
+            variant="plain"
+            sx={{ m: 1, background: "transparent" }}
+          />
+          <Typography
+            id="transition-modal-title"
+            variant="h5"
+            component="h2"
+            marginBottom={2}
+          >
+            Join New Trip
+          </Typography>
+          <Box
+            component="form"
+            onSubmit={handleSubmitJoinTrip}
+            className="modal-form"
+            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          >
+            <TextField
+              type="text"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              label="Trip Code"
+              placeholder="Trip Code"
+              required
+              fullWidth
+              error={code.length < 8 && code.length > 0}
+              helperText={
+                code.length < 8 && code.length > 0 && "Minimum 8 characters"
+              }
+            />
+
+            {error && <Alert severity="error">{error}</Alert>}
+
+            <ThemeProvider theme={buttonTheme}>
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                sx={{ width: "75px" }}
+              >
+                Join
+              </Button>
+            </ThemeProvider>
+          </Box>
+        </Box>
+      </Fade>
+    </Modal>
+  );
+};
+
+export default JoinTrip;
