@@ -51,7 +51,7 @@ interface Expense {
 
 interface BudgetOverviewProps {
   planId: number;
-  userId: number;   
+  userId: number;
 }
 
 const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
@@ -61,10 +61,21 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
   const [curr_expense, setCurrentExpenseId] = React.useState<Expense | null>(
     null
   );
+  const [totalMembers, setTotalMembers] = React.useState(5);
 
   const [expensesOpen, setExpensesOpen] = React.useState(true);
 
   const [hoveredIndex, setHoveredIndex] = React.useState<Number | null>(null);
+
+  const [totalCost, setTotalCost] = React.useState(0);
+
+  useEffect(() => {
+    const total = expenses.reduce((sum, expense) => {
+      const cost = expense.split ? expense.cost / totalMembers : expense.cost;
+      return sum + cost;
+    }, 0);
+    setTotalCost(total);
+  }, [expenses]);
 
   const openCreateExpenseModal = () => {
     setCreateExpenseOpen(true);
@@ -140,7 +151,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
         </Box>
 
         <Paper elevation={5} square={false} sx={style}>
-          <Typography variant="h4">kr 3580</Typography>
+          <Typography variant="h4">kr {totalCost}</Typography>
           <Typography variant="body1">
             Add expenses to setup budget for the trip.
           </Typography>
@@ -216,8 +227,18 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
                       primary={expense.name}
                       secondary={expense.description}
                     />
+                    <ListItemText
+                      primary={expense.split ? "Split" : ""}
+                      secondary={
+                        expense.split
+                          ? expense.cost + " / " + totalMembers + " ="
+                          : ""
+                      }
+                    />
                     <Typography variant="body1" align="right">
-                      kr {expense.cost}
+                      {expense.split
+                        ? "kr " + expense.cost / totalMembers
+                        : `kr ${expense.cost}`}
                     </Typography>
                   </ListItem>
                   // );

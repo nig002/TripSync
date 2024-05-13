@@ -370,8 +370,17 @@ class ExpenseListView(generics.ListAPIView):
     serializer_class = BudgetItemSerializer
 
     def get_queryset(self):
+        user = self.request.user
         plan_id = self.kwargs.get('plan_id')
-        return BudgetItem.objects.filter(plan_id=plan_id)
+        expenses = BudgetItem.objects.filter(plan_id=plan_id)
+        filtered_list = []
+        for expense in expenses:
+            if expense.split:
+                filtered_list.append(expense)
+            else:
+                if expense.owner == user:
+                    filtered_list.append(expense)
+        return filtered_list
     
 
 # ExpenseUpdateView

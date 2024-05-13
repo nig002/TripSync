@@ -51,6 +51,16 @@ urlpatterns = [
         # `/delete-expense/${curr_expense.id}/
     path('delete-expense/<int:expense_id>/', views.ExpenseDeleteView.as_view(), name='delete-expense'),
 
+#       const getUsernameById = async (id: number) => {
+#     try {
+#       const response = await axios.get(`/user/${id}/`);
+#       return response.data;
+#     } catch (error) {
+#       console.error('Error fetching user data:', error);
+#       throw error;
+#     }
+#   }
+
 
     
 
