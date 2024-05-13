@@ -1,26 +1,24 @@
-// PackingList.tsx
 import React, { useEffect, useState } from "react";
+import CheckIcon from '@mui/icons-material/Check';
+import AddIcon from "@mui/icons-material/Add";
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import BackpackIcon from "@mui/icons-material/Backpack";
 import axios from "axios";
-import "./PackingList.css";
 import EditModal from "../AddPacklistItemModal/AddPacklistItemModal";
-import { ProfilePicture, profilePictures } from "../../utils/constants";
+import { profilePictures } from "../../utils/constants";
 import { userService } from "../../utils/userService";
-import { NavItem } from "react-bootstrap";
 import {
   Avatar,
   Box,
+  Divider,
   Button,
   IconButton,
+  Card,
+  CardContent,
   List,
   ListItem,
-  ListItemButton,
-  ListItemAvatar,
-  ListItemText,
-  Paper,
-  ThemeProvider,
   Typography,
 } from "@mui/material";
-
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 
@@ -28,7 +26,7 @@ interface PackingList {
   id: number;
   name: string;
   private: boolean;
-  items: PackingListItem[]; // Each packing list will hold its own items
+  items: PackingListItem[];
 }
 
 interface PackingListItem {
@@ -55,7 +53,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   const [profilePicture, setProfilePicture] = useState(0);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [currentUserId, setCurrentUserId] = useState(null);
+  const [currentUserId, setCurrentUserId] = useState<number | null>(null);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -65,19 +63,16 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
         setUsername(data.user.username);
         setEmail(data.user.email);
         setCurrentUserId(data.user.user_id);
-
-        console.log("USER ID !!!", data.user.user_id);
       } catch (error) {
         // Handle error
       }
     };
 
     fetchUserData();
-  });
+  }, []);
 
   const handleOpenEditModal = () => {
     setEditModalOpen(true);
-    console.log("Edit modal opened");
   };
 
   const handleCloseEditModal = () => {
@@ -86,18 +81,15 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
 
   useEffect(() => {
     fetchPackingLists();
-  }, [planId]); // Dependency on planId to refetch when it changes
+  }, [planId]);
 
   const fetchPackingLists = async () => {
     try {
-      console.log("Fetching packing lists for plan ID:", planId);
       const response = await axios.get(`/packing-lists/${planId}`, {
         headers: {
           "Content-Type": "application/json",
         },
       });
-      const lists = response.data;
-      console.log("DEBUG PACKLIST: Packing lists:", lists);
       setPackingLists(response.data);
     } catch (error) {
       console.error("Failed to fetch packing lists:", error);
@@ -106,9 +98,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
 
   const resetPackList = async () => {
     try {
-      console.log("Resetting packing lists for plan ID:", planId);
-
-      const response = await axios.post(`/reset-packing-list/${planId}/`, {
+      await axios.post(`/reset-packing-list/${planId}/`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -120,92 +110,114 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
   };
 
   return (
-    <div>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        p: 2,
+      }}
+    >
       {packingLists.length < 2 && (
-        <button onClick={resetPackList}>RESET packing lists</button>
+        <Button variant="contained" color="primary" onClick={resetPackList}>
+          RESET packing lists
+        </Button>
       )}
-      {packingLists.map((list) => (
-        <div className="list-pack-display" key={list.id}>
-          <Typography variant="h3" color="primary">
-            {list.name}
-          </Typography>
-          <hr style={{ color: "blue", backgroundColor: "blue" }} />
-          {list.items && list.items.length > 0 ? (
-            list.items.map((item) => (
-              <div
-                key={item.id}
-                className="calendarItemTile"
+      <Box sx={{ width: "100%", maxWidth: 800 }}>
+        {packingLists.map((list) => (
+          <Card key={list.id} sx={{ mb: 2, width: "100%" }}>
+            <CardContent>
+              <Typography
+                variant="h5"
+                color="primary"
+                sx={{ display: "flex", alignItems: "center", mb: 2 }}
+              >
+                {list.private ? (
+                  <BackpackIcon color="primary" sx={{ mr: 1 }} />
+                ) : (
+                  <ListAltIcon color="secondary" sx={{ mr: 1 }} />
+                )}
+                {list.name}
+              </Typography>
+              <Divider sx={{ backgroundColor: "grey", mb: 2 }} />
+              <List>
+                {list.items && list.items.length > 0 ? (
+                  list.items
+                    .sort((b, a) => Number(a.packed) - Number(b.packed))
+                    .map((item) => (
+                      <ListItem
+                        key={item.id}
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          mb: 1,
+                        }}
+                        onClick={() => {
+                          setCurrentPackingList(list.id);
+                          handleOpenEditModal();
+                          setCurrentItem(item);
+                        }}
+                      >
+                        {item.packed ? (
+                          <CheckIcon color="primary" />
+                        ) : (
+                          <RadioButtonUncheckedIcon color="primary" />
+                        )}
+                        <Typography
+                          variant="body1"
+                          sx={{ flexGrow: 1, mx: 2, wordBreak: "break-word" }}
+                        >
+                          {item.item} {item.quantity}x
+                        </Typography>
+                        {!list.private && item.packed && (
+                          <Avatar
+                            alt={item.packed_by.username}
+                            src={profilePictures[item.packed_by.picture_index].path}
+                            sx={{ width: 25, height: 25 }}
+                            title={"Packed by " + item.packed_by.username}
+                          />
+                        )}
+                      </ListItem>
+                    ))
+                ) : (
+                  <Typography variant="h6" color="grey">
+                    Empty.
+                  </Typography>
+                )}
+              </List>
+              <IconButton
+                color="secondary"
                 onClick={() => {
                   setCurrentPackingList(list.id);
-                  console.log("Updated currentPackingList to:", list.id); // Debugging
                   handleOpenEditModal();
-                  setCurrentItem(item);
                 }}
               >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  {item.packed ? (
-                    <CheckCircleIcon color="primary" fontSize="large" />
-                  ) : (
-                    <RadioButtonUncheckedIcon
-                      color="primary"
-                      fontSize="large"
-                    />
-                  )}
-                  <Typography variant="h4" color="primary">
-                    {item.item} x{item.quantity}
-                  </Typography>
-                  {!list.private && item.packed && (
-                    <Avatar
-                      className="profile-icon"
-                      alt={item.packed_by.username}
-                      src={profilePictures[item.packed_by.picture_index].path}
-                      sx={{ width: 50, height: 50 }}
-                      title={"Packed by " + item.packed_by.username}
-                    />
-                  )}
-                </div>
-              </div>
-            ))
-          ) : (
-            <Typography variant="h4" color="primary">
-              No items found for this packing list.
-            </Typography>
-          )}
-          <button
-            onClick={() => {
-              setCurrentPackingList(list.id);
-              handleOpenEditModal();
-            }}
-          >
-            +
-          </button>
-          <EditModal
-            open={isEditModalOpen}
-            onClose={() => {
-              handleCloseEditModal();
-              setCurrentItem(null);
-            }}
-            refreshPackingLists={fetchPackingLists} // Function to refresh the lists after changes
-            packingListId={currentPackingList}
-            itemDetails={
-              currentItem || {
-                item: "",
-                quantity: 1,
-                packed: false,
-                id: null,
-                packed_by: currentUserId,
-              }
-            }
-          />
-        </div>
-      ))}
-    </div>
+                <AddIcon />
+              </IconButton>
+              <EditModal
+                open={isEditModalOpen}
+                onClose={() => {
+                  handleCloseEditModal();
+                  setCurrentItem(null);
+                }}
+                refreshPackingLists={fetchPackingLists}
+                packingListId={currentPackingList}
+                itemDetails={
+                  currentItem || {
+                    item: "",
+                    quantity: 1,
+                    packed: false,
+                    id: null,
+                    packed_by: currentUserId,
+                  }
+                }
+              />
+            </CardContent>
+          </Card>
+        ))}
+      </Box>
+    </Box>
   );
 };
 
