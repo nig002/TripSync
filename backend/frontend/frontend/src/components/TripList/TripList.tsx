@@ -82,7 +82,7 @@ const ImageMarked = styled("span")(({ theme }) => ({
 
 export default function TripList() {
   const { isAuthenticated } = useAuthFunctions();
-  const [plans, setPlans] = useState<Plan[]>([]);
+  const [plans, setPlans] = useState<Plan[]>([])
 
   const navigate = useNavigate();
 
