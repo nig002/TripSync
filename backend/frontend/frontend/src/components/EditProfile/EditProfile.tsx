@@ -36,6 +36,9 @@ const EditProfileModal = ({
   );
   const [email, setEmail] = useState(userProfile.email);
   const [username, setUsername] = useState(userProfile.username);
+  const [phoneNumber, setPhoneNumber] = useState(userProfile.phoneNumber);
+  const [fullName, setFullName] = useState(userProfile.fullName);
+
   const [isProfilePictureModalOpen, setProfilePictureModalOpen] =
     useState(false);
 
@@ -46,6 +49,8 @@ const EditProfileModal = ({
     setProfilePicture(userProfile.profilePicture);
     setEmail(userProfile.email);
     setUsername(userProfile.username);
+    setPhoneNumber(userProfile.phoneNumber);
+    setFullName(userProfile.fullName);
   }, [userProfile]);
 
   const handleSaveChanges = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -56,6 +61,8 @@ const EditProfileModal = ({
         username: username,
         email: email,
         picture_index: profilePicture,
+        phone_number: phoneNumber,
+        full_name: fullName,
       });
     } catch (error) {
       setSaveError("Failed to save profile. Try again.");
@@ -134,8 +141,29 @@ const EditProfileModal = ({
               fullWidth
               margin="normal"
             />
+            <TextField
+              type="text"
+              id="fullName"
+              label="Full name"
+              placeholder="Full name"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              fullWidth
+              margin="normal"
+            />
+            <TextField
+              type="tel"
+              id="phoneNumber"
+              label="Phone number"
+              placeholder="Phone number"
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
+              fullWidth
+              margin="normal"
+            />
 
             {saveError && <Alert severity="error">{saveError}</Alert>}
+
             <Button type="submit" variant="contained">
               Save Changes
             </Button>

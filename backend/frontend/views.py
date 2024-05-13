@@ -67,6 +67,8 @@ class UserView(APIView):
             'is_superuser': user.is_superuser,
             'is_staff': user.is_staff,
             'picture_index': user.picture_index,
+            'phone_number': user.phone_number,
+            'full_name': user.full_name,
         }
         return Response({'user': user_data}, status=status.HTTP_200_OK)
     

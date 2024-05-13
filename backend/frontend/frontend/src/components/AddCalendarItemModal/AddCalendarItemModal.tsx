@@ -9,12 +9,10 @@ import {
   Alert,
   ThemeProvider,
   TextareaAutosize,
+  Snackbar,
 } from "@mui/material";
 import { buttonTheme } from "../../themes/customTheme";
 import DeleteIcon from "@mui/icons-material/Delete";
-// import dayjs, { Dayjs } from "dayjs";
-// import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
-// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 const modalStyle = {
   position: "absolute",
@@ -46,6 +44,9 @@ const EditEventModal = ({
   const [timeTo, settimeTo] = useState(eventDetails.time_to);
   const [description, setDescription] = useState(eventDetails.description);
 
+  const [editSnackbarOpen, setEditSnackbarOpen] = useState(false);
+  const [deleteSnackbarOpen, setDeleteSnackbarOpen] = useState(false);
+
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,6 +73,7 @@ const EditEventModal = ({
       }
     }
 
+    setDeleteSnackbarOpen(true);
     onClose(); // Close the modal after saving changes
   };
 
@@ -98,6 +100,7 @@ const EditEventModal = ({
 
         if (response.status >= 200 && response.status < 300) {
           await fetchCalendarItems();
+          setEditSnackbarOpen(true);
         } else {
           setError("Failed to add calendar item");
           throw new Error("Failed to add calendar item");
@@ -131,113 +134,144 @@ const EditEventModal = ({
     onClose(); // Close the modal after sucsesfull completion
   };
 
+  const handleCloseEditSnackbar = (
+    event?: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setEditSnackbarOpen(false);
+  };
+
+  const handleCloseDeleteSnackbar = (
+    event?: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setDeleteSnackbarOpen(false);
+  };
+
   return (
-    <Modal
-      open={open}
-      onClose={() => {
-        setError(null);
-        onClose();
-      }}
-    >
-      <Box sx={modalStyle}>
-        <Typography
-          variant="h6"
-          component="h2"
-          sx={{ color: "#00458b", textAlign: "center" }}
-        >
-          {eventDetails.id ? "Edit Event" : "Create Event"}
-        </Typography>
-
-        <Box
-          component="form"
-          onSubmit={handleSaveChanges}
-          className="modal-form"
-          sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-        >
-          <TextField
-            type="text"
-            id="title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            label="Title"
-            placeholder="Title"
-            required
-            fullWidth
-            sx={{ mt: 3 }}
-          />
-          <label htmlFor="timeFrom">Start time:</label>
-          <input
-            type="time"
-            id="timeFrom"
-            value={timeFrom}
-            onChange={(e) => settimeFrom(e.target.value)}
-          />
-          <label htmlFor="timeTo">End time:</label>
-          <input
-            type="time"
-            id="timeTo"
-            value={timeTo}
-            onChange={(e) => settimeTo(e.target.value)}
-          />
-          {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <TimePicker
-              ampm={false}
-              label="Start time"
-              value={timeFrom}
-              onChange={(newTime) =>
-                settimeFrom(dayjs(`2022-04-17T${newTime}`))
-              }
-              />
-              <TimePicker
-              ampm={false}
-              label="End time"
-              value={timeTo}
-              onChange={(newTime) => settimeTo(dayjs(`2022-04-17T${newTime}`))}
-              />
-            </LocalizationProvider> */}
-          <TextareaAutosize
-            minRows={2}
-            id="description"
-            value={description}
-            placeholder="Describe the event..."
-            onChange={(e) => setDescription(e.target.value)}
-            required
-            style={{
-              width: "100%",
-              padding: "18.5px 14px",
-              outlineColor: "#00458b",
-            }}
-          />
-
-          {error && <Alert severity="error">{error}</Alert>}
+    <>
+      <Modal
+        open={open}
+        onClose={() => {
+          setError(null);
+          onClose();
+        }}
+      >
+        <Box sx={modalStyle}>
+          <Typography
+            variant="h6"
+            component="h2"
+            sx={{ color: "#00458b", textAlign: "center" }}
+          >
+            {eventDetails.id ? "Edit Event" : "Create Event"}
+          </Typography>
 
           <Box
-            sx={{
-              justifyContent: "center",
-              display: "flex",
-              flexDirection: "row",
-              gap: 1,
-            }}
+            component="form"
+            onSubmit={handleSaveChanges}
+            className="modal-form"
+            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
           >
-            <ThemeProvider theme={buttonTheme}>
-              {eventDetails.id && (
-                <Button
-                  onClick={handleDelete}
-                  variant="outlined"
-                  color="primary"
-                  sx={{ width: "75px" }}
-                >
-                  <DeleteIcon sx={{ scale: "80%" }} />
+            <TextField
+              type="text"
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              label="Title"
+              placeholder="Title"
+              required
+              fullWidth
+              sx={{ mt: 3 }}
+            />
+            <TextField
+              type="time"
+              id="timeFrom"
+              value={timeFrom}
+              onChange={(e) => settimeFrom(e.target.value)}
+              label="Start time"
+              required
+              fullWidth
+            />
+            <TextField
+              type="time"
+              id="timeTo"
+              value={timeTo}
+              onChange={(e) => settimeTo(e.target.value)}
+              label="End time"
+              required
+              fullWidth
+            />
+            <TextareaAutosize
+              minRows={2}
+              id="description"
+              value={description}
+              placeholder="Describe the event..."
+              onChange={(e) => setDescription(e.target.value)}
+              required
+              style={{
+                width: "100%",
+                padding: "18.5px 14px",
+                outlineColor: "#00458b",
+              }}
+            />
+
+            {error && <Alert severity="error">{error}</Alert>}
+
+            <Box
+              sx={{
+                justifyContent: "center",
+                display: "flex",
+                flexDirection: "row",
+                gap: 1,
+              }}
+            >
+              <ThemeProvider theme={buttonTheme}>
+                {eventDetails.id && (
+                  <Button
+                    onClick={handleDelete}
+                    variant="outlined"
+                    color="primary"
+                    sx={{ width: "75px" }}
+                  >
+                    <DeleteIcon sx={{ scale: "80%" }} />
+                  </Button>
+                )}
+                <Button type="submit" variant="contained" color="primary">
+                  {eventDetails.id ? "Save" : "Create"}
                 </Button>
-              )}
-              <Button type="submit" variant="contained" color="primary">
-                {eventDetails.id ? "Save" : "Create"}
-              </Button>
-            </ThemeProvider>
+              </ThemeProvider>
+            </Box>
           </Box>
         </Box>
-      </Box>
-    </Modal>
+      </Modal>
+
+      <Snackbar
+        open={editSnackbarOpen}
+        autoHideDuration={4000}
+        onClose={handleCloseEditSnackbar}
+      >
+        <Alert severity="success" variant="filled" sx={{ width: "100%" }}>
+          Changes saved!
+        </Alert>
+      </Snackbar>
+      <Snackbar
+        open={deleteSnackbarOpen}
+        autoHideDuration={4000}
+        onClose={handleCloseDeleteSnackbar}
+      >
+        <Alert severity="success" variant="filled" sx={{ width: "100%" }}>
+          Deleted!
+        </Alert>
+      </Snackbar>
+    </>
   );
 };
 

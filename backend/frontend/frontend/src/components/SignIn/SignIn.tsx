@@ -159,7 +159,7 @@ export default function SignIn() {
                 sx={{ display: "flex", flexDirection: "column", gap: 2 }}
               >
                 <TextField
-                  type="text"
+                  type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   label="Email"
@@ -235,7 +235,7 @@ export default function SignIn() {
                 sx={{ display: "flex", flexDirection: "column", gap: 2 }}
               >
                 <TextField
-                  type="text"
+                  type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   label="Email"
