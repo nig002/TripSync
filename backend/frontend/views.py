@@ -428,6 +428,7 @@ class JoinTripView(APIView):
         
         # Add the user to the planner group
         PlannerGroup.objects.create(planner=plan, member=user)
+        self.fixPacklistDatabase(plan, user)
         return Response({"message": "User added to the planner group"}, status=status.HTTP_200_OK)
     
     def get(self, request):
@@ -438,3 +439,7 @@ class JoinTripView(APIView):
     
     def delete(self, request):
         return Response({"message": "DELETE request not supported"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    def fixPacklistDatabase(self, plan, user):
+        print("Fixing packing list database")
+        PackingList.objects.create(plan=plan, name="Private Packing List", private=True, owner=user)
