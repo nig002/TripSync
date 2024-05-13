@@ -28,7 +28,7 @@ class UserLoginSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
 	class Meta:
 		model = UserModel
-		fields = ('email', 'username', 'picture_index')
+		fields = ('email', 'username', 'picture_index', 'phone_number', 'full_name')
 
 
 
