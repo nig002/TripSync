@@ -1,4 +1,5 @@
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import CropOriginalIcon from '@mui/icons-material/CropOriginal';
 import PhoneIcon from '@mui/icons-material/Phone';
 import React, { useState } from "react";
 import { Container } from "@mui/material";
@@ -92,9 +93,10 @@ const CalendarHome: React.FC = () => {
                   right: 0,
                   zIndex: 10,
                   color: "white",
+                  marginRight: "10px",
                 }}
               >
-                <EditIcon />
+                <CropOriginalIcon />
               </IconButton>
             </Box>
 
