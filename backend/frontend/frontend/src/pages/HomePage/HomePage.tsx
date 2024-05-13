@@ -1,26 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import JoinTrip from "../../components/JoinTrip/JoinTrip";
 import TripList from "../../components/TripList/TripList";
 import { Box, Button, Typography } from "@mui/material";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import AddIcon from "@mui/icons-material/Add";
-import { useNavigate } from "react-router-dom";
 import { ThemeProvider } from "@mui/material/styles";
 import { typographyTheme, buttonTheme } from "../../themes/customTheme";
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  const [isJoinTripOpen, setJoinTripOpen] = useState(false);
 
   return (
-      <Box sx={{ margin: "auto", width: "80%", paddingBottom: "4rem" }}>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            paddingBottom: "2rem",
-            paddingTop: "1rem",
-          }}
-        >
-        <ThemeProvider theme={ typographyTheme }>
+    <Box sx={{ margin: "auto", width: "80%", paddingBottom: "4rem" }}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingBottom: "2rem",
+          paddingTop: "1rem",
+        }}
+      >
+        <ThemeProvider theme={typographyTheme}>
           <Typography
             variant="h4"
             component="h1"
@@ -34,22 +37,42 @@ const HomePage: React.FC = () => {
           >
             Upcoming Trips
           </Typography>
-          </ThemeProvider>
-          <ThemeProvider theme={ buttonTheme }>
+        </ThemeProvider>
+        <Box>
+          <ThemeProvider theme={buttonTheme}>
+            <Button
+              variant="outlined"
+              color="primary"
+              aria-label="add"
+              onClick={() => setJoinTripOpen(true)}
+              sx={{
+                zIndex: 1,
+                mr: 2,
+              }}
+            >
+              <ArrowForwardIcon sx={{ mr: 1 }} />
+              Join New Trip
+            </Button>
             <Button
               variant="contained"
               color="primary"
               aria-label="add"
               onClick={() => navigate("/create/plan")}
-              sx={{ alignSelf: "right", backgroundColor: "#00458b", zIndex: 1 }}
+              sx={{
+                zIndex: 1,
+              }}
             >
               <AddIcon sx={{ mr: 1 }} />
               Plan new trip
             </Button>
           </ThemeProvider>
         </Box>
-        <TripList />
       </Box>
+      <TripList />
+
+      {/* Modal for joining trips */}
+      <JoinTrip open={isJoinTripOpen} setOpen={setJoinTripOpen} />
+    </Box>
   );
 };
 
