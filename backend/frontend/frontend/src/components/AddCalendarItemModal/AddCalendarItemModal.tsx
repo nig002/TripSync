@@ -1,9 +1,20 @@
 import { useState, useEffect } from "react";
-import Modal from "@mui/material/Modal";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
 import axios from "axios";
+import {
+  Box,
+  Modal,
+  Typography,
+  Button,
+  TextField,
+  Alert,
+  ThemeProvider,
+  TextareaAutosize,
+} from "@mui/material";
+import { buttonTheme } from "../../themes/customTheme";
+import DeleteIcon from "@mui/icons-material/Delete";
+// import dayjs, { Dayjs } from "dayjs";
+// import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
+// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 const modalStyle = {
   position: "absolute",
@@ -35,6 +46,8 @@ const EditEventModal = ({
   const [timeTo, settimeTo] = useState(eventDetails.time_to);
   const [description, setDescription] = useState(eventDetails.description);
 
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
     setTitle(eventDetails.title);
     settimeFrom(eventDetails.time_from);
@@ -50,7 +63,6 @@ const EditEventModal = ({
         );
 
         if (response.status >= 200 && response.status < 300) {
-          console.log("data:", response.data);
           await fetchCalendarItems();
         } else {
           throw new Error("Failed to delete calendar item");
@@ -63,16 +75,14 @@ const EditEventModal = ({
     onClose(); // Close the modal after saving changes
   };
 
-  const handleSaveChanges = async () => {
+  const handleSaveChanges = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
     if (dateID === -1) {
       console.error("No date selected.");
       return; // Stop the function if no date is selected
     }
 
-    console.log("Adding calendar item for day", dateID);
-    console.log("eventDetails id:", eventDetails.id);
-    // if it has a id console log it
-    console.log("eventDetails id:", eventDetails.id);
     if (eventDetails.id) {
       try {
         const response = await axios.put(
@@ -87,13 +97,14 @@ const EditEventModal = ({
         );
 
         if (response.status >= 200 && response.status < 300) {
-          console.log("data:", response.data);
           await fetchCalendarItems();
         } else {
+          setError("Failed to add calendar item");
           throw new Error("Failed to add calendar item");
         }
       } catch (error) {
-        console.error("Error adding calendar item:", error);
+        setError("Failed to add calendar item");
+        throw new Error("Error adding calendar item:");
       }
     } else {
       try {
@@ -106,38 +117,53 @@ const EditEventModal = ({
         });
 
         if (response.status >= 200 && response.status < 300) {
-          console.log("data:", response.data);
           await fetchCalendarItems();
         } else {
+          setError("Failed to add calendar item");
           throw new Error("Failed to add calendar item");
         }
       } catch (error) {
-        console.error("Error adding calendar item:", error);
+        setError("Failed to add calendar item");
+        throw new Error("Error adding calendar item:");
       }
     }
 
-    onClose(); // Close the modal after saving changes
+    onClose(); // Close the modal after sucsesfull completion
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal
+      open={open}
+      onClose={() => {
+        setError(null);
+        onClose();
+      }}
+    >
       <Box sx={modalStyle}>
         <Typography
           variant="h6"
           component="h2"
           sx={{ color: "#00458b", textAlign: "center" }}
         >
-          Edit Event
+          {eventDetails.id ? "Edit Event" : "Create Event"}
         </Typography>
 
-        <form className="modal-form">
-          <label htmlFor="title">Title:</label>
-          <input
+        <Box
+          component="form"
+          onSubmit={handleSaveChanges}
+          className="modal-form"
+          sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+        >
+          <TextField
             type="text"
             id="title"
-            placeholder="Title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            label="Title"
+            placeholder="Title"
+            required
+            fullWidth
+            sx={{ mt: 3 }}
           />
           <label htmlFor="timeFrom">Start time:</label>
           <input
@@ -153,16 +179,63 @@ const EditEventModal = ({
             value={timeTo}
             onChange={(e) => settimeTo(e.target.value)}
           />
-          <label htmlFor="description">Description:</label>
-          <textarea
+          {/* <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <TimePicker
+              ampm={false}
+              label="Start time"
+              value={timeFrom}
+              onChange={(newTime) =>
+                settimeFrom(dayjs(`2022-04-17T${newTime}`))
+              }
+              />
+              <TimePicker
+              ampm={false}
+              label="End time"
+              value={timeTo}
+              onChange={(newTime) => settimeTo(dayjs(`2022-04-17T${newTime}`))}
+              />
+            </LocalizationProvider> */}
+          <TextareaAutosize
+            minRows={2}
             id="description"
-            placeholder="Describe the event..."
             value={description}
+            placeholder="Describe the event..."
             onChange={(e) => setDescription(e.target.value)}
+            required
+            style={{
+              width: "100%",
+              padding: "18.5px 14px",
+              outlineColor: "#00458b",
+            }}
           />
-          <Button onClick={handleSaveChanges}>Save Changes</Button>
-          {eventDetails.id && <Button onClick={handleDelete}>Delete</Button>}
-        </form>
+
+          {error && <Alert severity="error">{error}</Alert>}
+
+          <Box
+            sx={{
+              justifyContent: "center",
+              display: "flex",
+              flexDirection: "row",
+              gap: 1,
+            }}
+          >
+            <ThemeProvider theme={buttonTheme}>
+              {eventDetails.id && (
+                <Button
+                  onClick={handleDelete}
+                  variant="outlined"
+                  color="primary"
+                  sx={{ width: "75px" }}
+                >
+                  <DeleteIcon sx={{ scale: "80%" }} />
+                </Button>
+              )}
+              <Button type="submit" variant="contained" color="primary">
+                {eventDetails.id ? "Save" : "Create"}
+              </Button>
+            </ThemeProvider>
+          </Box>
+        </Box>
       </Box>
     </Modal>
   );
