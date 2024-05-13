@@ -1,4 +1,6 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+
 import {
   Backdrop,
   Box,
@@ -34,35 +36,104 @@ const style = {
   alignItems: "center",
 };
 
+interface Expense {
+  id: number;
+  name: string;
+  description: string;
+  cost: number;
+  owner: number;
+  split: boolean;
+  plan: number;
+}
+
 interface EditExpenseProps {
   open: boolean;
   setOpen: (open: boolean) => void;
+  curr_expense: Expense | null;
+  refreshExpenseList: () => void;
 }
 
-const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
-  const [amount, setAmount] = useState("");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [split, setSplit] = useState(false);
+const EditExpence: React.FC<EditExpenseProps> = ({
+  open,
+  setOpen,
+  curr_expense,
+  refreshExpenseList,
+}) => {
+  const [amount, setAmount] = useState<number | null>(
+    curr_expense?.cost ?? null
+  );
+  const [title, setTitle] = useState(curr_expense?.name ?? "");
+  const [description, setDescription] = useState(
+    curr_expense?.description ?? ""
+  );
+  const [split, setSplit] = useState(curr_expense?.split ?? true);
 
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    console.log(split);
+  }, [split]);
+
   const handleClose = () => {
     setOpen(false);
-    setAmount("");
-    setTitle("");
-    setDescription("");
-    setSplit(false);
   };
+  useEffect(() => {
+    setTitle(curr_expense?.name ?? "");
+    setAmount(curr_expense?.cost ?? null);
+    setDescription(curr_expense?.description ?? "");
+    setSplit(curr_expense?.split ?? false);
+  }, [curr_expense]);
 
   const handleSubmitEditExpense = async (
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    console.log(amount, title, description, split);
+    if (!curr_expense) {
+      setError("No expense to edit");
+      return;
+    }
+    console.log("Split value: ", split);
+    try {
+      const response = await axios.put(`/edit-expense/${curr_expense.id}/`, {
+        cost: amount,
+        name: title,
+        description: description ? description : "",
+        split: split,
+        owner: curr_expense.owner,
+        plan: curr_expense.plan,
+      });
+      if (response.status >= 200 && response.status < 300) {
+        refreshExpenseList();
+        handleClose();
+      } else {
+        throw new Error("Failed to add item");
+      }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
-  const handleDeleteExpense = () => {
-    console.log("Not implemented");
+  const handleDeleteExpense = async () => {
+    if (!curr_expense) {
+      setError("No expense to delete");
+      return;
+    }
+
+    try {
+      const response = await axios.delete(
+        `/delete-expense/${curr_expense.id}/`
+      );
+      if (response.status >= 200 && response.status < 300) {
+        refreshExpenseList();
+        handleClose();
+      } else {
+        setError("Failed to delete expense");
+      }
+    } catch (error) {
+      setError("Failed to delete expense");
+      console.error(error);
+    }
   };
 
   return (
@@ -81,11 +152,6 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
     >
       <Fade in={open}>
         <Box sx={style}>
-          {/* <ModalClose
-              onClick={handleClose}
-              variant="plain"
-              sx={{ m: 1, background: "transparent" }}
-            /> */}
           <Typography
             id="transition-modal-title"
             variant="h5"
@@ -103,7 +169,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
             <TextField
               type="text"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={(e) => setAmount(Number(e.target.value))}
               label="Amount"
               placeholder="0"
               required
@@ -123,7 +189,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Description"
-              required
+              // required
               style={{
                 width: "100%",
                 padding: "18.5px 14px",
@@ -132,7 +198,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
             />
             <FormGroup>
               <FormControlLabel
-                required
+                // required
                 control={
                   <Switch
                     defaultChecked

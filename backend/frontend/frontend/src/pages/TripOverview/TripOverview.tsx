@@ -225,7 +225,8 @@ const TripPage: React.FC = () => {
               </ThemeProvider>
             </AppBar>
             <TabPanel value="1">
-              <BudgetOverview />
+              <BudgetOverview planId={planId} userId={4} />
+              {/* TODO: fix user id */}
             </TabPanel>
             <TabPanel value="2">
               <PackingLists planId={planId}></PackingLists>

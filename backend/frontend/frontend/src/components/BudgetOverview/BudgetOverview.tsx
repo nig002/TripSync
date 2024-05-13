@@ -1,7 +1,9 @@
-import React from "react";
 import { buttonTheme } from "../../themes/customTheme";
 import CreateExpence from "../CreateExpense/CreateExpense";
 import EditExpence from "../EditExpense/EditExpense";
+
+import React, { useEffect } from "react";
+import axios from "axios";
 
 import {
   Avatar,
@@ -17,6 +19,7 @@ import {
   ThemeProvider,
   Typography,
   Collapse,
+  MuiMediaQueryListListener,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -37,64 +40,31 @@ const style = {
 };
 
 interface Expense {
+  id: number;
   name: string;
   description: string;
-  amount: number;
-  paid_by: string;
+  cost: number;
+  owner: number;
   split: boolean;
-  date?: Date;
+  plan: number;
 }
 
-const expenses: Expense[] = [
-  {
-    name: "Food",
-    description: "Food for the trip",
-    amount: 2000,
-    paid_by: "Jørgen",
-    split: true,
-  },
-  {
-    name: "Shopping",
-    description: "Shopping for the trip",
-    amount: 1250,
-    paid_by: "Jørgen",
-    split: false,
-  },
-  {
-    name: "Transport",
-    description: "Transport for the trip",
-    amount: 1700,
-    paid_by: "Alex",
-    split: true,
-  },
-  {
-    name: "Lodging",
-    description: "Hotel for the trip",
-    amount: 2500,
-    paid_by: "Alex",
-    split: true,
-  },
-  {
-    name: "Activities",
-    description: "Activities for the trip",
-    amount: 1500,
-    paid_by: "Sivert",
-    split: true,
-  },
-  {
-    name: "Concert tickets",
-    description: "Tickets for the concert",
-    amount: 800,
-    paid_by: "Nemanja",
-    split: true,
-  },
-];
+interface BudgetOverviewProps {
+  planId: number;
+  userId: number;   
+}
 
-const BudgetOverview: React.FC = () => {
+const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
   const [createExpenseOpen, setCreateExpenseOpen] = React.useState(false);
   const [editExpenseOpen, setEditExpenseOpen] = React.useState(false);
+  const [expenses, setExpenses] = React.useState<Expense[]>([]);
+  const [curr_expense, setCurrentExpenseId] = React.useState<Expense | null>(
+    null
+  );
 
   const [expensesOpen, setExpensesOpen] = React.useState(true);
+
+  const [hoveredIndex, setHoveredIndex] = React.useState<Number | null>(null);
 
   const openCreateExpenseModal = () => {
     setCreateExpenseOpen(true);
@@ -104,12 +74,55 @@ const BudgetOverview: React.FC = () => {
     setEditExpenseOpen(true);
   };
 
-  const deleteExpense = () => {
-    console.log("Not implemented");
+  const deleteExpense = async (id: number) => {
+    try {
+      const response = await axios.delete(`/delete-expense/${id}/`);
+      if (response.status >= 200 && response.status < 300) {
+        fetchExpenses();
+      } else {
+        console.error("Failed to delete expense");
+      }
+    } catch (error) {
+      console.error("Failed to delete expense", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchExpenses();
+  }, [planId]); // Dependency on planId to refetch when it changes
+
+  // useEffect(() => {
+  //   console.log("EXPENSES SET CHANGE:", expenses2);
+  // }, [expenses2]); // Dependency array includes expenses2
+
+  const fetchExpenses = async () => {
+    try {
+      console.log("Fetching expenses for plan ID:", planId);
+      const response = await axios.get(`/expenses/${planId}`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      // console.log("DEBUG EXPENSES: Expenses fetched:", response.data);
+      setExpenses(response.data);
+      console.log("EXPENSES SET:", expenses);
+      console.log("TEST EXPENSES:", expenses);
+      console.log("FETCHED EXPENSES:", response.data);
+    } catch (error) {
+      console.error("Failed to fetch expenses:", error);
+    }
   };
 
   return (
     <>
+      {/* {expenses2.map((list) => (
+        <div className="list-pack-display" key={list.id}>
+          <Typography variant="h3" color="primary">
+            {list.name}
+          </Typography>
+        </div>
+      ))} */}
+
       <Box sx={{ alignItems: "center" }}>
         <Box sx={{ display: "flex", justifyContent: "right" }}>
           <ThemeProvider theme={buttonTheme}>
@@ -158,50 +171,57 @@ const BudgetOverview: React.FC = () => {
               </Typography>
             ) : (
               <List sx={{ alignItems: "center" }}>
-                {expenses.map((expense, index) => {
-                  const [hovered, setHovered] = React.useState(false);
+                {expenses.map((expense, index) => (
+                  // const [hovered, setHovered] = React.useState(false);
 
-                  return (
-                    <ListItem
-                      key={index}
-                      onClick={openEditExpenseModal}
-                      sx={{
-                        color: "#00458b",
-                        ":hover": {
-                          background: "#f0f0f0",
-                        },
-                      }}
-                      secondaryAction={
-                        <IconButton
-                          edge="end"
-                          aria-label="delete"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            deleteExpense();
-                          }}
-                          onMouseOver={() => setHovered(true)}
-                          onMouseOut={() => setHovered(false)}
-                          sx={{ ":hover": { backgroundColor: "transparent" } }}
-                        >
-                          {hovered ? <DeleteOutlineIcon /> : <DeleteIcon />}
-                        </IconButton>
-                      }
-                    >
-                      <ListItemAvatar>
-                        <Avatar sx={{ backgroundColor: "#deae68" }}>
-                          <AttachMoneyIcon />
-                        </Avatar>
-                      </ListItemAvatar>
-                      <ListItemText
-                        primary={expense.name}
-                        secondary={expense.description}
-                      />
-                      <Typography variant="body1" align="right">
-                        kr {expense.amount}
-                      </Typography>
-                    </ListItem>
-                  );
-                })}
+                  // return (
+                  <ListItem
+                    key={index}
+                    onClick={() => {
+                      setCurrentExpenseId(expense);
+                      openEditExpenseModal();
+                    }}
+                    sx={{
+                      color: "#00458b",
+                      ":hover": {
+                        background: "#f0f0f0",
+                      },
+                    }}
+                    secondaryAction={
+                      <IconButton
+                        edge="end"
+                        aria-label="delete"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          deleteExpense(expense.id);
+                        }}
+                        onMouseOver={() => setHoveredIndex(index)}
+                        onMouseOut={() => setHoveredIndex(null)}
+                        sx={{ ":hover": { backgroundColor: "transparent" } }}
+                      >
+                        {hoveredIndex === index ? (
+                          <DeleteOutlineIcon />
+                        ) : (
+                          <DeleteIcon />
+                        )}
+                      </IconButton>
+                    }
+                  >
+                    <ListItemAvatar>
+                      <Avatar sx={{ backgroundColor: "#deae68" }}>
+                        <AttachMoneyIcon />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      primary={expense.name}
+                      secondary={expense.description}
+                    />
+                    <Typography variant="body1" align="right">
+                      kr {expense.cost}
+                    </Typography>
+                  </ListItem>
+                  // );
+                ))}
                 <ListItemButton
                   onClick={openCreateExpenseModal}
                   sx={{ color: "#00458b" }}
@@ -220,8 +240,19 @@ const BudgetOverview: React.FC = () => {
       </Box>
 
       {/* Modals */}
-      <CreateExpence open={createExpenseOpen} setOpen={setCreateExpenseOpen} />
-      <EditExpence open={editExpenseOpen} setOpen={setEditExpenseOpen} />
+      <CreateExpence
+        open={createExpenseOpen}
+        setOpen={setCreateExpenseOpen}
+        plan_id={planId}
+        user_id={userId}
+        refreshExpenseList={fetchExpenses}
+      />
+      <EditExpence
+        open={editExpenseOpen}
+        setOpen={setEditExpenseOpen}
+        curr_expense={curr_expense}
+        refreshExpenseList={fetchExpenses}
+      />
     </>
   );
 };

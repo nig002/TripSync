@@ -54,6 +54,10 @@ const EditModal: React.FC<Props> = ({
   const [packed, setPacked] = useState(itemDetails.packed);
   const [packed_by, setPackedBy] = useState(itemDetails.packed_by);
 
+  // useEffect(() => {
+  //   console.log(packed);
+  // }, [packed]);
+
   useEffect(() => {
     setItem(itemDetails.item);
     setQuantity(itemDetails.quantity);
