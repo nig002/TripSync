@@ -18,7 +18,6 @@ import {
 } from "@mui/material";
 import { buttonTheme, typographyTheme } from "../../themes/customTheme";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
-import EditIcon from "@mui/icons-material/Edit";
 import AddTripMember from "../AddTripMember/AddTripMember";
 
 // Mock data simulating a response from the backend
@@ -35,7 +34,6 @@ const mockTripDetails = {
   addresses: ["123 Alpine Road", "789 Mountain Blvd"],
 };
 
-
 interface PhoneNumber {
   name: string;
   number: string;
@@ -50,7 +48,7 @@ interface TripDetails {
   addresses: string[];
 }
 
-const CalendarHome: React.FC = () => {
+const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
   // State to hold trip details
   const [tripDetails, setTripDetails] = useState<TripDetails>(mockTripDetails);
 
@@ -82,7 +80,6 @@ const CalendarHome: React.FC = () => {
                   margin: "auto",
                   borderTopLeftRadius: "10px",
                   borderTopRightRadius: "10px",
-                  // position: "relative",
                 }}
               />
               <IconButton
@@ -116,9 +113,9 @@ const CalendarHome: React.FC = () => {
                     {tripDetails.groupMembers.map((member, index) => (
                       <Grid item key={index}>
                         <img
-                          src="/static/images/avatar/1.jpg"
+                          src="/static/hinduMale.png"
                           alt={member}
-                          style={{ width: "40px", borderRadius: "50%" }}
+                          style={{ width: "25px", borderRadius: "50%" }}
                         />{" "}
                       </Grid>
                     ))}
