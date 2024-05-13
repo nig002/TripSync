@@ -4,7 +4,7 @@ export const buttonTheme = createTheme({
   palette: {
     primary: {
       main: "#00458b", // Deep blue
-      light: "#a8d4ff",
+      light: "#A9A9A9", // Light grey
     },
     secondary: {
       main: "#deae68", // Gold

@@ -1,176 +1,192 @@
-import IconButton from "@mui/material/IconButton";
-import AddIcon from "@mui/icons-material/Add";
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import EditIcon from "@mui/icons-material/Edit";
-import AddCalendarItemModal from "../../components/AddCalendarItemModal/AddCalendarItemModal";
-import { CalendarDate, CalendarDateItem } from "../../utils/constants";
-import { typographyTheme } from "../../themes/customTheme";
+import React, { useState } from "react";
+import { Container } from "@mui/material";
 import {
-  ThemeProvider,
+  Box,
   Card,
+  CardMedia,
   CardContent,
   Grid,
   Typography,
+  List,
+  ListItem,
+  ListItemText,
+  ThemeProvider,
+  IconButton,
 } from "@mui/material";
-import Box from "@mui/material/Box";
+import { buttonTheme, typographyTheme } from "../../themes/customTheme";
+import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
+import EditIcon from "@mui/icons-material/Edit";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import Button from "@mui/material/Button";
 
-interface CalendarInfoProps {
-  planId: number;
-  selectedDate: CalendarDate | null;
-  setSelectedDate: React.Dispatch<React.SetStateAction<CalendarDate | null>>;
+// Mock data simulating a response from the backend
+const mockTripDetails = {
+  image: "https://source.unsplash.com/random/800x600?alps",
+  title: "Adventure in the Alps",
+  description:
+    "Join us for an unforgettable adventure in the Alps with breathtaking views and thrilling hikes.",
+  groupMembers: ["Alice", "Bob", "Charlie"],
+  phoneNumbers: [
+    { name: "Alice", number: "+123456789" },
+    { name: "Bob", number: "+987654321" },
+  ],
+  addresses: ["123 Alpine Road", "789 Mountain Blvd"],
+};
+
+const [open, setOpen] = useState(false);
+
+const handleClickOpen = () => {
+  setOpen(true);
+};
+
+const handleClose = () => {
+  setOpen(false);
+};
+
+interface PhoneNumber {
+  name: string;
+  number: string;
 }
 
-const CalendarInfo: React.FC<CalendarInfoProps> = ({
-  planId,
-  selectedDate,
-  setSelectedDate,
-}) => {
-  const [calendarDates, setCalendarDates] = useState<CalendarDate[]>([]);
-  const [isEditModalOpen, setEditModalOpen] = useState(false);
-  const [currentItem, setCurrentItem] = useState<CalendarDateItem | null>(null);
-  const [showResetOption, setShowResetOption] = useState(false);
+interface TripDetails {
+  image: string;
+  title: string;
+  description: string;
+  groupMembers: string[];
+  phoneNumbers: PhoneNumber[];
+  addresses: string[];
+}
 
-  const fetchCalendarItems = async () => {
-    const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
-    console.log("Fetching calendar items for plan", planId);
-    try {
-      const response = await axios.get(`/api-calendar-items/${planId}/`, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.status >= 200 && response.status < 300) {
-        console.log("data:", response.data);
-        setCalendarDates(response.data);
-
-        // Find the previously selected date in the new data, if it exists
-        const newSelectedDate = response.data.find(
-          (date: CalendarDate) => date.id === currentSelectedDateId
-        );
-
-        if (newSelectedDate) {
-          setSelectedDate(newSelectedDate);
-        } else if (response.data.length > 0) {
-          setSelectedDate(response.data[0]); // Fall back to the first item if the previous one isn't found
-        } else {
-          setSelectedDate(null); // Set to null if no data is available
-        }
-      } else {
-        throw new Error("Failed to fetch calendar items");
-      }
-    } catch (error) {
-      console.error("Error fetching calendar items:", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchCalendarItems();
-  }, [planId]);
-
-  useEffect(() => {
-    if (calendarDates.length === 0 && !showResetOption) {
-      const timer = setTimeout(() => {
-        setShowResetOption(true);
-      }, 500); // Delay of 500 milliseconds
-
-      return () => clearTimeout(timer); // Cleanup the timer
-    }
-
-    // Reset the visibility when calendarDates changes and is not empty
-    if (calendarDates.length > 0) {
-      setShowResetOption(false);
-    }
-  }, [calendarDates]);
-
-  const handleOpenEditModal = () => {
-    setEditModalOpen(true);
-  };
-
-  const handleCloseEditModal = () => {
-    setEditModalOpen(false);
-  };
-
-  const formatTime = (timeStr: string) => {
-    return timeStr.substr(0, 5);
-  };
-
-  if (!planId) {
-    return <Typography color="primary">Error: No plan ID provided.</Typography>;
-  }
-
-  const date = selectedDate ? new Date(selectedDate.date) : null;
-  const formattedDate = date
-    ? `${date.getDate()} ${date.toLocaleString("default", { month: "short" })}`
-    : "";
+const TripInfo: React.FC = () => {
+  // State to hold trip details
+  const [tripDetails, setTripDetails] = useState<TripDetails>(mockTripDetails);
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Grid container style={{ maxHeight: "100vh", overflowY: "auto" }}>
+      <Grid container spacing={2}>
         <Grid item xs={12}>
-          {selectedDate && (
-            <Box
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              width="100%"
+          <Card elevation={0}>
+
+<Box position="relative">
+            <CardMedia
+              component="img"
+              height="162"
+              image={tripDetails.image}
+              alt="Trip Image"
+              style={{
+                width: "97%",
+                objectFit: "cover",
+                margin: "auto",
+                borderTopLeftRadius: "10px",
+                borderTopRightRadius: "10px",
+                // position: "relative",
+              }}
+            />
+            <IconButton
+              onClick={handleClickOpen}
+              style={{
+                position: "absolute",
+                top: 0,
+                right: 0,
+                zIndex:9999,
+                color: "white",
+              }}
             >
-              <Box
-                display="flex"
+              <EditIcon />
+            </IconButton>
+</Box>
+
+            <Box p={1}>
+              <Grid
+                container
+                justifyContent="space-between"
                 alignItems="center"
-                justifyContent="center"
-                style={{ paddingBottom: "16px" }}
               >
-                <Typography variant="h4" color="primary">
-                  {selectedDate.title}
-                </Typography>
-                <Typography
-                  variant="h4"
-                  color="grey"
-                  sx={{ marginLeft: "10px" }}
+                <Grid item>
+                  <Typography color="grey" sx={{ marginLeft: "5px" }}>
+                    {tripDetails.date}1 May - 15 May
+                  </Typography>
+                </Grid>
+                <Grid item>
+                  <Grid container spacing={1}>
+                    {tripDetails.groupMembers.map((member, index) => (
+                      <Grid item key={index}>
+                        <img
+                          src="/static/images/avatar/1.jpg"
+                          alt={member}
+                          style={{ width: "40px", borderRadius: "50%" }}
+                        />{" "}
+                      </Grid>
+                    ))}
+                    <ThemeProvider theme={buttonTheme}>
+                      <IconButton
+                        aria-label="add person"
+                        style={{ marginTop: "2px" }}
+                      >
+                        <PersonAddAltOutlinedIcon />
+                      </IconButton>
+                    </ThemeProvider>
+                  </Grid>
+                </Grid>
+              </Grid>
+            </Box>
+            <CardContent>
+              <Typography variant="h5">{tripDetails.title}</Typography>
+              <Container maxWidth="sm" style={{ marginBottom: "52px" }}>
+                <Typography>{tripDetails.description}</Typography>
+              </Container>
+              <List>
+                <Grid
+                  container
+                  spacing={2}
+                  alignItems="flex-start"
+                  justifyContent="center"
                 >
-                  {formattedDate}
-                </Typography>
-              </Box>
+                  <Grid item xs={6}>
+                    <Typography variant="h6" align="center">
+                      Phone numbers
+                    </Typography>
+                    {tripDetails.groupMembers.map((member, index) => {
+                      // Find the phone number for the current member
+                      const phoneNumber = tripDetails.phoneNumbers.find(
+                        (phone) => phone.name === member
+                      );
 
-              <Typography color="primary" align="center" sx={{marginBottom:"20px"}}>
-                Description of the trip goes here {selectedDate.description}
-              </Typography>
-
-
-              <IconButton
-                color="secondary"
-                onClick={handleOpenEditModal}
-                sx={{ marginBottom: "40px", marginTop: "5px" }}
-              >
-                <AddIcon fontSize="large" />
-              </IconButton>
-
-              <AddCalendarItemModal
-                open={isEditModalOpen}
-                onClose={() => {
-                  handleCloseEditModal();
-                  setCurrentItem(null);
-                }}
-                dateID={selectedDate?.id || -1}
-                fetchCalendarItems={fetchCalendarItems}
-                eventDetails={
-                  currentItem || {
-                    title: "",
-                    time_from: "",
-                    time_to: "",
-                    description: "",
-                    id: null,
-                  }
-                }
-              />
-            </Box> 
-          )}
+                      return (
+                        <ListItem key={index}>
+                          <ListItemText
+                            primary={
+                              phoneNumber
+                                ? `${phoneNumber.name}: ${phoneNumber.number}`
+                                : `${member}: N/A`
+                            }
+                            align="center"
+                          />
+                        </ListItem>
+                      );
+                    })}
+                  </Grid>
+                  <Grid item xs={6}>
+                    <Typography variant="h6" align="center">
+                      Addresses
+                    </Typography>
+                    {tripDetails.addresses.map((address, index) => (
+                      <ListItem key={index}>
+                        <ListItemText primary={address} align="center" />
+                      </ListItem>
+                    ))}
+                  </Grid>
+                </Grid>
+              </List>
+            </CardContent>
+          </Card>
         </Grid>
       </Grid>
     </ThemeProvider>
   );
 };
 
-export default CalendarInfo;
+export default TripInfo;

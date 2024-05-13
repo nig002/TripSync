@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import CalendarInfo from "../../components/CalendarInfo/CalendarInfo";
+import HomeIcon from "@mui/icons-material/Home";
 import TripMenu from "../../components/TripMenu/TripMenu";
 import { CalendarDate } from "../../utils/constants";
-import { Box, Grid, AppBar, Tab, Typography } from "@mui/material";
+import { Button, Box, Grid, AppBar, Tab, Typography } from "@mui/material";
 import { TabContext, TabList, TabPanel } from "@mui/lab";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import BudgetOverview from "../../components/BudgetOverview/BudgetOverview";
@@ -63,26 +64,36 @@ const TripPage: React.FC = () => {
             },
           }}
         >
-
-              <Box onClick={() => setShowCalendarHome(!showCalendarHome)}
-                sx={{
-                  width: "100%",
-                  height: "100vh",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  backgroundColor: "background.default",
-                  paddingBlock: "20px",
-                  top: 0,
-                  position: "sticky",
-                  zIndex: 1,
-                  color: "primary",
-                }}
+          <Button
+            onClick={() => setShowCalendarHome(!showCalendarHome)}
+              sx={{
+                width: "100%",
+                height: "70px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#00458b",
+                paddingBlock: "20px",
+                borderRadius:"0px",
+                top: 0,
+                position: "sticky",
+                zIndex: 999,
+                "&:hover": {
+                  backgroundColor: "#00458b", 
+                }
+              }}
+            >
+              <Typography
+                variant="body1"
+                color="#deae68"
+                sx={{ fontWeight: "bold", paddingRight: "6px"}}
               >
-                <Typography variant="body1" color="primary">
+                <Box component="span" mr={1}>
+                  <HomeIcon />
+                </Box>
                 HOME
               </Typography>
-              </Box>
+          </Button>
 
           <TripMenu
             planId={planId}
@@ -126,12 +137,10 @@ const TripPage: React.FC = () => {
         >
           {showCalendarHome ? (
             <>
+              <CalendarHome
+                // planId={planId}
 
-                <CalendarHome
-                  planId={planId}
-                  selectedDate={selectedDate}
-                  setSelectedDate={setSelectedDate}
-                />
+              />
             </>
           ) : (
             <CalendarInfo
@@ -228,4 +237,4 @@ const TripPage: React.FC = () => {
   );
 };
 
-export default TripPage;
+export default TripPage; //
