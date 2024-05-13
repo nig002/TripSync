@@ -4,6 +4,8 @@ from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.contrib.auth.management.commands import createsuperuser
 from django.contrib.auth import get_user_model
 from datetime import date
+import random
+import string
 
 class AppUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
@@ -46,6 +48,11 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
     
 User = get_user_model()
 
+
+def generate_join_code():
+    return ''.join(random.choices(string.ascii_uppercase + string.digits, k=12))
+
+
 #Holds the plans associated with a user
 class Plan(models.Model):
     name = models.CharField(max_length=255)
@@ -53,9 +60,19 @@ class Plan(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     date_from = models.DateField(default=date(2024, 5, 14))
     date_to = models.DateField(default=date(2024, 5, 16))
+    join_code = models.CharField(max_length=12, default='', editable=False, unique=True)
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        while True:
+            self.join_code = generate_join_code()
+            if not Plan.objects.filter(join_code=self.join_code).exists():
+                break
+        super(Plan, self).save(*args, **kwargs)
+
+
 
 #Holds the actual task within the plans, this table currently holds each task for every table but separates them on the plan name.
 #Can consider changing to a table per plan?  Better with one table for all as it reduces storage needed.

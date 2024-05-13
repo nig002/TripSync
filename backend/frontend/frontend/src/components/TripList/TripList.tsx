@@ -14,6 +14,11 @@ import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 
+interface TripListProps {
+  refreshedTiles: () => void;
+  reloadTiles: boolean;
+}
+
 const ImageButton = styled(ButtonBase)(({ theme }) => ({
   position: "relative",
   height: 226.1,
@@ -80,7 +85,7 @@ const ImageMarked = styled("span")(({ theme }) => ({
   transition: theme.transitions.create("opacity"),
 }));
 
-export default function TripList() {
+const TripList: React.FC<TripListProps> = ({ refreshedTiles, reloadTiles }) => {
   const { isAuthenticated } = useAuthFunctions();
   const [plans, setPlans] = useState<Plan[]>([]);
 
@@ -91,6 +96,13 @@ export default function TripList() {
       fetchPlans();
     }
   }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (reloadTiles) {
+      fetchPlans();
+      refreshedTiles();
+    }
+  }, [reloadTiles]);
 
   const fetchPlans = async () => {
     try {
@@ -237,4 +249,5 @@ export default function TripList() {
       </Stack>
     </>
   );
-}
+};
+export default TripList;

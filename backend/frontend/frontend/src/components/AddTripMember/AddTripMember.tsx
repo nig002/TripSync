@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 import {
   Backdrop,
   Box,
@@ -38,14 +39,48 @@ const style = {
 interface AddTripMemberProps {
   open: boolean;
   setOpen: (open: boolean) => void;
+  trip_id: number;
 }
 
-const AddTripMember: React.FC<AddTripMemberProps> = ({ open, setOpen }) => {
+interface Trip {
+  id: number;
+  name: string;
+  code: string;
+  owner: number;
+}
+
+const AddTripMember: React.FC<AddTripMemberProps> = ({
+  open,
+  setOpen,
+  trip_id,
+}) => {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
 
   const [isSnackbarOpen, setSnackbarOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const fetchTripDetails = async () => {
+    if (trip_id) {
+      try {
+        const response = await axios.get(`/plan/${trip_id}/`);
+
+        if (response.status >= 200 && response.status < 300) {
+          console.log("data:", response.data);
+          setCode(response.data.join_code);
+          console.log("JOIN CODE:", response.data.join_code);
+        } else {
+          throw new Error("Failed to fetch trip details");
+        }
+      } catch (error) {
+        console.error("Error fetching trip details:", error);
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchTripDetails();
+  }, [open]);
 
   const handleClose = () => {
     setOpen(false);

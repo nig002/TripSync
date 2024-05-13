@@ -47,21 +47,9 @@ urlpatterns = [
     path('expenses/<int:plan_id>/', views.ExpenseListView.as_view(), name='expenses-list'),
     path('edit-expense/<int:expense_id>/', views.ExpenseUpdateView.as_view(), name='edit-expense'),
 
-        #   const response = await axios.delete(
-        # `/delete-expense/${curr_expense.id}/
+
     path('delete-expense/<int:expense_id>/', views.ExpenseDeleteView.as_view(), name='delete-expense'),
 
-#       const getUsernameById = async (id: number) => {
-#     try {
-#       const response = await axios.get(`/user/${id}/`);
-#       return response.data;
-#     } catch (error) {
-#       console.error('Error fetching user data:', error);
-#       throw error;
-#     }
-#   }
-
-
-    
+    path('join-trip/<str:join_code>/', views.JoinTripView.as_view(), name='join-trip'),
 
 ]
