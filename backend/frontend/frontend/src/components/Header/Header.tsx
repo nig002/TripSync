@@ -19,9 +19,9 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import Divider from "@mui/material/Divider";
 import Tooltip from "@mui/material/Tooltip";
 import Logout from "@mui/icons-material/Logout";
+import { Navigate } from "react-router-dom";
 
-import { useNavigate } from 'react-router-dom';
-
+import { useNavigate } from "react-router-dom";
 
 const theme = createTheme({
   palette: {
@@ -39,7 +39,6 @@ const Header: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-
     const fetchUserData = async () => {
       try {
         const data = await userService.getUserData();
@@ -184,7 +183,7 @@ const Header: React.FC = () => {
                     transformOrigin={{ horizontal: "right", vertical: "top" }}
                     anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
                   >
-                    <MenuItem onClick={() => navigate('/profile')}>
+                    <MenuItem onClick={() => navigate("/profile")}>
                       <Avatar
                         alt={username}
                         src={profilePictures[profilePicture].path}
@@ -192,7 +191,12 @@ const Header: React.FC = () => {
                       {username}
                     </MenuItem>
                     <Divider />
-                    <MenuItem onClick={() => submitLogout(setAuthenticated)}>
+                    <MenuItem
+                      onClick={() => {
+                        submitLogout(setAuthenticated);
+                        navigate("/");
+                      }}
+                    >
                       <ListItemIcon>
                         <Logout fontSize="large" />
                       </ListItemIcon>
