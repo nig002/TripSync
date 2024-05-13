@@ -52,8 +52,6 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [split, setSplit] = useState(false);
-  // const [planId, setPlanId] = useState<number>(5);
-  // const [user_id, setuser_id] = useState<number>(2);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -76,7 +74,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
       const response = await axios.post(`/add-expense/`, {
         cost: amount,
         name: title,
-        description: description,
+        description: description ? description : "",
         split: split,
         owner: user_id,
         plan: plan_id,
@@ -157,7 +155,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Description"
-              required
+              // required
               style={{
                 width: "100%",
                 padding: "18.5px 14px",
@@ -166,7 +164,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
             />
             <FormGroup>
               <FormControlLabel
-                required
+                // required
                 control={
                   <Switch
                     defaultChecked

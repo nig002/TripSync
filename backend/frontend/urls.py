@@ -50,6 +50,12 @@ urlpatterns = [
     
     path('add-expense/', views.ExpenseCreateView.as_view(), name='add-expense'),
 
+    # /expenses/${planId}
+    path('expenses/<int:plan_id>/', views.ExpenseListView.as_view(), name='expenses-list'),
+
+    # const response = await axios.put(`/edit-expense/${expense_id}/`, {
+    path('edit-expense/<int:expense_id>/', views.ExpenseUpdateView.as_view(), name='edit-expense'),
+
 
     
 

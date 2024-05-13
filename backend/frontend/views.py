@@ -364,3 +364,23 @@ class ExpenseCreateView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+
+class ExpenseListView(generics.ListAPIView):
+    serializer_class = BudgetItemSerializer
+
+    def get_queryset(self):
+        plan_id = self.kwargs.get('plan_id')
+        return BudgetItem.objects.filter(plan_id=plan_id)
+    
+
+# ExpenseUpdateView
+class ExpenseUpdateView(generics.UpdateAPIView):
+    queryset = BudgetItem.objects.all()
+    serializer_class = BudgetItemSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'expense_id'
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+    

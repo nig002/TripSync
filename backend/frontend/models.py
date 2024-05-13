@@ -121,7 +121,7 @@ class BudgetItem(models.Model):
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
     cost = models.IntegerField(default=0)
     name = models.CharField(max_length=255)
-    description = models.TextField()
+    description = models.TextField(default="", blank=True)
     split = models.BooleanField(default=False)
 
     def __str__(self):

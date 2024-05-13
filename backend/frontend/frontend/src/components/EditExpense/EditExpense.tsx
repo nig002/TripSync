@@ -1,4 +1,6 @@
 import { useState } from "react";
+import axios from "axios";
+
 import {
   Backdrop,
   Box,
@@ -34,12 +36,26 @@ const style = {
   alignItems: "center",
 };
 
+interface Expense {
+  id: number;
+  name: string;
+  description: string;
+  cost: number;
+  owner: number;
+  split: boolean;
+}
+
 interface EditExpenseProps {
   open: boolean;
   setOpen: (open: boolean) => void;
+  curr_expense: Expense | null;
 }
 
-const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
+const EditExpence: React.FC<EditExpenseProps> = ({
+  open,
+  setOpen,
+  curr_expense,
+}) => {
   const [amount, setAmount] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -59,6 +75,36 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    console.log("submitting AAAAAWGJTHHTHTHTHTHH");
+    console.log(amount, title, description, split);
+    if (!curr_expense) {
+      setError("No expense to edit");
+      return;
+    }
+
+    try {
+      const response = await axios.put(`/edit-expense/${curr_expense.id}/`, {
+        cost: amount,
+        name: title,
+        description: description ? description : "",
+        split: split,
+      });
+      if (response.status >= 200 && response.status < 300) {
+        // TODO: update the expenses list
+        handleClose();
+      } else {
+        throw new Error("Failed to add item");
+      }
+
+      // Handle the response here. For example, you might want to clear the form fields:
+      setAmount("");
+      setTitle("");
+      setDescription("");
+      setSplit(false);
+    } catch (error) {
+      // Handle the error here. For example, you might want to log it or show an error message.
+      console.error(error);
+    }
   };
 
   const handleDeleteExpense = () => {
@@ -123,7 +169,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Description"
-              required
+              // required
               style={{
                 width: "100%",
                 padding: "18.5px 14px",
@@ -132,7 +178,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({ open, setOpen }) => {
             />
             <FormGroup>
               <FormControlLabel
-                required
+                // required
                 control={
                   <Switch
                     defaultChecked
