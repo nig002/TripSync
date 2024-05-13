@@ -66,7 +66,7 @@ const HomePage: React.FC = () => {
               variant="contained"
               color="primary"
               aria-label="add"
-              onClick={() => navigate("/create/plan")}
+              onClick={() => navigate("/create/trip")}
               sx={{
                 zIndex: 1,
               }}

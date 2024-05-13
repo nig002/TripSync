@@ -118,7 +118,7 @@ const TripList: React.FC<TripListProps> = ({ refreshedTiles, reloadTiles }) => {
     // trip.name; //navigate the user to /trip/<tripId>
     // navigate(`/trip/${trip.id}`);
     localStorage.setItem("plan_id", trip.id.toString()); // Set plan_id in localStorage
-    navigate("/calendar");
+    navigate("/trip");
   };
 
   return (
@@ -149,7 +149,7 @@ const TripList: React.FC<TripListProps> = ({ refreshedTiles, reloadTiles }) => {
                   borderRadius: "4px", // Rounded corners for the image button
                   overflow: "hidden", // Ensures the background image respects the border radius
                 }}
-                onClick={() => navigate("/create/plan")}
+                onClick={() => navigate("/create/trip")}
               >
                 <ImageSrc
                   style={{

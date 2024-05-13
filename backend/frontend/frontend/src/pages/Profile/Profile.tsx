@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import EditProfileModal from "../../components/EditProfile/EditProfile";
 import TripList from "../../components/TripList/TripList";
-import { Avatar } from "@mui/material";
-import { userService } from "../../utils/userService";
-import {profilePictures } from "../../utils/constants";
+import AccessDeniedPage from "../AccessDenied/AccessDenied";
 import { useAuthFunctions } from "../../utils/authentication_utils";
+import { profilePictures } from "../../utils/constants";
+import { userService } from "../../utils/userService";
+import { Avatar } from "@mui/material";
 import { Button } from "@mui/material";
 import "./Profile.css";
 
@@ -55,7 +56,7 @@ const ProfilePage: React.FC = () => {
           <p>{username}</p>
           <p>{email}</p>
         </div>
-        <ThemeProvider theme={ buttonTheme }>
+        <ThemeProvider theme={buttonTheme}>
           <Button
             variant="contained"
             color="primary"
@@ -75,16 +76,12 @@ const ProfilePage: React.FC = () => {
         />
         <div className="trips-section">
           <h2 className="profile-title">Your trips</h2>
-          <TripList />
+          <TripList refreshedTiles={() => {}} reloadTiles={false} />
         </div>
       </div>
     );
   } else {
-    return (
-      <div>
-        <h4>You must be logged in to access this page</h4>
-      </div>
-    );
+    return <AccessDeniedPage />;
   }
 };
 

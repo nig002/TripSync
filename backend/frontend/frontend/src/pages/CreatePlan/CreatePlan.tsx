@@ -9,6 +9,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useAuthFunctions } from "../../utils/authentication_utils";
+import AccessDeniedPage from "../AccessDenied/AccessDenied";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
@@ -92,29 +93,29 @@ export default function CreateTripPage() {
         console.log("Plan created successfully");
         localStorage.setItem("plan_id", response.data.id.toString());
 
-        navigate("/calendar");
+        navigate("/trip");
       }
     } catch (error) {
       console.error("Error creating plan:", error);
     }
   };
 
-  return (
-    <>
-      <Box
-        sx={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          backgroundImage: `url(${backgroundImage})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          filter: "blur(5px)",
-        }}
-      />
-      {isAuthenticated && (
+  if (isAuthenticated) {
+    return (
+      <>
+        <Box
+          sx={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundImage: `url(${backgroundImage})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            filter: "blur(5px)",
+          }}
+        />
         <Paper elevation={24} square={false} sx={style}>
           <h1>Plan a New Trip</h1>
           <p>Fill out the fields below to start planning a new trip.</p>
@@ -176,12 +177,9 @@ export default function CreateTripPage() {
             </ThemeProvider>
           </Box>
         </Paper>
-      )}
-      {!isAuthenticated && (
-        <Paper elevation={24} square={false} sx={style}>
-          <h4>You must be logged in to access this page</h4>
-        </Paper>
-      )}
-    </>
-  );
+      </>
+    );
+  } else {
+    return <AccessDeniedPage />;
+  }
 }

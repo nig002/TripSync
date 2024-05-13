@@ -7,14 +7,16 @@ app_name = 'frontend'
 urlpatterns = [
     # Pages
     path('', front, name='front'),
-    path('planner/', front, name='front-planner'),
-    path('signup/', front, name='front-signup'),
-    path('create/', front, name='front-create'),
-    path('create/plan/', front, name='front-create-plan'),
+    path('create/trip/', front, name='front-create-plan'),
+    path('trip/', front, name='front-calendar'),
     path('profile/', front, name='front-profile'),
     path('about/', front, name='front-about'),
     path('contact/', front, name='front-contact'),
-    path('calendar/', front, name='front-calendar'),
+    
+    # Not used
+    # path('signup/', front, name='front-signup'),
+    # path('create/', front, name='front-create'),
+    # path('planner/', front, name='front-planner'),
     
     # Auth API
     path('register/', views.UserRegister.as_view(), name='register'),
