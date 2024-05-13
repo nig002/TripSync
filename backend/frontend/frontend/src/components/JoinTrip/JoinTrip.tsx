@@ -1,4 +1,5 @@
 import { useState } from "react";
+import axios from "axios";
 import {
   Backdrop,
   Box,
@@ -32,10 +33,16 @@ const style = {
 interface JoinTripProps {
   open: boolean;
   setOpen: (open: boolean) => void;
+  refreshTiles: () => void;
 }
 
-const JoinTrip: React.FC<JoinTripProps> = ({ open, setOpen }) => {
+const JoinTrip: React.FC<JoinTripProps> = ({
+  open,
+  setOpen,
+  refreshTiles,
+}) => {
   const [code, setCode] = useState("");
+  const [user_id, setUserId] = useState(1); // Replace 1 with the actual user ID
   const [error, setError] = useState<string | null>(null);
 
   const handleClose = () => {
@@ -47,6 +54,28 @@ const JoinTrip: React.FC<JoinTripProps> = ({ open, setOpen }) => {
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    if (code.length != 12) {
+      setError("Invalid code format");
+      return;
+    }
+    if (!user_id) {
+      setError("User not found");
+      return;
+    }
+
+    try {
+      const response = await axios.post(`/join-trip/${code}/`);
+      console.log(response.data);
+
+      if (response.status >= 200 && response.status < 300) {
+        setOpen(false);
+        refreshTiles();
+      } else {
+        throw new Error("Failed to join trip");
+      }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (

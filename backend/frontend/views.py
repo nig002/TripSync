@@ -402,3 +402,39 @@ class ExpenseDeleteView(generics.DestroyAPIView):
 
     def delete(self, request, *args, **kwargs):
         return self.destroy(request, *args, **kwargs)
+    
+
+
+    # path('join-trip/<str:join_code>/', views.JoinTripView.as_view(), name='join-trip'),
+class JoinTripView(APIView):
+    
+    def post(self, request, join_code):
+        user = request.user.user_id
+        print("\nJOINING TRIP\n")
+        print(join_code)
+        print("user: ", user)
+
+        if not join_code:
+            return Response({"message": "Join code is required"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        plan = Plan.objects.filter(join_code=join_code).first()
+        if not plan:
+            return Response({"message": "Invalid join code"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        # Check if the user is already part of the planner group
+        user = request.user
+        if PlannerGroup.objects.filter(planner=plan, member=user).exists():
+            return Response({"message": "User is already part of the planner group"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        # Add the user to the planner group
+        PlannerGroup.objects.create(planner=plan, member=user)
+        return Response({"message": "User added to the planner group"}, status=status.HTTP_200_OK)
+    
+    def get(self, request):
+        return Response({"message": "GET request not supported"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    def put(self, request):
+        return Response({"message": "PUT request not supported"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    def delete(self, request):
+        return Response({"message": "DELETE request not supported"}, status=status.HTTP_400_BAD_REQUEST)

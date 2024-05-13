@@ -35,7 +35,7 @@ class UserSerializer(serializers.ModelSerializer):
 class PlanSerializer(serializers.ModelSerializer):
     class Meta:
         model = Plan
-        fields = ['id', 'name', 'owner', 'created_at', 'date_from', 'date_to']
+        fields = ['id', 'name', 'owner', 'created_at', 'date_from', 'date_to', 'join_code']
 
 class CustomPlanSerializer(serializers.Serializer):
     id = serializers.IntegerField()
@@ -104,4 +104,6 @@ class BudgetItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = BudgetItem
         fields = ['id', 'plan', 'owner', 'cost', 'name', 'description', 'split']
+
+
 

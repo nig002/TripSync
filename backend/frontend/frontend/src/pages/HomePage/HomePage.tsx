@@ -11,6 +11,15 @@ import { typographyTheme, buttonTheme } from "../../themes/customTheme";
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [isJoinTripOpen, setJoinTripOpen] = useState(false);
+  const [reloadTiles, setReloadTiles] = useState(false);
+
+  const reload_tiles_true = () => {
+    setReloadTiles(true);
+  };
+
+  const reload_tiles_false = () => {
+    setReloadTiles(false);
+  };
 
   return (
     <Box sx={{ margin: "auto", width: "80%", paddingBottom: "4rem" }}>
@@ -51,7 +60,7 @@ const HomePage: React.FC = () => {
               }}
             >
               <ArrowForwardIcon sx={{ mr: 1 }} />
-              Join New Trip
+              Join Trip
             </Button>
             <Button
               variant="contained"
@@ -68,10 +77,14 @@ const HomePage: React.FC = () => {
           </ThemeProvider>
         </Box>
       </Box>
-      <TripList />
+      <TripList refreshedTiles={reload_tiles_false} reloadTiles={reloadTiles} />
 
       {/* Modal for joining trips */}
-      <JoinTrip open={isJoinTripOpen} setOpen={setJoinTripOpen} />
+      <JoinTrip
+        open={isJoinTripOpen}
+        setOpen={setJoinTripOpen}
+        refreshTiles={reload_tiles_true}
+      />
     </Box>
   );
 };

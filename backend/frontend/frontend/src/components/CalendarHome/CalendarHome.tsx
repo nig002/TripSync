@@ -1,6 +1,6 @@
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
-import CropOriginalIcon from '@mui/icons-material/CropOriginal';
-import PhoneIcon from '@mui/icons-material/Phone';
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import CropOriginalIcon from "@mui/icons-material/CropOriginal";
+import PhoneIcon from "@mui/icons-material/Phone";
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import {
@@ -54,6 +54,7 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
 
   const [open, setOpen] = useState(false);
   const [isAddTripMemberOpen, setAddTripMemberOpen] = useState(false);
+  const planId = Number(localStorage.getItem("plan_id"));
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -196,6 +197,7 @@ const CalendarHome: React.FC<{ planId: number }> = ({ planId }) => {
       <AddTripMember
         open={isAddTripMemberOpen}
         setOpen={setAddTripMemberOpen}
+        trip_id={planId} 
       />
     </ThemeProvider>
   );
