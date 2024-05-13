@@ -74,7 +74,8 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
       const cost = expense.split ? expense.cost / totalMembers : expense.cost;
       return sum + cost;
     }, 0);
-    setTotalCost(total);
+    const roundedTotalCost = Math.round(total);
+    setTotalCost(roundedTotalCost);
   }, [expenses]);
 
   const openCreateExpenseModal = () => {
