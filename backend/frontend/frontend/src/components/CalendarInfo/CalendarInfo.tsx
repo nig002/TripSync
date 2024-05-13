@@ -63,6 +63,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
     } catch (error) {
       console.error("Error fetching calendar items:", error);
     }
+
   };
 
   useEffect(() => {

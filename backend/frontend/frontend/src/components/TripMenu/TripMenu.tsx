@@ -70,7 +70,7 @@ const TripMenu: React.FC<TripMenuProps> = ({
         if (newSelectedDate) {
           setSelectedDate(newSelectedDate);
         } else if (response.data.length > 0) {
-          setSelectedDate(response.data[0]); // Fall back to the first item if the previous one isn't found
+          setSelectedDate(null);// Fall back to calendar home page if the previous date isn't found
         } else {
           setSelectedDate(null); // Set to null if no data is available
         }
