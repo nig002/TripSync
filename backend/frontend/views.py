@@ -461,13 +461,11 @@ class PlanUpdateDetailsView(generics.UpdateAPIView):
 class MemberInfoByPlanID(APIView):
     def get(self, request, plan_id):
         plannergroupItems = PlannerGroup.objects.filter(planner_id=plan_id)
-        placeholder_phone = "121 21 212"
-        placeholder_username = "Username placeholder"
         member_list = []
         for record in plannergroupItems:
             member_list.append({
                 "username": record.member.username,
-                "phone": placeholder_phone,
+                "phone": record.member.phone_number,
                 "image_path": record.member.picture_index,
                 "full_name": record.member.full_name,
             })

@@ -2,7 +2,6 @@ import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import CropOriginalIcon from "@mui/icons-material/CropOriginal";
 import PhoneIcon from "@mui/icons-material/Phone";
 import React, { useEffect, useState } from "react";
-import { Container } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 
 import {
@@ -40,9 +39,10 @@ interface Plan {
   date_from: string;
   date_to: string;
   description: string;
+  addresses: string[];
 }
 
-interface groupMember {
+interface GroupMember {
   username: string;
   image_path: string;
   phone: string;
@@ -53,7 +53,7 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
   const [tripDetails, setTripDetails] = useState<Plan>();
   const [open, setOpen] = useState(false);
   const [isAddTripMemberOpen, setAddTripMemberOpen] = useState(false);
-  const [groupMembers, setGroupMembers] = useState<groupMember[]>([]);
+  const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
 
   const handleClickOpen = () => {
@@ -161,35 +161,54 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
               </Box>
 
               <CardContent>
-                <Box display="flex" alignItems="center" justifyContent="center">
-                  <Typography
-                    color="primary"
-                    variant="h5"
-                    style={{ fontWeight: "bold", marginBottom: "12px" }}
+                <Box display="flex" flexDirection="row">
+                  <Box display="flex" alignItems="center" width="10%"></Box>
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    width="80%"
+                    justifyContent="center"
                   >
-                    {tripDetails && tripDetails.name ? tripDetails.name : ""}
-                  </Typography>
-                  <IconButton
-                    onClick={() => {
-                      setEditModalOpen(true);
-                    }}
-                    sx={{
-                      ".edit-icon": {
-                        opacity: 1,
-                        transition: "opacity 150ms ease-in-out",
-                        color: "#A9A9A9",
-                      },
-                    }}
+                    <Typography
+                      color="primary"
+                      variant="h5"
+                      style={{ fontWeight: "bold" }}
+                    >
+                      {tripDetails && tripDetails.name ? tripDetails.name : ""}
+                    </Typography>
+                  </Box>
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    width="10%"
+                    justifyContent="right"
                   >
-                    <EditIcon
-                      fontSize="small"
-                      style={{ color: "#A9A9A9" }}
-                      className="edit-icon"
-                    />
-                  </IconButton>
+                    <IconButton
+                      onClick={() => {
+                        setEditModalOpen(true);
+                      }}
+                      sx={{
+                        ".edit-icon": {
+                          opacity: 1,
+                          transition: "opacity 150ms ease-in-out",
+                          color: "#A9A9A9",
+                        },
+                      }}
+                    >
+                      <EditIcon
+                        fontSize="small"
+                        style={{ color: "#A9A9A9" }}
+                        className="edit-icon"
+                      />
+                    </IconButton>
+                  </Box>
                 </Box>
                 <Typography
-                  sx={{ color: "grey.600", marginBottom: 4 }}
+                  sx={{
+                    color: "grey.600",
+                    marginBottom: 4,
+                    paddingTop: "14px",
+                  }}
                   variant="body1"
                 >
                   {tripDetails?.description || "Sample description goes here."}
@@ -232,7 +251,13 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                       {groupMembers.map((member, index) => (
                         <ListItem key={index}>
                           <ListItemText
-                            primary={`${member.full_name}: ${member.phone}`}
+                            primary={`${
+                              member.full_name
+                                ? member.full_name
+                                : member.username
+                            } | ${
+                              member.phone ? member.phone : "No phone number"
+                            }`}
                             align="center"
                           />
                         </ListItem>
