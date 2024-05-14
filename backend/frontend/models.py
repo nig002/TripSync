@@ -63,6 +63,7 @@ class Plan(models.Model):
     date_from = models.DateField(default=date(2024, 5, 14))
     date_to = models.DateField(default=date(2024, 5, 16))
     join_code = models.CharField(max_length=12, default='', editable=False, unique=True)
+    description = models.TextField(default='', blank=True)
 
     def __str__(self):
         return self.name
@@ -145,3 +146,11 @@ class BudgetItem(models.Model):
 
     def __str__(self):
         return self.name
+    
+class TripAddress(models.Model):
+    plan = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    title = models.CharField(max_length=255)
+    address = models.CharField(max_length=255)
+    
+    def __str__(self):
+        return self.address

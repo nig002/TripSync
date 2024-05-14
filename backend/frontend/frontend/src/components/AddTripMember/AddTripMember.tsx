@@ -42,19 +42,11 @@ interface AddTripMemberProps {
   trip_id: number;
 }
 
-interface Trip {
-  id: number;
-  name: string;
-  code: string;
-  owner: number;
-}
-
 const AddTripMember: React.FC<AddTripMemberProps> = ({
   open,
   setOpen,
   trip_id,
 }) => {
-  const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
 
   const [isSnackbarOpen, setSnackbarOpen] = useState(false);
@@ -84,7 +76,6 @@ const AddTripMember: React.FC<AddTripMemberProps> = ({
 
   const handleClose = () => {
     setOpen(false);
-    setEmail("");
     setError(null);
   };
 
@@ -169,34 +160,7 @@ const AddTripMember: React.FC<AddTripMemberProps> = ({
                   ),
                 }}
               />
-              <TextField
-                type="text"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Add by email"
-                // required
-                fullWidth
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <EmailIcon />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-
               {error && <Alert severity="error">{error}</Alert>}
-
-              <ThemeProvider theme={buttonTheme}>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  color="primary"
-                  sx={{ width: "75px" }}
-                >
-                  Add
-                </Button>
-              </ThemeProvider>
             </Box>
           </Box>
         </Fade>

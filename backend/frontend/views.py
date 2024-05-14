@@ -445,3 +445,31 @@ class JoinTripView(APIView):
     def fixPacklistDatabase(self, plan, user):
         print("Fixing packing list database")
         PackingList.objects.create(plan=plan, name="Private", private=True, owner=user)
+
+
+
+class PlanUpdateDetailsView(generics.UpdateAPIView):
+    queryset = Plan.objects.all()
+    serializer_class = PlanSerializer
+    lookup_field = 'id'
+    lookup_url_kwarg = 'plan_id'
+    
+    def patch(self, request, *args, **kwargs):
+        return self.partial_update(request, *args, **kwargs)
+    
+
+class MemberInfoByPlanID(APIView):
+    def get(self, request, plan_id):
+        plannergroupItems = PlannerGroup.objects.filter(planner_id=plan_id)
+        placeholder_phone = "121 21 212"
+        placeholder_username = "Username placeholder"
+        member_list = []
+        for record in plannergroupItems:
+            member_list.append({
+                "username": record.member.username,
+                "phone": placeholder_phone,
+                "image_path": record.member.picture_index,
+            })
+            
+        return Response({"members": member_list}, status=status.HTTP_200_OK)
+    
