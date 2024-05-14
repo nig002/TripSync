@@ -35,7 +35,7 @@ To run the project and install these python packages, it is recommended to use a
    ```
 ## Setting up the database
 ```bash
-   python manage.py makemigrations
+   python manage.py migrate
    ```
 
 ## Running the project
