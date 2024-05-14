@@ -469,7 +469,10 @@ class MemberInfoByPlanID(APIView):
                 "username": record.member.username,
                 "phone": placeholder_phone,
                 "image_path": record.member.picture_index,
+                "full_name": record.member.full_name,
             })
             
         return Response({"members": member_list}, status=status.HTTP_200_OK)
     
+
+
