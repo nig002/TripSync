@@ -210,7 +210,7 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                   }}
                   variant="body1"
                 >
-                  {tripDetails?.description || "Sample description goes here."}
+                  {tripDetails?.description || "Edit to add description"}
                 </Typography>
                 
                 {/* Divider added here */}
