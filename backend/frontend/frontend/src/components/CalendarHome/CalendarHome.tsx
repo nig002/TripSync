@@ -235,25 +235,20 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                     <Typography color="grey" variant="h6" align="center">
                       <PhoneIcon color="primary" /> Phone numbers
                     </Typography>
-                    {/* {tripDetails.groupMembers.map((member, index) => {
-                      // Find the phone number for the current member
-                      const phoneNumber = tripDetails.phoneNumbers.find(
-                        (phone) => phone.name === member
-                      );
-
+                    {groupMembers.map((member, index) => {
                       return (
                         <ListItem key={index}>
                           <ListItemText
                             primary={
-                              phoneNumber
-                                ? `${phoneNumber.name}: ${phoneNumber.number}`
+                              member
+                                ? `${member.username}: ${member.phone}`
                                 : `${member}: N/A`
                             }
                             align="center"
                           />
                         </ListItem>
                       );
-                    })} */}
+                    })}
                   </Grid>
                   <Grid item xs={6}>
                     <Typography color="grey" variant="h6" align="center">
