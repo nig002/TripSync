@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import CheckIcon from '@mui/icons-material/Check';
+import Filter1Icon from '@mui/icons-material/Filter1';
+import CheckIcon from "@mui/icons-material/Check";
 import AddIcon from "@mui/icons-material/Add";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import BackpackIcon from "@mui/icons-material/Backpack";
@@ -126,7 +127,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
       <Box sx={{ width: "100%", maxWidth: 800 }}>
         {packingLists.map((list) => (
           <Card key={list.id} sx={{ mb: 2, width: "100%" }}>
-            <CardContent>
+          <CardContent>
               <Typography
                 variant="h5"
                 color="primary"
@@ -166,15 +167,24 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                         )}
                         <Typography
                           variant="body1"
-                          sx={{ flexGrow: 1, mx: 2, wordBreak: "break-word" }}
+                          sx={{
+                            flexGrow: 1,
+                            mx: 2,
+                            wordBreak: "break-word",
+                          }}
                         >
-                          {item.item} {item.quantity}x
+                          {item.item}
+                        </Typography>
+                        <Typography variant="body1" color="grey" >
+                          {item.quantity}x
                         </Typography>
                         {!list.private && item.packed && (
                           <Avatar
                             alt={item.packed_by.username}
-                            src={profilePictures[item.packed_by.picture_index].path}
-                            sx={{ width: 25, height: 25 }}
+                            src={
+                              profilePictures[item.packed_by.picture_index].path
+                            }
+                            sx={{ width: 25, height: 25, marginLeft: "7px" }}
                             title={"Packed by " + item.packed_by.username}
                           />
                         )}
