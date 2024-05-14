@@ -16,6 +16,7 @@ import {
   ThemeProvider,
   IconButton,
   CssBaseline,
+  Divider,
 } from "@mui/material";
 import { buttonTheme, typographyTheme } from "../../themes/customTheme";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
@@ -96,28 +97,28 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
     <ThemeProvider theme={typographyTheme}>
       <CssBaseline />
       <Box
-  sx={{
-    backgroundColor: "#f8f9fa", // Light grey background
-    height: "100vh", // Full viewport height
-    display: "flex",
-    justifyContent: "flex-start", // Start from the top
-    alignItems: "center",
-    padding: "13px", // Padding for better spacing
-    flexDirection: "column",
-    overflow: "auto", // Enable scrolling for the whole container
-  }}
->
-  <Grid container justifyContent="center" alignItems="center">
-    <Grid item xs={12} md={10}>
-      <Card
         sx={{
-          boxShadow: 3, // Increased shadow for depth
-          borderRadius: 3, // Slightly more rounded corners
-          borderColor: "divider",
-          backgroundColor: "#fff",
-          padding: 2,
+          backgroundColor: "#f8f9fa", // Light grey background
+          height: "100vh", // Full viewport height
+          display: "flex",
+          justifyContent: "flex-start", // Start from the top
+          alignItems: "center",
+          padding: "13px", // Padding for better spacing
+          flexDirection: "column",
+          overflow: "auto", // Enable scrolling for the whole container
         }}
       >
+        <Grid container justifyContent="center" alignItems="center">
+          <Grid item xs={12} md={10}>
+            <Card
+              sx={{
+                boxShadow: 3, // Increased shadow for depth
+                borderRadius: 3, // Slightly more rounded corners
+                borderColor: "divider",
+                backgroundColor: "#fff",
+                padding: 2,
+              }}
+            >
               <Box position="relative">
                 <CardMedia
                   component="img"
@@ -136,6 +137,29 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
               </Box>
 
               <CardContent>
+                <Typography
+                  sx={{
+                    color: "#00485b",
+                    fontWeight: "medium",
+                    marginBottom: 2,
+                  }}
+                >
+                  {tripDetails
+                    ? `${new Date(tripDetails.date_from).toLocaleDateString(
+                        "en-GB",
+                        {
+                          day: "numeric",
+                          month: "short",
+                        }
+                      )} - ${new Date(tripDetails.date_to).toLocaleDateString(
+                        "en-GB",
+                        {
+                          day: "numeric",
+                          month: "short",
+                        }
+                      )}`
+                    : "Date range"}
+                </Typography>
                 <Box display="flex" flexDirection="row">
                   <Box display="flex" alignItems="center" width="10%"></Box>
                   <Box
@@ -188,33 +212,14 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                 >
                   {tripDetails?.description || "Sample description goes here."}
                 </Typography>
-                <Typography
-                  sx={{
-                    color: "#00485b",
-                    fontWeight: "medium",
-                    marginBottom: 2,
-                  }}
-                >
-                  {tripDetails
-                    ? `${new Date(tripDetails.date_from).toLocaleDateString(
-                        "en-GB",
-                        {
-                          day: "numeric",
-                          month: "short",
-                        }
-                      )} - ${new Date(tripDetails.date_to).toLocaleDateString(
-                        "en-GB",
-                        {
-                          day: "numeric",
-                          month: "short",
-                        }
-                      )}`
-                    : "Date range"}
-                </Typography>
-                <Grid container spacing={2}>
+                
+                {/* Divider added here */}
+                <Divider sx={{ marginBottom: 4 }} />
+
+                <Grid container spacing={2} justifyContent="center">
                   <Grid item xs={6}>
                     <Typography
-                      sx={{ color: "grey.700", marginBottom: 1 }}
+                      sx={{ color: "grey.700" }}
                       variant="h6"
                       align="center"
                     >
@@ -235,26 +240,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                             }`}
                             align="center"
                           />
-                        </ListItem>
-                      ))}
-                    </List>
-                  </Grid>
-                  <Grid item xs={6}>
-                    <Typography
-                      sx={{ color: "grey.700", marginBottom: 1 }}
-                      variant="h6"
-                      align="center"
-                    >
-                      <LocationOnOutlinedIcon
-                        sx={{ color: "#deae68", marginRight: 1 }}
-                      />
-                      Addresses
-                    </Typography>
-                    <List>
-                      {/* Mocked Data: Replace with dynamic data */}
-                      {tripDetails?.addresses?.map((address, index) => (
-                        <ListItem key={index}>
-                          <ListItemText primary={address} align="center" />
                         </ListItem>
                       ))}
                     </List>
