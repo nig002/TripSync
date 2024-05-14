@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
@@ -153,6 +153,7 @@ export default function CreateTripPage() {
                   label="Start Date"
                   format="DD.MM.YYYY"
                   value={startDate}
+                  disablePast
                   onChange={(date) => setStartDate(date)}
                   sx={{ width: "100%" }}
                 />
@@ -160,6 +161,7 @@ export default function CreateTripPage() {
                   label="End Date"
                   format="DD.MM.YYYY"
                   value={endDate}
+                  minDate={dayjs(startDate).add(1, "day")}
                   onChange={(date) => setEndDate(date)}
                   sx={{ width: "100%" }}
                 />
