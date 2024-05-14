@@ -79,7 +79,7 @@ const TripPage: React.FC = () => {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "#00458b",
+                  backgroundColor: selectedDate ? "#ffffff" : "#00458b",
                   paddingBlock: "20px",
                   borderRadius: "0px",
                   top: 0,
