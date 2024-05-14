@@ -58,9 +58,7 @@ const AddTripMember: React.FC<AddTripMemberProps> = ({
         const response = await axios.get(`/plan/${trip_id}/`);
 
         if (response.status >= 200 && response.status < 300) {
-          console.log("data:", response.data);
           setCode(response.data.join_code);
-          console.log("JOIN CODE:", response.data.join_code);
         } else {
           throw new Error("Failed to fetch trip details");
         }

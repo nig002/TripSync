@@ -39,7 +39,7 @@ interface CreateExpenseProps {
   open: boolean;
   setOpen: (open: boolean) => void;
   plan_id: number;
-  user_id: number;
+  user_id: number | null;
   refreshExpenseList: () => void;
 }
 
@@ -69,8 +69,7 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
-    console.log("submitting AAAAAWGJTHHTHTHTHTHH");
-    console.log(amount, title, description, split);
+    console.log(amount, title, description, split, user_id);
 
     try {
       const response = await axios.post(`/add-expense/`, {
