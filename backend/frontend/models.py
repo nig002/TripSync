@@ -3,6 +3,7 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.contrib.auth.management.commands import createsuperuser
 from django.contrib.auth import get_user_model
+from django.utils.timezone import now
 from datetime import date
 import random
 import string
@@ -60,8 +61,8 @@ class Plan(models.Model):
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
-    date_from = models.DateField(default=date(2024, 5, 14))
-    date_to = models.DateField(default=date(2024, 5, 16))
+    date_from = models.DateField(default=now)
+    date_to = models.DateField(default=now)
     join_code = models.CharField(max_length=12, default='', editable=False, unique=True)
     description = models.TextField(default='', blank=True)
 
