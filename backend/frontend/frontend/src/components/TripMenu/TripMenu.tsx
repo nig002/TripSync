@@ -50,7 +50,6 @@ const TripMenu: React.FC<TripMenuProps> = ({
 
   const fetchCalendarItems = async () => {
     const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
-    console.log("Fetching calendar items for plan", planId);
     try {
       const response = await axios.get(`/api-calendar-items/${planId}/`, {
         headers: {
@@ -59,7 +58,6 @@ const TripMenu: React.FC<TripMenuProps> = ({
       });
 
       if (response.status >= 200 && response.status < 300) {
-        console.log("data:", response.data);
         setCalendarDates(response.data);
 
         // Find the previously selected date in the new data, if it exists

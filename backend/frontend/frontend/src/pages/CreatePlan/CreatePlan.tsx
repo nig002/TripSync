@@ -90,7 +90,6 @@ export default function CreateTripPage() {
       });
 
       if (response.status === 201) {
-        console.log("Plan created successfully");
         localStorage.setItem("plan_id", response.data.id.toString());
 
         navigate("/trip");

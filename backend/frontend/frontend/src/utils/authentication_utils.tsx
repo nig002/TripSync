@@ -39,28 +39,6 @@ export const useAuthFunctions = () => {
     setRegistrationToggle(!registrationToggle);
   };
 
-  // const submitRegistration = (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   client.post(
-  //     "/register/",
-  //     {
-  //       email: email,
-  //       username: username,
-  //       password: password
-  //     }
-  //   ).then(function (res: AxiosResponse) {
-  //     client.post(
-  //       "/login/",
-  //       {
-  //         email: email,
-  //         password: password
-  //       }
-  //     ).then(function (res: AxiosResponse) {
-  //       setAuthenticated(true);
-  //     });
-  //   });
-  // };
-
   const submitRegistration = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -77,31 +55,10 @@ export const useAuthFunctions = () => {
         );
       }
     } catch (error) {
-      if (error.response && error.response.data) {
-        // Here we parse the error message received from the server
-        let errorMessage = "Registration failed. Please try again.";
-        if (error.response.data.detail) {
-          errorMessage = error.response.data.detail;
-        }
-        throw new Error(errorMessage);
-      } else {
-        throw new Error("An unexpected error occurred.");
-      }
+      let errorMessage = "Registration failed. Please try again.";
+      throw new Error(errorMessage);
     }
   };
-
-  // const submitLogin = (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   client.post(
-  //     "/login/",
-  //     {
-  //       email: email,
-  //       password: password
-  //     }
-  //   ).then(function (res: AxiosResponse) {
-  //     setAuthenticated(true);
-  //   });
-  // };
 
   const submitLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,16 +73,8 @@ export const useAuthFunctions = () => {
         throw new Error("Login failed with status code: " + response.status);
       }
     } catch (error) {
-      if (error.response && error.response.data) {
-        // Here we parse the error message received from the server
-        let errorMessage = "Login failed. Please try again.";
-        if (error.response.data.detail) {
-          errorMessage = error.response.data.detail;
-        }
-        throw new Error(errorMessage);
-      } else {
-        throw new Error("An unexpected error occurred.");
-      }
+      let errorMessage = "Login failed. Please try again.";
+      throw new Error(errorMessage);
     }
   };
 

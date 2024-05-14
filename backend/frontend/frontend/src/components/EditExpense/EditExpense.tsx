@@ -70,9 +70,7 @@ const EditExpence: React.FC<EditExpenseProps> = ({
 
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    console.log(split);
-  }, [split]);
+  useEffect(() => {}, [split]);
 
   const handleClose = () => {
     setOpen(false);
@@ -88,12 +86,10 @@ const EditExpence: React.FC<EditExpenseProps> = ({
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
-    console.log(amount, title, description, split);
     if (!curr_expense) {
       setError("No expense to edit");
       return;
     }
-    console.log("Split value: ", split);
     try {
       const response = await axios.put(`/edit-expense/${curr_expense.id}/`, {
         cost: amount,
@@ -201,7 +197,6 @@ const EditExpence: React.FC<EditExpenseProps> = ({
                 // required
                 control={
                   <Switch
-                    defaultChecked
                     checked={split}
                     onChange={(e) => setSplit(e.target.checked)}
                     inputProps={{ "aria-label": "controlled" }}

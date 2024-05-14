@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import Avatar from "@mui/material/Avatar";
 import { useAuthFunctions } from "../../utils/authentication_utils";
-import { useUser } from "../../utils/user_context";
 import SignIn from "../SignIn/SignIn";
 import "./Header.css";
 import { userService } from "../../utils/userService";
@@ -32,8 +31,7 @@ const theme = createTheme({
 });
 
 const Header: React.FC = () => {
-  const { submitLogout } = useAuthFunctions();
-  const { isAuthenticated, setAuthenticated } = useUser();
+  const { isAuthenticated, setAuthenticated, submitLogout } = useAuthFunctions();
   const [profilePicture, setProfilePicture] = useState(0);
   const [username, setUsername] = useState("");
   const navigate = useNavigate();
