@@ -156,6 +156,11 @@ export default function CreateTripPage() {
                   disablePast
                   onChange={(date) => setStartDate(date)}
                   sx={{ width: "100%" }}
+                  slotProps={{
+                    textField: {
+                      required: true,
+                    },
+                  }}
                 />
                 <DatePicker
                   label="End Date"
@@ -164,6 +169,11 @@ export default function CreateTripPage() {
                   minDate={dayjs(startDate).add(1, "day")}
                   onChange={(date) => setEndDate(date)}
                   sx={{ width: "100%" }}
+                  slotProps={{
+                    textField: {
+                      required: true,
+                    },
+                  }}
                 />
               </Box>
             </LocalizationProvider>
