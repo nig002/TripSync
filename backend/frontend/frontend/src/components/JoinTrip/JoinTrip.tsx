@@ -48,6 +48,7 @@ const JoinTrip: React.FC<JoinTripProps> = ({
   const handleClose = () => {
     setOpen(false);
     setCode("");
+    setError(null);
   };
 
   const handleSubmitJoinTrip = async (
@@ -71,9 +72,11 @@ const JoinTrip: React.FC<JoinTripProps> = ({
         setOpen(false);
         refreshTiles();
       } else {
+        setError("Failed to join trip");
         throw new Error("Failed to join trip");
       }
     } catch (error) {
+      setError("Failed to join trip");
       console.error(error);
     }
   };
@@ -121,9 +124,11 @@ const JoinTrip: React.FC<JoinTripProps> = ({
               placeholder="Trip Code"
               required
               fullWidth
-              error={code.length < 8 && code.length > 0}
+              error={code.length !== 12 && code.length > 0}
               helperText={
-                code.length < 8 && code.length > 0 && "Minimum 8 characters"
+                code.length !== 12 &&
+                code.length > 0 &&
+                "Code must be 12 characters"
               }
             />
 
