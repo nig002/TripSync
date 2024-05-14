@@ -96,27 +96,28 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
     <ThemeProvider theme={typographyTheme}>
       <CssBaseline />
       <Box
+  sx={{
+    backgroundColor: "#f8f9fa", // Light grey background
+    height: "100vh", // Full viewport height
+    display: "flex",
+    justifyContent: "flex-start", // Start from the top
+    alignItems: "center",
+    padding: "13px", // Padding for better spacing
+    flexDirection: "column",
+    overflow: "auto", // Enable scrolling for the whole container
+  }}
+>
+  <Grid container justifyContent="center" alignItems="center">
+    <Grid item xs={12} md={10}>
+      <Card
         sx={{
-          backgroundColor: "#f8f9fa", // Light grey background
-          height: "100vh", // Full viewport height
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          padding: "13px", // Padding for better spacing
+          boxShadow: 3, // Increased shadow for depth
+          borderRadius: 3, // Slightly more rounded corners
+          borderColor: "divider",
+          backgroundColor: "#fff",
+          padding: 2,
         }}
       >
-        <Grid container justifyContent="center" alignItems="center">
-          <Grid item xs={12} md={10}>
-            <Card
-              sx={{
-                boxShadow: 3, // Increased shadow for depth
-                borderRadius: 3, // Slightly more rounded corners
-                borderColor: "divider",
-                backgroundColor: "#fff",
-                maxHeight: "90vh", // Max height to fit within the viewport
-                padding: 2,
-              }}
-            >
               <Box position="relative">
                 <CardMedia
                   component="img"

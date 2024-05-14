@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='plan',
             name='description',
-            field=models.TextField(blank=True, default='click to add description'),
+            field=models.TextField(blank=True, default='Click to add description'),
         ),
     ]
