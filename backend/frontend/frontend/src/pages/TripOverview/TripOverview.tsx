@@ -16,7 +16,6 @@ import CalendarHome from "../../components/CalendarHome/CalendarHome";
 const TripPage: React.FC = () => {
   const planId = Number(localStorage.getItem("plan_id"));
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
-
   const [tab, setTab] = useState("1");
 
   const handleChangeTab = (event: React.SyntheticEvent, newValue: string) => {
@@ -25,8 +24,8 @@ const TripPage: React.FC = () => {
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Box sx={{ backgroundColor: "#f8f9fa" }}>
-        <Grid container sx={{ height: "calc(100vh - 53.5px)" }}>
+      <Box sx={{ backgroundColor: "#f8f9fa", height: "calc(100vh - 60px)", overflow: "hidden" }}>
+        <Grid container sx={{ height: "100%" }}>
           {/* Section for the Menu */}
           <Grid
             item
@@ -45,7 +44,6 @@ const TripPage: React.FC = () => {
               borderColor: "divider",
               alignItems: "center",
               overflowY: "auto",
-              maxHeight: "100vh",
               "&::-webkit-scrollbar": {
                 width: "0.4em",
               },
@@ -101,7 +99,7 @@ const TripPage: React.FC = () => {
             />
           </Grid>
 
-          {/* Section for the trip Overview / Initiary */}
+          {/* Section for the trip Overview / Itinerary */}
           <Grid
             item
             xs={12}
@@ -113,10 +111,7 @@ const TripPage: React.FC = () => {
               height: "100%",
               flexDirection: "column",
               backgroundColor: "background.default",
-              // alignItems: "stretch",
-              // boxSizing: "border-box",
-              // overflowY: "auto",
-              // maxHeight: "100vh",
+              overflowY: "auto",
               "&::-webkit-scrollbar": {
                 width: "0.4em",
               },
@@ -135,17 +130,13 @@ const TripPage: React.FC = () => {
             }}
           >
             {selectedDate ? (
-              <>
-                <CalendarInfo
-                  planId={planId}
-                  selectedDate={selectedDate}
-                  setSelectedDate={setSelectedDate}
-                />
-              </>
+              <CalendarInfo
+                planId={planId}
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+              />
             ) : (
-              <>
-                <CalendarHome planId={planId} />
-              </>
+              <CalendarHome planId={planId} />
             )}
           </Grid>
 
@@ -157,18 +148,15 @@ const TripPage: React.FC = () => {
             md={4.6}
             lg={4.6}
             sx={{
-              height: "100%",
               display: "flex",
               flexDirection: "column",
+              height: "100%",
               backgroundColor: "background.paper",
               borderLeft: "1px solid",
               borderTop: "1px solid",
               borderRadius: "10px 0px",
               borderColor: "divider",
-              alignItems: "center",
-              boxSizing: "border-box",
               overflowY: "auto",
-              maxHeight: "100vh",
               "&::-webkit-scrollbar": {
                 width: "0.4em",
               },
@@ -224,7 +212,6 @@ const TripPage: React.FC = () => {
               </AppBar>
               <TabPanel value="1">
                 <BudgetOverview planId={planId} userId={4} />
-                {/* TODO: fix user id */}
               </TabPanel>
               <TabPanel value="2">
                 <PackingLists planId={planId}></PackingLists>

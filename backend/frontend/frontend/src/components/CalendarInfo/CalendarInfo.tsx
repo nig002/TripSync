@@ -112,11 +112,12 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
       <Box
         sx={{
           backgroundColor: "#f8f9fa",
-          minHeight: "100vh",
+          height: "100%",
           padding: "20px",
+          overflowY: "auto", // Ensure the Box handles the overflow
         }}
       >
-        <Grid container style={{ maxHeight: "100vh", overflowY: "auto" }}>
+        <Grid container>
           <Grid item xs={12}>
             {selectedDate && (
               <Box

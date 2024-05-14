@@ -74,7 +74,7 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
         sx={{
           backgroundColor: "#f8f9fa", // Light grey background
           height: "100vh", // Full viewport height
-          overflow: "hidden", // Prevent scrolling
+          // overflow: "hidden", // Prevent scrolling
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
