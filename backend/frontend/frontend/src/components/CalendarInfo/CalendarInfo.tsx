@@ -132,16 +132,25 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                   justifyContent="center"
                   style={{ paddingBottom: "16px" }}
                 >
-                  <Typography variant="h4" color="primary">
+                  {/* <Typography variant="h4" color="primary">
                     {selectedDate.title}
-                  </Typography>
-                  <Typography
-                    variant="h4"
-                    color="textSecondary"
-                    sx={{ marginLeft: "10px" }}
-                  >
-                    {formattedDate}
-                  </Typography>
+                  </Typography> */}
+                  {date && (
+                    <Typography
+                      variant="h4"
+                      color="textSecondary"
+                      sx={{ marginLeft: "10px" }}
+                    >
+                      {date
+                        .toLocaleString("default", { weekday: "long" })
+                        .charAt(0)
+                        .toUpperCase() +
+                        date
+                          .toLocaleString("default", { weekday: "long" })
+                          .slice(1)}{" "}
+                      {formattedDate}
+                    </Typography>
+                  )}
                 </Box>
 
                 <Typography
@@ -198,10 +207,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
                                 </Typography>
                               </Grid>
                               <Grid item xs={4}>
-                                <Typography
-                                  color="textSecondary"
-                                  align="right"
-                                >
+                                <Typography color="textSecondary" align="right">
                                   {formatTime(item.time_from)} -{" "}
                                   {formatTime(item.time_to)}
                                 </Typography>

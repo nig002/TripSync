@@ -39,10 +39,14 @@ const CalendarDateItem: React.FC<CalendarDateItemProps> = ({
         }}
       >
         <Typography variant="h6" color={isSelected ? "primary" : "grey"}>
-          {calendarDate.title}
+          {date
+            .toLocaleString("default", { weekday: "long" })
+            .charAt(0)
+            .toUpperCase() +
+            date.toLocaleString("default", { weekday: "long" }).slice(1)}
         </Typography>
         <Typography variant="body1" color={isSelected ? "primary" : "grey"}>
-          {date.toLocaleString("default", { weekday: "short" })} {formattedDate}
+          {formattedDate}
         </Typography>
       </CardActionArea>
     </Card>
