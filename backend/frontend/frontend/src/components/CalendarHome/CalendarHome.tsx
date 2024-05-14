@@ -72,20 +72,20 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
       <CssBaseline />
       <Box
         sx={{
-          backgroundColor: "#f0f4f8", // Light grey background
+          backgroundColor: "#f8f9fa", // Light grey background
           height: "100vh", // Full viewport height
           overflow: "hidden", // Prevent scrolling
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          padding: "20px", // Padding for better spacing
+          padding: "13px", // Padding for better spacing
         }}
       >
         <Grid container justifyContent="center" alignItems="center">
           <Grid item xs={12} md={10}>
             <Card
               sx={{
-                boxShadow: 5, // Increased shadow for depth
+                boxShadow: 3, // Increased shadow for depth
                 borderRadius: 3, // Slightly more rounded corners
                 borderColor: "divider",
                 backgroundColor: "#fff",

@@ -12,6 +12,7 @@ import {
   CardContent,
   Grid,
   Typography,
+  useTheme,
 } from "@mui/material";
 import Box from "@mui/material/Box";
 
@@ -30,6 +31,7 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
   const [isEditModalOpen, setEditModalOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState<CalendarDateItem | null>(null);
   const [showResetOption, setShowResetOption] = useState(false);
+  const theme = useTheme();
 
   const fetchCalendarItems = async () => {
     const currentSelectedDateId = selectedDate?.id; // Store the ID of the currently selected date
@@ -63,7 +65,6 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
     } catch (error) {
       console.error("Error fetching calendar items:", error);
     }
-
   };
 
   useEffect(() => {
@@ -108,158 +109,171 @@ const CalendarInfo: React.FC<CalendarInfoProps> = ({
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Grid container style={{ maxHeight: "100vh", overflowY: "auto" }}>
-        <Grid item xs={12}>
-          {selectedDate && (
-            <Box
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              width="100%"
-            >
+      <Box
+        sx={{
+          backgroundColor: "#f8f9fa",
+          minHeight: "100vh",
+          padding: "20px",
+        }}
+      >
+        <Grid container style={{ maxHeight: "100vh", overflowY: "auto" }}>
+          <Grid item xs={12}>
+            {selectedDate && (
               <Box
                 display="flex"
+                flexDirection="column"
                 alignItems="center"
-                justifyContent="center"
-                style={{ paddingBottom: "16px" }}
+                width="100%"
               >
-                <Typography variant="h4" color="primary">
-                  {selectedDate.title}
-                </Typography>
-                <Typography
-                  variant="h4"
-                  color="grey"
-                  sx={{ marginLeft: "10px" }}
+                <Box
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  style={{ paddingBottom: "16px" }}
                 >
-                  {formattedDate}
+                  <Typography variant="h4" color="primary">
+                    {selectedDate.title}
+                  </Typography>
+                  <Typography
+                    variant="h4"
+                    color="textSecondary"
+                    sx={{ marginLeft: "10px" }}
+                  >
+                    {formattedDate}
+                  </Typography>
+                </Box>
+
+                <Typography
+                  color="textSecondary"
+                  align="center"
+                  sx={{ marginBottom: "20px" }}
+                >
+                  {selectedDate.description}
                 </Typography>
-              </Box>
 
-              <Typography
-                color="primary"
-                align="center"
-                sx={{ marginBottom: "20px" }}
-              >
-                Description of the trip goes here {selectedDate.description}
-              </Typography>
-
-              <Grid container spacing={2} style={{ padding: "0 70px" }}>
-                {selectedDate.items
-                  .sort((a, b) => {
-                    const [aHours, aMinutes] = a.time_from
-                      .split(":")
-                      .map(Number);
-                    const [bHours, bMinutes] = b.time_from
-                      .split(":")
-                      .map(Number);
-                    return aHours * 60 + aMinutes - (bHours * 60 + bMinutes);
-                  })
-                  .map((item) => (
-                    <Grid item xs={12}>
-                      <Card
-                        key={item.id}
-                        elevation={0}
-                        sx={{
-                          width: "100%",
-                          border: "1px solid lightgrey",
-                          ":hover .edit-icon": {
-                            opacity: 1,
-                          },
-                        }}
-                      >
-                        <CardContent>
-                          <Grid container>
-                            <Grid item xs={8}>
-                              <Typography
-                                variant="h5"
-                                color="primary"
-                                align="left"
-                              >
-                                {item.title}
-                              </Typography>
-                              <Typography
-                                variant="body2"
-                                color="grey"
-                                align="left"
-                              >
-                                {item.description}
-                              </Typography>
-                            </Grid>
-                            <Grid item xs={4}>
-                              <Typography color="grey" align="right">
-                                {formatTime(item.time_from)} -{" "}
-                                {formatTime(item.time_to)}
-                              </Typography>
-
-                              <Box
-                                display="flex"
-                                justifyContent="flex-end"
-                                alignItems="flex-end"
-                                style={{ height: "90%" }}
-                              >
-                                <IconButton
-                                  onClick={() => {
-                                    handleOpenEditModal();
-                                    setCurrentItem(item);
-                                  }}
-                                  sx={{
-                                    display: "flex",
-                                    justifyContent: "flex-end",
-                                    alignItems: "flex-end",
-                                    marginRight: "-10px",
-                                    ".edit-icon": {
-                                      // Applying initial style using a class
-                                      opacity: 0,
-                                      transition: "opacity 150ms ease-in-out",
-                                      color: "#A9A9A9",
-                                    },
-                                  }}
+                <Grid container spacing={2} style={{ padding: "0 70px" }}>
+                  {selectedDate.items
+                    .sort((a, b) => {
+                      const [aHours, aMinutes] = a.time_from
+                        .split(":")
+                        .map(Number);
+                      const [bHours, bMinutes] = b.time_from
+                        .split(":")
+                        .map(Number);
+                      return aHours * 60 + aMinutes - (bHours * 60 + bMinutes);
+                    })
+                    .map((item) => (
+                      <Grid item xs={12} key={item.id}>
+                        <Card
+                          elevation={1}
+                          sx={{
+                            width: "100%",
+                            border: `1px solid ${theme.palette.divider}`,
+                            borderRadius: "8px",
+                            ":hover": {
+                              boxShadow: 3,
+                            },
+                            ":hover .edit-icon": {
+                              opacity: 1,
+                            },
+                          }}
+                        >
+                          <CardContent>
+                            <Grid container>
+                              <Grid item xs={8}>
+                                <Typography
+                                  variant="h6"
+                                  color="primary"
+                                  align="left"
                                 >
-                                  <EditIcon
-                                    fontSize="small"
-                                    style={{ color: "#A9A9A9" }}
-                                    className="edit-icon"
-                                  />
-                                </IconButton>
-                              </Box>
+                                  {item.title}
+                                </Typography>
+                                <Typography
+                                  variant="body2"
+                                  color="textSecondary"
+                                  align="left"
+                                >
+                                  {item.description}
+                                </Typography>
+                              </Grid>
+                              <Grid item xs={4}>
+                                <Typography
+                                  color="textSecondary"
+                                  align="right"
+                                >
+                                  {formatTime(item.time_from)} -{" "}
+                                  {formatTime(item.time_to)}
+                                </Typography>
+
+                                <Box
+                                  display="flex"
+                                  justifyContent="flex-end"
+                                  alignItems="flex-end"
+                                  style={{ height: "90%" }}
+                                >
+                                  <IconButton
+                                    onClick={() => {
+                                      handleOpenEditModal();
+                                      setCurrentItem(item);
+                                    }}
+                                    sx={{
+                                      display: "flex",
+                                      justifyContent: "flex-end",
+                                      alignItems: "flex-end",
+                                      marginRight: "-10px",
+                                      ".edit-icon": {
+                                        // Applying initial style using a class
+                                        opacity: 0,
+                                        transition: "opacity 150ms ease-in-out",
+                                        color: theme.palette.text.secondary,
+                                      },
+                                    }}
+                                  >
+                                    <EditIcon
+                                      fontSize="small"
+                                      className="edit-icon"
+                                    />
+                                  </IconButton>
+                                </Box>
+                              </Grid>
                             </Grid>
-                          </Grid>
-                        </CardContent>
-                      </Card>
-                    </Grid>
-                  ))}
-              </Grid>
+                          </CardContent>
+                        </Card>
+                      </Grid>
+                    ))}
+                </Grid>
 
-              <IconButton
-                color="secondary"
-                onClick={handleOpenEditModal}
-                sx={{ marginBottom: "40px", marginTop: "5px" }}
-              >
-                <AddIcon fontSize="large" />
-              </IconButton>
+                <IconButton
+                  color="secondary"
+                  onClick={handleOpenEditModal}
+                  sx={{ marginBottom: "40px", marginTop: "5px" }}
+                >
+                  <AddIcon fontSize="large" />
+                </IconButton>
 
-              <AddCalendarItemModal
-                open={isEditModalOpen}
-                onClose={() => {
-                  handleCloseEditModal();
-                  setCurrentItem(null);
-                }}
-                dateID={selectedDate?.id || -1}
-                fetchCalendarItems={fetchCalendarItems}
-                eventDetails={
-                  currentItem || {
-                    title: "",
-                    time_from: "",
-                    time_to: "",
-                    description: "",
-                    id: null,
+                <AddCalendarItemModal
+                  open={isEditModalOpen}
+                  onClose={() => {
+                    handleCloseEditModal();
+                    setCurrentItem(null);
+                  }}
+                  dateID={selectedDate?.id || -1}
+                  fetchCalendarItems={fetchCalendarItems}
+                  eventDetails={
+                    currentItem || {
+                      title: "",
+                      time_from: "",
+                      time_to: "",
+                      description: "",
+                      id: null,
+                    }
                   }
-                }
-              />
-            </Box> //
-          )}
+                />
+              </Box>
+            )}
+          </Grid>
         </Grid>
-      </Grid>
+      </Box>
     </ThemeProvider>
   );
 };
