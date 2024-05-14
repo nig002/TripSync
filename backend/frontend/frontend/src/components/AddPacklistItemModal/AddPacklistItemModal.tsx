@@ -4,6 +4,9 @@ import Modal from "@mui/material/Modal";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import axios from "axios";
 import { userService } from "../../utils/userService";
 
@@ -53,10 +56,6 @@ const EditModal: React.FC<Props> = ({
   const [quantity, setQuantity] = useState(itemDetails.quantity);
   const [packed, setPacked] = useState(itemDetails.packed);
   const [packed_by, setPackedBy] = useState(itemDetails.packed_by);
-
-  // useEffect(() => {
-  //   console.log(packed);
-  // }, [packed]);
 
   useEffect(() => {
     setItem(itemDetails.item);
@@ -183,40 +182,50 @@ const EditModal: React.FC<Props> = ({
           Edit Packing List Item
         </Typography>
         <form className="modal-form" onSubmit={handleSubmit}>
-          <label htmlFor="item">Item Name:</label>
-          <input
-            type="text"
-            id="item"
-            name="item"
+          <TextField
+            label="Item Name"
+            variant="outlined"
+            fullWidth
+            margin="normal"
             value={item}
             onChange={(e) => setItem(e.target.value)}
-            placeholder="Enter item name"
           />
-          <label htmlFor="quantity">Quantity:</label>
-          <input
+          <TextField
+            label="Quantity"
             type="number"
-            id="quantity"
-            name="quantity"
+            variant="outlined"
+            fullWidth
+            margin="normal"
             value={quantity}
             onChange={(e) => setQuantity(Number(e.target.value))}
           />
-          <label htmlFor="packed">Packed:</label>
-          <input
-            type="checkbox"
-            id="packed"
-            name="packed"
-            checked={packed}
-            onChange={(e) => setPacked(e.target.checked)}
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={packed}
+                onChange={(e) => setPacked(e.target.checked)}
+              />
+            }
+            label="Packed"
           />
-          <Button type="submit" sx={{ mt: 2 }}>
+          <Button type="submit" variant="contained" sx={{ mt: 2 }}>
             Save Changes
           </Button>
-          {itemDetails.id && <Button onClick={handleDelete}>Delete</Button>}
-          <Button onClick={onClose} sx={{ mt: 2 }}>
+          {itemDetails.id && (
+            <Button
+              onClick={handleDelete}
+              variant="contained"
+              color="error"
+              sx={{ mt: 2, ml: 2 }}
+            >
+              Delete
+            </Button>
+          )}
+          <Button onClick={onClose} variant="outlined" sx={{ mt: 2, ml: 2 }}>
             Close
           </Button>
         </form>
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <Typography color="error">{error}</Typography>}
       </Box>
     </Modal>
   );
