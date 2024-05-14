@@ -1,5 +1,4 @@
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import CropOriginalIcon from "@mui/icons-material/CropOriginal";
 import PhoneIcon from "@mui/icons-material/Phone";
 import React, { useEffect, useState } from "react";
 import EditIcon from "@mui/icons-material/Edit";
@@ -56,14 +55,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
 
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
   const fetchGroupMembers = async () => {
     try {
       console.log("fetching group members for plan", planId);
@@ -108,7 +99,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
         sx={{
           backgroundColor: "#f8f9fa", // Light grey background
           height: "100vh", // Full viewport height
-          // overflow: "hidden", // Prevent scrolling
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
@@ -124,7 +114,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                 borderColor: "divider",
                 backgroundColor: "#fff",
                 maxHeight: "90vh", // Max height to fit within the viewport
-                overflowY: "auto", // Scroll within the card if content overflows
                 padding: 2,
               }}
             >
@@ -143,21 +132,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                     borderRadius: "12px 12px 0 0", // Round top corners of the image
                   }}
                 />
-                <IconButton
-                  onClick={handleClickOpen}
-                  sx={{
-                    position: "absolute",
-                    top: 16,
-                    right: 16,
-                    color: "white",
-                    backgroundColor: "rgba(0, 0, 0, 0.4)",
-                    "&:hover": {
-                      backgroundColor: "rgba(0, 0, 0, 0.6)",
-                    },
-                  }}
-                >
-                  <CropOriginalIcon />
-                </IconButton>
               </Box>
 
               <CardContent>
