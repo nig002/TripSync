@@ -11,8 +11,12 @@ import {
   useTheme,
 } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUsers, faSuitcase, faDollarSign } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faUsers,
+  faSuitcase,
+  faDollarSign,
+} from "@fortawesome/free-solid-svg-icons";
 
 const theme = createTheme({
   palette: {
@@ -51,21 +55,25 @@ const LandingPage: React.FC = () => {
     },
     {
       title: "Packing List",
-      description: "Create a Packing List for Your Trip and Share it with Your Group.",
+      description:
+        "Create a Packing List for Your Trip and Share it with Your Group.",
       image: "/static/packingList.jpg",
       icon: faSuitcase,
     },
     {
       title: "Budget Tracker",
-      description: "Track Your Expenses and Split Costs with Your Group Members.",
+      description:
+        "Track Your Expenses and Split Costs with Your Group Members.",
       image: "/static/budgetTracker.jpg",
       icon: faDollarSign,
     },
   ];
 
   const about = {
-    description: "We are a travel companion app that helps you plan, pack, and track your journeys. Our goal is to make your travel experience smoother and more enjoyable.",
-    image: "https://lps-images.moneysmart.co/content/14743/content_image/7ff9325bcb75d0f104d3f2982410d2eb.png",
+    description:
+      "We are a travel companion app that helps you plan, pack, and track your journeys. Our goal is to make your travel experience smoother and more enjoyable.",
+    image:
+      "https://lps-images.moneysmart.co/content/14743/content_image/7ff9325bcb75d0f104d3f2982410d2eb.png",
   };
 
   return (
@@ -90,9 +98,9 @@ const LandingPage: React.FC = () => {
             variant={isSmallScreen ? "h3" : "h1"}
             color="secondary.main"
             gutterBottom
-            sx={{ 
-              fontWeight: "bold", 
-              animation: "fadeIn 1s ease-in-out" 
+            sx={{
+              fontWeight: "bold",
+              animation: "fadeIn 1s ease-in-out",
             }}
           >
             {headline}
@@ -101,8 +109,9 @@ const LandingPage: React.FC = () => {
             variant={isSmallScreen ? "h5" : "h5"}
             color="white"
             gutterBottom
-            sx={{ 
-              animation: "fadeIn 2s ease-in-out" 
+            sx={{
+              fontWeight: "bold",
+              animation: "fadeIn 2s ease-in-out",
             }}
           >
             {subtitle}
@@ -118,12 +127,19 @@ const LandingPage: React.FC = () => {
           align="center"
           gutterBottom
         >
-          Features
+          Core Features
         </Typography>
         <Grid container spacing={4}>
           {features.map((feature, index) => (
             <Grid item xs={12} sm={6} md={4} key={index}>
-              <Card sx={{ boxShadow: 3, border: "none", transition: "transform 0.2s", '&:hover': { transform: "scale(1.05)" } }}>
+              <Card
+                sx={{
+                  boxShadow: 3,
+                  border: "none",
+                  transition: "transform 0.2s",
+                  "&:hover": { transform: "scale(1.05)" },
+                }}
+              >
                 <CardMedia
                   component="img"
                   height="240"
@@ -157,11 +173,7 @@ const LandingPage: React.FC = () => {
         <Grid container spacing={4} alignItems="center">
           <Grid item xs={12} md={6}>
             <Card sx={{ boxShadow: 0, border: "none" }}>
-              <CardMedia
-                component="img"
-                height="300"
-                image={about.image}
-              />
+              <CardMedia component="img" height="300" image={about.image} />
             </Card>
           </Grid>
           <Grid item xs={12} md={6}>
