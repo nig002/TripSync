@@ -72,32 +72,38 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
       <CssBaseline />
       <Box
         sx={{
-          background: `linear-gradient(135deg, #00485b 30%, #deae68 90%)`,
-          minHeight: "100vh",
-          padding: "20px",
+          backgroundColor: "#f0f4f8", // Light grey background
+          height: "100vh", // Full viewport height
+          overflow: "hidden", // Prevent scrolling
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "20px", // Padding for better spacing
         }}
       >
         <Grid container justifyContent="center" alignItems="center">
-          <Grid item xs={12} md={8}>
+          <Grid item xs={12} md={10}>
             <Card
               sx={{
-                boxShadow: 3,
-                borderRadius: 2,
+                boxShadow: 5, // Increased shadow for depth
+                borderRadius: 3, // Slightly more rounded corners
                 borderColor: "divider",
                 backgroundColor: "#fff",
+                maxHeight: "90vh", // Max height to fit within the viewport
+                overflowY: "auto", // Scroll within the card if content overflows
+                padding: 2,
               }}
             >
               <Box position="relative">
                 <CardMedia
                   component="img"
-                  height="200"
+                  height="250"
                   image={tripDetails?.image || "https://source.unsplash.com/random/800x600?alps"}
                   alt="Trip Image"
                   sx={{
                     width: "100%",
                     objectFit: "cover",
-                    borderTopLeftRadius: 2,
-                    borderTopRightRadius: 2,
+                    borderRadius: "12px 12px 0 0", // Round top corners of the image
                   }}
                 />
                 <IconButton

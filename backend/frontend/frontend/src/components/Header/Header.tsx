@@ -109,7 +109,7 @@ const Header: React.FC = () => {
                   sx={{
                     fontSize: "18px",
                     marginLeft: "-107px",
-                    marginTop: "10px",
+                    marginTop: "2px",
                   }}
                 >
                   Trips
