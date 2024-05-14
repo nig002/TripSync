@@ -180,7 +180,7 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                           backgroundColor: "white",
                           borderRadius: "5px",
                           "&:hover": {
-                            backgroundColor: "#e0f7fa",
+                            backgroundColor: "#D3D3D3",
                             borderColor: "#00485b",
                           },
                         }}
