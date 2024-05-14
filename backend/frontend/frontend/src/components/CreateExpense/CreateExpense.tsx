@@ -69,8 +69,6 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
-    console.log(amount, title, description, split, user_id);
-
     try {
       const response = await axios.post(`/add-expense/`, {
         cost: amount,
@@ -168,7 +166,6 @@ const CreateExpence: React.FC<CreateExpenseProps> = ({
                 // required
                 control={
                   <Switch
-                    defaultChecked
                     checked={split}
                     onChange={(e) => setSplit(e.target.checked)}
                     inputProps={{ "aria-label": "controlled" }}

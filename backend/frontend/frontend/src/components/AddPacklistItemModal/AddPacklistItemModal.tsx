@@ -11,14 +11,12 @@ import {
   Typography,
   IconButton,
   Switch,
-  styled,
 } from "@mui/material";
 import SaveIcon from "@mui/icons-material/Save";
 import DeleteIcon from "@mui/icons-material/Delete";
 import CloseIcon from "@mui/icons-material/Close";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import axios from "axios";
 import { userService } from "../../utils/userService";
 
@@ -29,36 +27,6 @@ interface Props {
   itemDetails: any;
   packingListId: number;
 }
-
-interface PackingListItem {
-  id: number;
-  item: string;
-  quantity: number;
-  packed: boolean;
-  packed_by: AppUser;
-}
-
-interface AppUser {
-  user_id: number;
-  username: string;
-  email: string;
-  picture_index: number;
-}
-
-const StyledFormControlLabel = styled(FormControlLabel)(({ theme }) => ({
-  ".MuiFormControlLabel-label": {
-    color: theme.palette.text.primary,
-    fontWeight: "bold",
-    display: "flex",
-    alignItems: "center",
-  },
-  ".MuiSwitch-root": {
-    color: theme.palette.primary.main,
-  },
-  ".MuiSvgIcon-root": {
-    marginRight: theme.spacing(1),
-  },
-}));
 
 const EditModal: React.FC<Props> = ({
   open,
@@ -129,13 +97,6 @@ const EditModal: React.FC<Props> = ({
       return;
     }
     if (itemDetails.id) {
-      if (changePackedBy) {
-        console.log("Changing packed by before post");
-      } else {
-        console.log("Not changing packed by before post");
-        console.log("Packed by:", packed_by);
-      }
-
       try {
         const response = await axios.put(
           `/edit-packing-list-item/${itemDetails.id}/`,
@@ -186,11 +147,11 @@ const EditModal: React.FC<Props> = ({
   };
 
   const handleIncrement = () => {
-    setQuantity((prevQuantity) => prevQuantity + 1);
+    setQuantity((prevQuantity: number) => prevQuantity + 1);
   };
 
   const handleDecrement = () => {
-    setQuantity((prevQuantity) => Math.max(1, prevQuantity - 1));
+    setQuantity((prevQuantity: number) => Math.max(1, prevQuantity - 1));
   };
 
   if (!open) return null;
@@ -245,8 +206,8 @@ const EditModal: React.FC<Props> = ({
                 style: {
                   textAlign: "center",
                   appearance: "none",
-                  "-webkit-appearance": "none",
-                  "-moz-appearance": "textfield",
+                  WebkitAppearance: "none",
+                  MozAppearance: "textfield",
                 },
               }}
               sx={{ width: "90px" }}

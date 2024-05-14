@@ -58,7 +58,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
 
   const fetchGroupMembers = async () => {
     try {
-      console.log("fetching group members for plan", planId);
       const response = await axios.get(`/MemberInfoByPlanID/${planId}`, {
         headers: {
           "Content-Type": "application/json",

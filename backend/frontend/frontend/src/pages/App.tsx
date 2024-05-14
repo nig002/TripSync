@@ -9,13 +9,13 @@ import TripOverview from "./TripOverview/TripOverview";
 import Profile from "./Profile/Profile";
 import About from "./About/About";
 import Contact from "./Contact/Contact";
-import { useUser } from "../utils/user_context";
+import { useAuthFunctions } from "../utils/authentication_utils";
 // import Signup from "./Signup/Signup";
 // import Planner from "./Planner/planner";
 // import Create from "./Plancreator/create";
 
 function App() {
-  const { isAuthenticated } = useUser();
+  const { isAuthenticated } = useAuthFunctions();
 
   return (
     <>

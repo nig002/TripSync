@@ -22,9 +22,8 @@ interface TripListProps {
 const ImageButton = styled(ButtonBase)(({ theme }) => ({
   position: "relative",
   height: 226.1,
-  width: '100%', // Responsive width
-  maxWidth: 300, 
-  width: 300,
+  width: "100%", // Responsive width
+  maxWidth: 300,
   margin: "1rem",
   [theme.breakpoints.down("sm")]: {
     width: "100% !important", // Overrides inline-style

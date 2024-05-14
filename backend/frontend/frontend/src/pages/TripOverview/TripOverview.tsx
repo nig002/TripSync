@@ -58,7 +58,7 @@ const TripPage: React.FC = () => {
                   width: "0.4em",
                 },
                 "&::-webkit-scrollbar-track": {
-                  "-webkit-box-shadow": "inset 0 0 6px rgba(0,0,0,0.00)",
+                  WebkitBoxShadow: "inset 0 0 6px rgba(0,0,0,0.00)",
                 },
                 "&::-webkit-scrollbar-thumb": {
                   backgroundColor: "rgba(0,0,0,.1)",
@@ -126,7 +126,7 @@ const TripPage: React.FC = () => {
                   width: "0.4em",
                 },
                 "&::-webkit-scrollbar-track": {
-                  "-webkit-box-shadow": "inset 0 0 6px rgba(0,0,0,0.00)",
+                  WebkitBoxShadow: "inset 0 0 6px rgba(0,0,0,0.00)",
                 },
                 "&::-webkit-scrollbar-thumb": {
                   backgroundColor: "rgba(0,0,0,.1)",
@@ -171,7 +171,7 @@ const TripPage: React.FC = () => {
                   width: "0.4em",
                 },
                 "&::-webkit-scrollbar-track": {
-                  "-webkit-box-shadow": "inset 0 0 6px rgba(0,0,0,0.00)",
+                  WebkitBoxShadow: "inset 0 0 6px rgba(0,0,0,0.00)",
                 },
                 "&::-webkit-scrollbar-thumb": {
                   backgroundColor: "rgba(0,0,0,.1)",

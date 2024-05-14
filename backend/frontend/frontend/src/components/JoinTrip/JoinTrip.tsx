@@ -66,8 +66,6 @@ const JoinTrip: React.FC<JoinTripProps> = ({
 
     try {
       const response = await axios.post(`/join-trip/${code}/`);
-      console.log(response.data);
-
       if (response.status >= 200 && response.status < 300) {
         setOpen(false);
         refreshTiles();
