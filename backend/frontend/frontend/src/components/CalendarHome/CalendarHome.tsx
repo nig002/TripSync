@@ -212,7 +212,7 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                 >
                   {tripDetails?.description || "Edit to add description"}
                 </Typography>
-                
+
                 {/* Divider added here */}
                 <Divider sx={{ marginBottom: 4 }} />
 
@@ -227,22 +227,21 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                       Phone numbers
                     </Typography>
                     <List>
-                      {/* Mocked Data: Replace with dynamic data */}
-                      {groupMembers.map((member, index) => (
-                        <ListItem key={index}>
-                          <ListItemText
-                            primary={`${
-                              member.full_name
-                                ? member.full_name
-                                : member.username
-                            } | ${
-                              member.phone ? member.phone : "No phone number"
-                            }`}
-                            align="center"
-                          />
-                        </ListItem>
-                      ))}
-                    </List>
+  {/* Mocked Data: Replace with dynamic data */}
+  {groupMembers.map((member, index) => (
+    <ListItem key={index} sx={{ justifyContent: 'center' }}>
+      <ListItemText
+        primary={`${
+          member.full_name ? member.full_name : member.username
+        }: ${
+          member.phone ? member.phone : "No phone number"
+        }`}
+        sx={{ whiteSpace: "nowrap", textAlign: 'center' }}
+      />
+    </ListItem>
+  ))}
+</List>
+
                   </Grid>
                 </Grid>
                 <Box display="flex" justifyContent="center" marginTop={2}>
