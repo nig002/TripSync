@@ -19,6 +19,7 @@ import {
   List,
   ListItem,
   Typography,
+  useTheme,
 } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
@@ -110,6 +111,8 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
     }
   };
 
+  const theme = useTheme();
+
   return (
     <Box
       sx={{
@@ -117,24 +120,44 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
         flexDirection: "column",
         alignItems: "center",
         p: 2,
+        backgroundColor: theme.palette.background.default,
+        minHeight: "100vh",
       }}
     >
       {packingLists.length < 2 && (
-        <Button variant="contained" color="primary" onClick={resetPackList}>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={resetPackList}
+          sx={{ mb: 3 }}
+        >
           RESET packing lists
         </Button>
       )}
       <Box sx={{ width: "100%", maxWidth: 800 }}>
         {packingLists.map((list) => (
-          <Card key={list.id} sx={{ mb: 2, width: "100%" }}>
+          <Card
+            key={list.id}
+            sx={{
+              mb: 2,
+              width: "100%",
+              backgroundColor: "#f5f5f5",
+              borderLeft: `6px solid ${list.private ? "#00485b" : "#deae68"}`,
+              boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+            }}
+          >
             <CardContent>
               <Typography
                 variant="h5"
-                color="primary"
-                sx={{ display: "flex", alignItems: "center", mb: 2 }}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  mb: 2,
+                  color: "#00485b",
+                }}
               >
                 {list.private ? (
-                  <BackpackIcon color="primary" sx={{ mr: 1 }} />
+                  <BackpackIcon sx={{ mr: 1 }} />
                 ) : (
                   <ListAltIcon color="secondary" sx={{ mr: 1 }} />
                 )}
@@ -153,10 +176,12 @@ const PackingLists: React.FC<{ planId: number }> = ({ planId }) => {
                           justifyContent: "space-between",
                           alignItems: "center",
                           mb: 1,
-
+                          padding: "8px 12px",
+                          backgroundColor: "white",
+                          borderRadius: "5px",
                           "&:hover": {
-                            backgroundColor: "rgba(0, 0, 0, 0.04)", // Change this to the color you want on hover
-                            borderRadius: "5px",
+                            backgroundColor: "#e0f7fa",
+                            borderColor: "#00485b",
                           },
                         }}
                         onClick={() => {
