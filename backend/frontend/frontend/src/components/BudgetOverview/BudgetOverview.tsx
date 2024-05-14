@@ -1,8 +1,9 @@
 import { buttonTheme } from "../../themes/customTheme";
 import CreateExpence from "../CreateExpense/CreateExpense";
 import EditExpence from "../EditExpense/EditExpense";
+import { userService } from "../../utils/userService";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import {
@@ -51,23 +52,53 @@ interface Expense {
 
 interface BudgetOverviewProps {
   planId: number;
-  userId: number;
 }
 
-const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
+const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId }) => {
   const [createExpenseOpen, setCreateExpenseOpen] = React.useState(false);
   const [editExpenseOpen, setEditExpenseOpen] = React.useState(false);
   const [expenses, setExpenses] = React.useState<Expense[]>([]);
   const [curr_expense, setCurrentExpenseId] = React.useState<Expense | null>(
     null
   );
-  const [totalMembers, setTotalMembers] = React.useState(5);
-
   const [expensesOpen, setExpensesOpen] = React.useState(true);
 
   const [hoveredIndex, setHoveredIndex] = React.useState<Number | null>(null);
 
   const [totalCost, setTotalCost] = React.useState(0);
+
+  const [userId, setCurrentUserId] = useState<number | null>(null);
+  const [totalMembers, setGroupMembers] = useState<number>(0);
+
+  const fetchGroupMembers = async () => {
+    try {
+      const response = await axios.get(`/MemberInfoByPlanID/${planId}`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      setGroupMembers(response.data.members.length);
+    } catch (error) {
+      console.error("Failed to fetch group members:", error);
+    }
+  };
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const data = await userService.getUserData();
+        setCurrentUserId(data.user.user_id);
+      } catch (error) {
+        // Handle error
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
+  useEffect(() => {
+    fetchGroupMembers();
+  }, []);
 
   useEffect(() => {
     const total = expenses.reduce((sum, expense) => {
@@ -103,23 +134,15 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
     fetchExpenses();
   }, [planId]); // Dependency on planId to refetch when it changes
 
-  // useEffect(() => {
-  //   console.log("EXPENSES SET CHANGE:", expenses2);
-  // }, [expenses2]); // Dependency array includes expenses2
 
   const fetchExpenses = async () => {
     try {
-      console.log("Fetching expenses for plan ID:", planId);
       const response = await axios.get(`/expenses/${planId}`, {
         headers: {
           "Content-Type": "application/json",
         },
       });
-      // console.log("DEBUG EXPENSES: Expenses fetched:", response.data);
       setExpenses(response.data);
-      console.log("EXPENSES SET:", expenses);
-      console.log("TEST EXPENSES:", expenses);
-      console.log("FETCHED EXPENSES:", response.data);
     } catch (error) {
       console.error("Failed to fetch expenses:", error);
     }
@@ -127,14 +150,6 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ planId, userId }) => {
 
   return (
     <>
-      {/* {expenses2.map((list) => (
-        <div className="list-pack-display" key={list.id}>
-          <Typography variant="h3" color="primary">
-            {list.name}
-          </Typography>
-        </div>
-      ))} */}
-
       <Box sx={{ alignItems: "center" }}>
         <Box sx={{ display: "flex", justifyContent: "right" }}>
           <ThemeProvider theme={buttonTheme}>

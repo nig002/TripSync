@@ -72,7 +72,22 @@ const EditModal: React.FC<Props> = ({
   const [packed, setPacked] = useState(itemDetails.packed);
   const [packed_by, setPackedBy] = useState(itemDetails.packed_by);
   const [error, setError] = useState<string>("");
-  const [userData, setUserData] = useState<AppUser>();
+  const [userId, setCurrentUserId] = useState<number | null>(null);
+  const [changePackedBy, setChangePackedBy] = useState<boolean>(false);
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const data = await userService.getUserData();
+        setCurrentUserId(data.user.user_id);
+      } catch (error) {
+        // Handle error
+      }
+    };
+
+    fetchUserData();
+    setChangePackedBy(false);
+  }, [open]);
 
   useEffect(() => {
     setItem(itemDetails.item);
@@ -80,19 +95,6 @@ const EditModal: React.FC<Props> = ({
     setPacked(itemDetails.packed);
     setPackedBy(itemDetails.packed_by);
   }, [itemDetails]);
-
-  useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        const Data = await userService.getUserData();
-        setUserData(Data.user);
-      } catch (error) {
-        console.error("Failed to fetch user data:", error);
-      }
-    };
-
-    fetchUserData();
-  }, []);
 
   const handleDelete = async () => {
     if (itemDetails.id) {
@@ -126,15 +128,14 @@ const EditModal: React.FC<Props> = ({
       setError("No packing list selected");
       return;
     }
-
-    if (!userData) {
-      setError("Failed to save changes. Please try again.");
-      return;
-    }
     if (itemDetails.id) {
-      if (!itemDetails.packed && packed) {
-        setPackedBy(userData);
+      if (changePackedBy) {
+        console.log("Changing packed by before post");
+      } else {
+        console.log("Not changing packed by before post");
+        console.log("Packed by:", packed_by);
       }
+
       try {
         const response = await axios.put(
           `/edit-packing-list-item/${itemDetails.id}/`,
@@ -143,6 +144,7 @@ const EditModal: React.FC<Props> = ({
             quantity: quantity,
             packed: packed,
             packing_list: packingListId,
+            packed_by: changePackedBy ? userId : packed_by.user_id,
           }
         );
         if (response.status >= 200 && response.status < 300) {
@@ -197,7 +199,7 @@ const EditModal: React.FC<Props> = ({
     <Dialog
       open={open}
       onClose={onClose}
-      sx={{ "& .MuiDialog-paper": { padding: "10px", borderRadius: "20px" }}}
+      sx={{ "& .MuiDialog-paper": { padding: "10px", borderRadius: "20px" } }}
     >
       <Box display="flex" justifyContent="space-between" alignItems="center">
         <DialogTitle>Edit Item</DialogTitle>
@@ -263,7 +265,10 @@ const EditModal: React.FC<Props> = ({
               control={
                 <Switch
                   checked={packed}
-                  onChange={(e) => setPacked(e.target.checked)}
+                  onChange={(e) => {
+                    setPacked(e.target.checked);
+                    setChangePackedBy(true);
+                  }}
                 />
               }
               label="Packed"

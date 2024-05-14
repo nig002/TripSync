@@ -24,7 +24,13 @@ const TripPage: React.FC = () => {
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Box sx={{ backgroundColor: "#f8f9fa", height: "calc(100vh - 52.8px)", overflow: "hidden" }}>
+      <Box
+        sx={{
+          backgroundColor: "#f8f9fa",
+          height: "calc(100vh - 52.8px)",
+          overflow: "hidden",
+        }}
+      >
         <Grid container sx={{ height: "100%" }}>
           {/* Section for the Menu */}
           <Grid
@@ -211,7 +217,8 @@ const TripPage: React.FC = () => {
                 </ThemeProvider>
               </AppBar>
               <TabPanel value="1">
-                <BudgetOverview planId={planId} userId={4} />
+                {/* TODO: look at userID */}
+                <BudgetOverview planId={planId} />
               </TabPanel>
               <TabPanel value="2">
                 <PackingLists planId={planId}></PackingLists>
