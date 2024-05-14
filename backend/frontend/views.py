@@ -462,9 +462,9 @@ class MemberInfoByPlanID(APIView):
         member_list = []
         for record in plannergroupItems:
             member_list.append({
-                "username": placeholder_username,
+                "username": record.member.username,
                 "phone": placeholder_phone,
-                "image_path": "/static/hinduMale.png"
+                "image_path": record.member.picture_index,
             })
             
         return Response({"members": member_list}, status=status.HTTP_200_OK)
