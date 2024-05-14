@@ -4,12 +4,15 @@ import CropOriginalIcon from "@mui/icons-material/CropOriginal";
 import PhoneIcon from "@mui/icons-material/Phone";
 import React, { useEffect, useState } from "react";
 import { Container } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+
 import {
   Box,
   Card,
   CardMedia,
   CardContent,
   Grid,
+  Tooltip,
   Typography,
   List,
   ListItem,
@@ -20,37 +23,9 @@ import {
 import { buttonTheme, typographyTheme } from "../../themes/customTheme";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
 import AddTripMember from "../AddTripMember/AddTripMember";
+import EditTripNameAndDescription from "../EditTripNameAndDescription/EditTripNameAndDescription";
 import axios from "axios";
-
-// Mock data simulating a response from the backend
-// const mockTripDetails = {
-//   image: "https://source.unsplash.com/random/800x600?alps",
-//   title: "Adventure in the Alps",
-//   description:
-//     "Join us for an unforgettable adventure in the Alps with breathtaking views and thrilling hikes.",
-//   groupMembers: ["Alice", "Bob", "Charlie"],
-//   phoneNumbers: [
-//     { name: "Alice", number: "+123456789" },
-//     { name: "Bob", number: "+987654321" },
-//   ],
-//   addresses: ["123 Alpine Road", "789 Mountain Blvd"],
-//   date: "1 May - 15 May",
-// };
-
-// interface PhoneNumber {
-//   name: string;
-//   number: string;
-// }
-
-// interface TripDetails {
-//   image: string;
-//   title: string;
-//   description: string;
-//   groupMembers: string[];
-//   phoneNumbers: PhoneNumber[];
-//   addresses: string[];
-//   date: string;
-// }
+import { Edit } from "@mui/icons-material";
 
 interface CalendarHomeProps {
   planId: number;
@@ -65,26 +40,51 @@ interface Plan {
   image: string;
   date_from: string;
   date_to: string;
+  description: string;
+}
+
+interface groupMember {
+  username: string;
+  image_path: string;
+  phone: string;
 }
 
 const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
   // State to hold trip details
   const [tripDetails, setTripDetails] = useState<Plan>();
 
-  const [open, setOpen] = useState(false);
   const [isAddTripMemberOpen, setAddTripMemberOpen] = useState(false);
+  const [isEditModalOpen, setEditModalOpen] = useState(false);
+  const [groupMembers, setGroupMembers] = useState<groupMember[]>([]);
 
-  const handleClickOpen = () => {
-    setOpen(true);
+  const closeEditModal = () => {
+    setEditModalOpen(false);
+    fetchTrip();
   };
 
-  const handleClose = () => {
-    setOpen(false);
+  useEffect(() => {
+    console.log("LENGTH of groupmembers list: " + groupMembers.length);
+    console.log(groupMembers);
+  }, [groupMembers]);
+
+  const fetchGroupMembers = async () => {
+    try {
+      console.log("fetching group members for plan", planId);
+      const response = await axios.get(`/MemberInfoByPlanID/${planId}`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      setGroupMembers(response.data.members);
+    } catch (error) {
+      console.error("Failed to fetch group members:", error);
+    }
   };
 
   useEffect(() => {
     fetchTrip();
-  }, [planId]); // Dependency on planId to refetch when it changes
+    fetchGroupMembers();
+  }, [planId]);
 
   const fetchTrip = async () => {
     try {
@@ -94,7 +94,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
           "Content-Type": "application/json",
         },
       });
-      console.log("DATA ÅÅÅÅÅÅÅÅÅ fetched:", response.data);
       // console.log("DEBUG EXPENSES: Expenses fetched:", response.data);
       setTripDetails(response.data);
     } catch (error) {
@@ -123,7 +122,6 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                 }}
               />
               <IconButton
-                onClick={handleClickOpen}
                 style={{
                   position: "absolute",
                   top: 0,
@@ -158,15 +156,17 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                 </Grid>
                 <Grid item>
                   <Grid container spacing={1}>
-                    {/* {tripDetails.groupMembers.map((member, index) => (
+                    {groupMembers.map((member, index) => (
                       <Grid item key={index}>
-                        <img
-                          src="/static/hinduMale.png"
-                          alt={member}
-                          style={{ width: "25px", borderRadius: "50%" }}
-                        />{" "}
+                        <Tooltip title={member.username}>
+                          <img
+                            src="/static/hinduMale.png"
+                            alt={member.username}
+                            style={{ width: "25px", borderRadius: "50%" }}
+                          />
+                        </Tooltip>
                       </Grid>
-                    ))} */}
+                    ))}
                     <ThemeProvider theme={buttonTheme}>
                       <IconButton
                         aria-label="add person"
@@ -180,17 +180,49 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
                 </Grid>
               </Grid>
             </Box>
-            <CardContent>
+            <CardContent
+              sx={{
+                ":hover .edit-icon": {
+                  opacity: 1,
+                },
+              }}
+            >
               <Typography
                 color="primary"
                 variant="h5"
                 style={{ fontWeight: "bold", marginBottom: "12px" }}
               >
                 {tripDetails && tripDetails.name ? tripDetails.name : ""}{" "}
+                <IconButton
+                  onClick={() => {
+                    setEditModalOpen(true);
+                  }}
+                  sx={{
+                    // display: "flex",
+                    // justifyContent: "flex-end",
+                    // alignItems: "flex-end",
+                    // marginRight: "-10px",
+                    ".edit-icon": {
+                      // Applying initial style using a class
+                      opacity: 0,
+                      transition: "opacity 150ms ease-in-out",
+                      color: "#A9A9A9",
+                    },
+                  }}
+                >
+                  <EditIcon
+                    fontSize="small"
+                    style={{ color: "#A9A9A9" }}
+                    className="edit-icon"
+                  />
+                </IconButton>
               </Typography>
               <Container maxWidth="sm" style={{ marginBottom: "52px" }}>
-                {/* <Typography>{tripDetails.description}</Typography> */}
-                <Typography>Sample description Irure nisi ex incididunt reprehenderit velit. Laborum aute pariatur dolore magna tempor ad duis magna amet quis excepteur anim. Eiusmod mollit ipsum qui Lorem laborum Lorem do mollit elit sint qui ut sit.</Typography>
+                {tripDetails && tripDetails.description ? (
+                  <Typography>{tripDetails.description}</Typography>
+                ) : (
+                  "Add description by clicking the pencil icon"
+                )}
               </Container>
               <List>
                 <Grid
@@ -245,7 +277,14 @@ const CalendarHome: React.FC<CalendarHomeProps> = ({ planId }) => {
       <AddTripMember
         open={isAddTripMemberOpen}
         setOpen={setAddTripMemberOpen}
-        trip_id={planId} 
+        trip_id={planId}
+      />
+      <EditTripNameAndDescription
+        onClose={closeEditModal}
+        open={isEditModalOpen}
+        trip_id={planId}
+        trip_name={tripDetails?.name ?? ""}
+        trip_description={tripDetails?.description ?? ""}
       />
     </ThemeProvider>
   );

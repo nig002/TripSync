@@ -52,4 +52,9 @@ urlpatterns = [
 
     path('join-trip/<str:join_code>/', views.JoinTripView.as_view(), name='join-trip'),
 
+    path('updateTripTitleDescription/<int:plan_id>/', views.PlanUpdateDetailsView.as_view(), name='update-trip-title-description'),
+
+    path('MemberInfoByPlanID/<int:plan_id>/', views.MemberInfoByPlanID.as_view(), name='MemberInfoByPlanID'),
+
+
 ]
