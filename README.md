@@ -34,6 +34,7 @@ To run the project and install these python packages, it is recommended to use a
    pip install -r requirements.txt
    ```
 ## Setting up the database
+If not already done:
 ```bash
    python manage.py migrate
    ```
