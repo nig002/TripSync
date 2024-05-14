@@ -24,7 +24,7 @@ const TripPage: React.FC = () => {
 
   return (
     <ThemeProvider theme={typographyTheme}>
-      <Box sx={{ backgroundColor: "#f8f9fa", height: "calc(100vh - 60px)", overflow: "hidden" }}>
+      <Box sx={{ backgroundColor: "#f8f9fa", height: "calc(100vh - 52.8px)", overflow: "hidden" }}>
         <Grid container sx={{ height: "100%" }}>
           {/* Section for the Menu */}
           <Grid
