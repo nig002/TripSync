@@ -59,8 +59,8 @@ const EditExpence: React.FC<EditExpenseProps> = ({
   curr_expense,
   refreshExpenseList,
 }) => {
-  const [amount, setAmount] = useState<number | null>(
-    curr_expense?.cost ?? null
+  const [amount, setAmount] = useState<number | "">(
+    curr_expense?.cost ?? ""
   );
   const [title, setTitle] = useState(curr_expense?.name ?? "");
   const [description, setDescription] = useState(
@@ -76,8 +76,8 @@ const EditExpence: React.FC<EditExpenseProps> = ({
     setOpen(false);
   };
   useEffect(() => {
+    setAmount(curr_expense?.cost ?? "");
     setTitle(curr_expense?.name ?? "");
-    setAmount(curr_expense?.cost ?? null);
     setDescription(curr_expense?.description ?? "");
     setSplit(curr_expense?.split ?? false);
   }, [curr_expense]);

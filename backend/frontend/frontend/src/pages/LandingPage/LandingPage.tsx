@@ -188,7 +188,7 @@ const LandingPage: React.FC = () => {
       </Container>
 
       {/* CSS Animations */}
-      <style jsx global>{`
+      <style>{`
         @keyframes fadeIn {
           from {
             opacity: 0;
