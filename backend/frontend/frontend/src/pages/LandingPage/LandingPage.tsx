@@ -8,7 +8,7 @@ import {
   CardContent,
   CardMedia,
   useMediaQuery,
-  useTheme,
+  // useTheme,
 } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

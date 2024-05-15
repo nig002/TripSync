@@ -3,10 +3,45 @@ from django.urls import reverse
 from rest_framework.test import APIClient, force_authenticate
 from rest_framework import status
 from django.contrib.auth import get_user_model
-from datetime import date
-from frontend.models import Plan, PackingList, PackingListItem
+# from datetime import date
+from frontend.models import Plan, PackingList, PackingListItem, User, Task, PlannerGroup
+
 
 User = get_user_model()
+
+
+
+class PlanModelTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+
+    def test_save(self):
+        plan = Plan(name='Test Plan', owner=self.user)
+        plan.save()
+
+        self.assertIsNotNone(plan.join_code)
+        self.assertEqual(Plan.objects.filter(join_code=plan.join_code).count(), 1)
+
+
+class TaskModelTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
+
+    def test_task_creation(self):
+        task = Task.objects.create(plan=self.plan, description='Test Task')
+        self.assertEqual(Task.objects.count(), 1)
+        self.assertEqual(task.description, 'Test Task')
+
+class PlannerGroupModelTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
+
+    def test_planner_group_creation(self):
+        planner_group = PlannerGroup.objects.create(planner=self.plan, member=self.user)
+        self.assertEqual(PlannerGroup.objects.count(), 1)
+        self.assertEqual(planner_group.member, self.user)
 
 class TestUserViews(TestCase):
     def setUp(self):
@@ -66,20 +101,21 @@ class TestPlannerGroupView(TestCase):
             'planner': self.plan.id,
             'member': self.user.user_id,  
         }
+        
         response = self.client.post(url, data)
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         
-    def test_planner_group_add_view(self):
-        pass
+#     def test_planner_group_add_view(self):
+#         pass
         
-class TestPlanView(TestCase):
-    def setUp(self):
-        pass
+# class TestPlanView(TestCase):
+#     def setUp(self):
+#         pass
     
-    def test_plan_create_view(self):
-        pass
+#     def test_plan_create_view(self):
+#         pass
     
-    def test_plan_edit_view(self):
+#     def test_plan_edit_view(self):
         pass
 
 class TestTaskListView(TestCase):
@@ -94,28 +130,28 @@ class TestTaskListView(TestCase):
         response = self.client.get(url, {'plan_id': self.plan.id})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         
-class TestCalendarDateView(TestCase):
-    def setUp(self):
-        pass
+# class TestCalendarDateView(TestCase):
+#     def setUp(self):
+#         pass
     
-    def test_calendar_dates_get(self):
-        pass
+#     def test_calendar_dates_get(self):
+#         pass
     
-    def test_calendar_date_create(self):
-        pass
+#     def test_calendar_date_create(self):
+#         pass
     
-class TestCalendarDateItemView(TestCase):
-    def setUp(self):
-        pass
+# class TestCalendarDateItemView(TestCase):
+#     def setUp(self):
+#         pass
     
-    def test_calendar_date_items_get(self):
-        pass
+#     def test_calendar_date_items_get(self):
+#         pass
     
-    def test_calendar_date_item_create(self):
-        pass
+#     def test_calendar_date_item_create(self):
+#         pass
     
-    def test_calendar_date_item_edit(self):
-        pass
+#     def test_calendar_date_item_edit(self):
+#         pass
         
 class TestPackingListView(TestCase):
     def setUp(self):
@@ -136,11 +172,11 @@ class TestPackingListView(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         
-    def test_packing_list_create(self):
-        pass
+    # def test_packing_list_create(self):
+    #     pass
     
-    def test_packing_list_edit(self):
-        pass
+    # def test_packing_list_edit(self):
+    #     pass
 
 class TestExpenseView(TestCase):
     def setUp(self):
@@ -164,5 +200,5 @@ class TestExpenseView(TestCase):
         response = self.client.post(url, data)
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         
-    def test_expense_edit(self):
-        pass
+    # def test_expense_edit(self):
+    #     pass
