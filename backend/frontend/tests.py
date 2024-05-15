@@ -98,7 +98,7 @@ class TestCalendarDateView(TestCase):
     def setUp(self):
         pass
     
-    def test_calendar_dates_get():
+    def test_calendar_dates_get(self):
         pass
     
     def test_calendar_date_create(self):
