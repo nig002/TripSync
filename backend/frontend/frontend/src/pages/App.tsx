@@ -10,48 +10,46 @@ import Profile from "./Profile/Profile";
 import About from "./About/About";
 import Contact from "./Contact/Contact";
 import { useAuthFunctions } from "../utils/authentication_utils";
-// import Signup from "./Signup/Signup";
-// import Planner from "./Planner/planner";
-// import Create from "./Plancreator/create";
 
 function App() {
   const { isAuthenticated } = useAuthFunctions();
 
   return (
-    <>
-      <div className="app">
-        <Router>
-          {/* <div className="header"> */}
-          <Header />
-          {/* </div> */}
-          <div className="main-content">
-            <Routes>
-              {!isAuthenticated ? (
-                <Route path="/" element={<LandingPage />} />
-              ) : (
-                <Route path="/" element={<HomePage />} />
-              )}
+    <div className="app">
+      <Router>
+        {/* Display header on all pages */}
+        <Header />
 
-              <Route path="/create/trip" element={<CreatePlan />} />
-              <Route path="/trip" element={<TripOverview />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
+        {/* Main body */}
+        <div className="main-content">
+          <Routes>
+            {!isAuthenticated ? (
+              <Route path="/" element={<LandingPage />} />
+            ) : (
+              <Route path="/" element={<HomePage />} />
+            )}
 
-              {/* Not used */}
-              {/* <Route path="/signup" element={<Signup />} />
+            <Route path="/create/trip" element={<CreatePlan />} />
+            <Route path="/trip" element={<TripOverview />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+
+            {/* Not used */}
+            {/* <Route path="/signup" element={<Signup />} />
               <Route path="/create" element={<Create />} />
               <Route path="/planner" element={<Planner />} /> */}
-            </Routes>
+          </Routes>
+        </div>
+
+        {/* Display footer for authenticated users */}
+        {!isAuthenticated && (
+          <div className="footer">
+            <Footer />
           </div>
-          {!isAuthenticated && (
-            <div className="footer">
-              <Footer />
-            </div>
-          )}
-        </Router>
-      </div>
-    </>
+        )}
+      </Router>
+    </div>
   );
 }
 
