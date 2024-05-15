@@ -4,14 +4,14 @@ from rest_framework.test import APIClient, force_authenticate
 from rest_framework import status
 from django.contrib.auth import get_user_model
 # from datetime import date
-from frontend.models import Plan, PackingList, PackingListItem, User, Task, PlannerGroup
+from frontend.models import Plan, PackingList, PackingListItem, User, Task, PlannerGroup, CalendarDate, CalendarDateItem
 
 
 User = get_user_model()
 
 
 
-class PlanModelTest(TestCase):
+class TestPlanModel(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
 
@@ -23,7 +23,7 @@ class PlanModelTest(TestCase):
         self.assertEqual(Plan.objects.filter(join_code=plan.join_code).count(), 1)
 
 
-class TaskModelTest(TestCase):
+class TestTaskModel(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
         self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
@@ -33,7 +33,7 @@ class TaskModelTest(TestCase):
         self.assertEqual(Task.objects.count(), 1)
         self.assertEqual(task.description, 'Test Task')
 
-class PlannerGroupModelTest(TestCase):
+class TestPlannerGroupModel(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
         self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
@@ -42,6 +42,36 @@ class PlannerGroupModelTest(TestCase):
         planner_group = PlannerGroup.objects.create(planner=self.plan, member=self.user)
         self.assertEqual(PlannerGroup.objects.count(), 1)
         self.assertEqual(planner_group.member, self.user)
+
+class CalendarDateModelTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
+
+    def test_calendar_date_creation(self):
+        calendar_date = CalendarDate.objects.create(plan=self.plan, date='2024-05-16', title='Test Event', description='Test Description')
+        self.assertEqual(CalendarDate.objects.count(), 1)
+        self.assertEqual(calendar_date.title, 'Test Event')
+
+class CalendarDateItemModelTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
+        self.calendar_date = CalendarDate.objects.create(plan=self.plan, date='2024-05-16', title='Test Event', description='Test Description')
+
+    def test_calendar_date_item_creation(self):
+        calendar_date_item = CalendarDateItem.objects.create(calendar_date=self.calendar_date, title='Test Item', description='Test Description', time_from='10:00', time_to='12:00')
+        self.assertEqual(CalendarDateItem.objects.count(), 1)
+        self.assertEqual(calendar_date_item.title, 'Test Item')
+class TestPackingListModel(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name='Test Plan', owner=self.user)
+
+    def test_packing_list_creation(self):
+        packing_list = PackingList.objects.create(plan=self.plan, owner=self.user, private=False, name='Test Packing List')
+        self.assertEqual(PackingList.objects.count(), 1)
+        self.assertEqual(packing_list.name, 'Test Packing List')
 
 class TestUserViews(TestCase):
     def setUp(self):
