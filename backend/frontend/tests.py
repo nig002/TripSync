@@ -1,3 +1,168 @@
 from django.test import TestCase
+from django.urls import reverse
+from rest_framework.test import APIClient, force_authenticate
+from rest_framework import status
+from django.contrib.auth import get_user_model
+from datetime import date
+from frontend.models import Plan, PackingList, PackingListItem
 
-# Create your tests here.
+User = get_user_model()
+
+class TestUserViews(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.client.force_authenticate(user=self.user)
+
+    def test_user_register_view(self):
+        url = reverse('frontend:register')
+        data = {'email': 'newuser@example.com', 'username': 'newuser', 'password': 'newpassword'}
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+    def test_user_login_view(self):
+        url = reverse('frontend:login')
+        data = {'email': 'test@example.com', 'password': 'password'}
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    def test_user_logout_view(self):
+        url = reverse('frontend:logout')
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    def test_user_view(self):
+        url = reverse('frontend:user')
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    def test_plan_create_view(self):
+        url = reverse('frontend:plan-create')
+        data = {
+            'name': 'Test Plan',
+            'owner': 1,                 # owner ID is 1
+            'date_from': '2024-05-16',  # Specific date value
+            'date_to': '2024-05-23',    # Specific date value
+        }
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+    # def test_task_create_view(self):
+    #     url = reverse('frontend:task-create')
+    #     data = {'description': 'Test Task', 'completed': False}
+    #     response = self.client.post(url, data)
+    #     self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+class TestPlannerGroupView(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name="Test Plan", owner=self.user, date_from="2024-05-16", date_to="2024-05-23")
+        self.client.force_authenticate(user=self.user)
+
+    def test_planner_group_create_view(self):
+        url = reverse('frontend:planner-group')
+        data = {
+            'planner': self.plan.id,
+            'member': self.user.user_id,  
+        }
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+    def test_planner_group_add_view(self):
+        pass
+        
+class TestPlanView(TestCase):
+    def setUp(self):
+        pass
+    
+    def test_plan_create_view(self):
+        pass
+    
+    def test_plan_edit_view(self):
+        pass
+
+class TestTaskListView(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name="Test Plan", owner=self.user, date_from="2024-05-16", date_to="2024-05-23")
+        self.client.force_authenticate(user=self.user)
+
+    def test_task_list_view(self):
+        url = reverse('frontend:task-list')
+        response = self.client.get(url, {'plan_id': self.plan.id})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+class TestCalendarDateView(TestCase):
+    def setUp(self):
+        pass
+    
+    def test_calendar_dates_get():
+        pass
+    
+    def test_calendar_date_create(self):
+        pass
+    
+class TestCalendarDateItemView(TestCase):
+    def setUp(self):
+        pass
+    
+    def test_calendar_date_items_get(self):
+        pass
+    
+    def test_calendar_date_item_create(self):
+        pass
+    
+    def test_calendar_date_item_edit(self):
+        pass
+        
+class TestPackingListView(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(username='test_user', email='test@example.com', password='testpassword')
+        self.client.force_authenticate(user=self.user)
+
+        # Create a test plan associated with the user
+        self.plan = Plan.objects.create(name="Test Plan", owner=self.user, date_from="2024-05-16", date_to="2024-05-23")
+        # Create a test packing list associated with the plan
+        self.packing_list = PackingList.objects.create(plan=self.plan, owner=self.user, private=False, name="Test Packing List")
+        # Create a test packing list item associated with the packing list
+        self.packing_list_item = PackingListItem.objects.create(packing_list=self.packing_list, item="Test Item", quantity=1, packed_by=self.user)
+
+    def test_packing_list_get(self):
+        url = reverse('frontend:packing-lists-by-plan', kwargs={'plan_id': self.plan.id})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+    def test_packing_list_create(self):
+        pass
+    
+    def test_packing_list_edit(self):
+        pass
+
+class TestExpenseView(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(email='test@example.com', username='testuser', password='password')
+        self.plan = Plan.objects.create(name="Test Plan", owner=self.user, date_from="2024-05-16", date_to="2024-05-23")
+        self.client.force_authenticate(user=self.user)
+        
+    def test_expense_get(self):
+        pass
+
+    def test_expense_create(self):
+        url = reverse('frontend:add-expense')
+        data = {
+            'plan': self.plan.id,
+            'name': 'Test Expense',
+            'cost': 100,
+            'split': False,
+            'owner': self.user.user_id,  
+        }
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+    def test_expense_edit(self):
+        pass
