@@ -67,7 +67,7 @@ To run the project, you will need to run the following commands in your terminal
    ```bash
    npm run dev
    ```
-4. Open your browser and navigate to `http://localhost:8000/` (where the Django server is being hosted) to view the project.
+4. Open your browser and navigate to [http://localhost:8000/](http://127.0.0.1:8000/) (where the Django server is being hosted) to view the project.
 
 ## Creating superuser
 
