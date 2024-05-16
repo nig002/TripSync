@@ -53,15 +53,15 @@ If not already done:
 To run the project, you will need to run the following commands in your terminal:
 
 
-1. To start the Django server, while still in the backend:
+1. To start the Django server, open a terminal and navigate to the `backend/` folder and run the following command:
    ```bash
    python manage.py runserver
    ```
-2. To install all requierd npm packages, navigate to the `backend/frontend/frontend` folder and run the following:
+2. To install all requierd npm packages, open another terminal and navigate to the `backend/frontend/frontend` folder, and run the following:
    ```bash
    npm install
    ```
-3. To start the React server, in the same folder run the command:
+3. Then start the React server, in the same folder by running the command:
    ```bash
    npm run dev
    ```
@@ -71,11 +71,11 @@ To run the project, you will need to run the following commands in your terminal
 
 In case one wants a superuser to test such features, this needs to be added manually as such:
 
-1.
+1. To create a super user, navigate to the `backend/` folder and run the following command:
 ```bash
 python manage.py createsuperuser
 ```
-2. add the requested info
+2. Then fill out the requested info.
 
 
 
@@ -148,9 +148,3 @@ However, if you are unable to do so, you can merge the "main" branch with your b
    ```bash
    git push origin main
    ```
-
-
-## Developer instructions
-### Make database
-python3 manage.py makemigrations
-python3 manage.py migrate
