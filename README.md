@@ -12,6 +12,8 @@ To run this project, you will need to have the following installed:
 
 You will also need to install the following python packages included in our requirments.txt:
 
+> For guide to install them, see section [python virtual enviorment](#python-virtual-environment)
+
 - Django (v5.0.1)
 - WhiteNoise (v6.6.0)
 - Django Rest Framework (v3.14.0)
@@ -42,8 +44,8 @@ To run the project and install these python packages, it is recommended to use a
    ```
 
 
-## Setting up the database
-If not already done:
+### Setting up the database
+If migrations is not applied to the database, navigate to `backend/` and run the following command:
 ```bash
    python manage.py migrate
    ```
@@ -67,9 +69,9 @@ To run the project, you will need to run the following commands in your terminal
    ```
 4. Open your browser and navigate to `http://localhost:8000/` (where the Django server is being hosted) to view the project.
 
-## Setting up superuser
+## Creating superuser
 
-In case one wants a superuser to test such features, this needs to be added manually as such:
+In case one wants a superuser to test such features and have access to the `/admin` endpoint, you can create it manually as such:
 
 1. To create a super user, navigate to the `backend/` folder and run the following command:
 ```bash
