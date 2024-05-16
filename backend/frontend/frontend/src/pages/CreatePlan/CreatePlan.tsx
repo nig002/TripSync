@@ -81,6 +81,11 @@ export default function CreateTripPage() {
   const handleCreateTrip = async (event: React.FormEvent) => {
     event.preventDefault();
 
+    if (startDate && endDate && startDate.isAfter(endDate)) {
+      console.error("Start date must be less than end date");
+      return;
+    }
+
     try {
       const response = await axios.post("/plan/", {
         owner: userId,
@@ -153,6 +158,7 @@ export default function CreateTripPage() {
                   format="DD.MM.YYYY"
                   value={startDate}
                   disablePast
+                  maxDate={dayjs(endDate).subtract(1, "day")}
                   onChange={(date) => setStartDate(date)}
                   sx={{ width: "100%" }}
                   slotProps={{
@@ -165,6 +171,7 @@ export default function CreateTripPage() {
                   label="End Date"
                   format="DD.MM.YYYY"
                   value={endDate}
+                  disablePast
                   minDate={dayjs(startDate).add(1, "day")}
                   onChange={(date) => setEndDate(date)}
                   sx={{ width: "100%" }}
