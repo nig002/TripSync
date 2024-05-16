@@ -10,12 +10,19 @@ To run this project, you will need to have the following installed:
 - [npm](https://www.npmjs.com/)
 - [Python](https://www.python.org/)
 
-You will also need to install the following python packages:
+You will also need to install the following python packages included in our requirments.txt:
 
 - Django (v5.0.1)
 - WhiteNoise (v6.6.0)
 - Django Rest Framework (v3.14.0)
 - Django Cors Headers (v4.3.1)
+- asgiref==3.7.2
+- pytz==2024.1
+- sqlparse==0.4.4
+- nose==1.3.7
+- django-nose==1.4.7
+- coverage==7.5.1
+- pynose==1.5.1
 
 ### Python Virtual Environment
 
@@ -33,6 +40,8 @@ To run the project and install these python packages, it is recommended to use a
    ```bash
    pip install -r requirements.txt
    ```
+
+
 ## Setting up the database
 If not already done:
 ```bash
@@ -43,7 +52,8 @@ If not already done:
 
 To run the project, you will need to run the following commands in your terminal:
 
-1. To start the Django server, navigate to the `backend` folder and run the following command:
+
+1. To start the Django server, while still in the backend:
    ```bash
    python manage.py runserver
    ```
@@ -56,6 +66,18 @@ To run the project, you will need to run the following commands in your terminal
    npm run dev
    ```
 4. Open your browser and navigate to `http://localhost:8000/` (where the Django server is being hosted) to view the project.
+
+## Setting up superuser
+
+In case one wants a superuser to test such features, this needs to be added manually as such:
+
+1.
+```bash
+python manage.py createsuperuser
+```
+2. add the requested info
+
+
 
 ## Git Workflow
 

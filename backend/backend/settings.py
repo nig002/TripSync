@@ -46,7 +46,12 @@ INSTALLED_APPS = [
     'frontend.apps.FrontendConfig',
     'rest_framework',
     'corsheaders',
+    'django_nose',
 ]
+
+TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'	
+
+NOSE_ARGS = ['--with-coverage', '--cover-package=frontend,backend', '--cover-html']
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
