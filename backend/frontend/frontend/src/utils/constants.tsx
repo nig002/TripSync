@@ -70,12 +70,12 @@ export const profilePictures: ProfilePicture[] = [
     href: "https://www.flaticon.com/free-icons/professions-and-jobs",
   },
   {
-    id: 6,
+    id: 5,
     path: "/static/hinduMale.png",
     href: "https://www.flaticon.com/free-icons/hindu",
   },
   {
-    id: 5,
+    id: 6,
     path: "/static/hinduFemale.png",
     href: "https://www.flaticon.com/free-icons/hindu",
   },
